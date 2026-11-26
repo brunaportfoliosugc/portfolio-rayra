@@ -5,7 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex">
 <title>Painel | UGC/Publicidade</title>
-<meta name="theme-color" content="#9cbbd8">
+<meta name="theme-color" content="#e9dfd0">
+<script>if(window.self!==window.top)document.documentElement.classList.add('embutido');</script>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="UGC">
@@ -15139,6 +15141,32 @@ input:focus {
 #ugc-login-erro { color: #c0392b; font-size: 13px; min-height: 1em; }
 </style>
 <!-- Supabase via CDN, seguido da lógica de autenticação compartilhada -->
+<style>
+/* ==========================================================================
+   Tema do painel da Rayra (mesmas cores e fonte de painel/index.html).
+   Fica por último pra sobrescrever o visual que veio do painel original.
+   ========================================================================== */
+.painel-body{
+  --coral:#7a6651; --coral-rgb:122,102,81; --coral-hover:#5a4a39; --coral-escuro:#5a4a39;
+  --creme:#f7f3ec; --branco:#fff;
+  --grafite:#111; --grafite-rgb:17,17,17;
+  --texto-suave:#6a6258; --borda:#e4dacb;
+  --raio-lg:22px; --raio-md:18px; --raio-sm:14px;
+  --sombra:0 6px 24px rgba(70,50,30,.08); --sombra-forte:0 10px 30px rgba(70,50,30,.16);
+  --fonte-titulo:'Nunito',system-ui,sans-serif; --fonte-corpo:'Nunito',system-ui,sans-serif;
+  font-family:'Nunito',system-ui,sans-serif;
+}
+.painel-body h1,.painel-body h2,.painel-body h3,.painel-body h4{font-family:'Nunito',system-ui,sans-serif;font-weight:800}
+.painel-body .sidebar{background:#e9dfd0}
+#ugc-login{background:#f7f3ec} #ugc-login form{font-family:'Nunito',system-ui,sans-serif}
+#ugc-login button{background:#7a6651}
+/* Dentro do painel da Rayra: some com o menu e a barra próprios desta página */
+html.embutido .painel-body{background:transparent}
+html.embutido .sidebar,html.embutido .mobile-topbar,html.embutido .overlay,html.embutido .topbar{display:none!important}
+html.embutido .app{display:block;min-height:0}
+/* sem o botão de olhinho (esconder valores) */
+.ugc-olho{display:none!important}
+</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
 <script>

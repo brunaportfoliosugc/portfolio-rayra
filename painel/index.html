@@ -144,6 +144,10 @@ input[type=checkbox]{width:auto}
 .main{flex:1;min-width:0;padding:14px 14px 0}
 .top{border-radius:22px}
 #goMetricas{display:none}
+/* aba UGC/Publicidade */
+#vUgc{padding:14px 0 0}
+.ugc-frame{display:block;width:100%;height:calc(100vh - 104px);min-height:520px;border:0;background:transparent}
+@media(max-width:900px){.ugc-frame{height:80vh}}
 @media(max-width:900px){
   #app{flex-direction:column}
   .side{width:100%;height:auto;position:static;flex-direction:row;flex-wrap:wrap;padding:10px;gap:4px}
@@ -179,13 +183,14 @@ input[type=checkbox]{width:auto}
   <nav class="side" aria-label="Menu">
     <div class="brand">Painel Admin<button class="menu-btn" id="menuFechar" type="button" aria-label="Fechar menu" title="Fechar menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button></div>
     <button class="nv on" id="nvNum"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Portfólio</button>
+    <button class="nv" id="nvUgc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10v4a1 1 0 001 1h2l9 4.5V4.5L6 9H4a1 1 0 00-1 1z"/><path d="M18.5 9a4 4 0 010 6"/></svg>UGC/Publicidade</button>
     <span class="gap"></span>
     <div class="foot"><button class="nv" id="sair"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"/></svg>Sair</button><button class="gear" id="trocarSenha" type="button" aria-label="Trocar senha" title="Trocar senha"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg></button></div>
   </nav>
   <div class="main">
   <div class="top">
     <button class="menu-btn" id="menuAbrir" type="button" aria-label="Abrir menu" title="Abrir menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></button>
-    <h1>Portfólio</h1>
+    <h1 id="tituloTopo">Portfólio</h1>
     <select id="periodo" aria-label="Período"><option value="all">Tudo</option><option value="7">7d</option><option value="30">30d</option><option value="90">90d</option></select>
   </div>
 
@@ -217,6 +222,10 @@ input[type=checkbox]{width:auto}
       <div class="frame-wrap" id="frameWrap"><iframe class="frame" id="frame" title="Prévia do site"></iframe></div>
       <aside class="drawer" id="drawer"></aside>
     </div>
+  </div>
+
+  <div id="vUgc" hidden>
+    <iframe class="ugc-frame" id="ugcFrame" title="UGC/Publicidade"></iframe>
   </div>
   </div>
 </div>
@@ -270,7 +279,21 @@ var iniciado=false;
 function iniciar(){ if(iniciado) return; iniciado=true; carregarMetricas(); }
 $('#goEdit').onclick=function(){ $('#vMetricas').hidden=true; $('#vEdicao').hidden=false; abrirEdicao(); };
 $('#goMetricas').onclick=function(){ $('#vEdicao').hidden=true; $('#vMetricas').hidden=false; carregarMetricas(); };
-$('#nvNum').onclick=function(){ if(!$('#vEdicao').hidden) $('#goMetricas').click(); else window.scrollTo({top:0,behavior:'smooth'}); };
+function abaPortfolio(){
+  $('#vUgc').hidden=true; $('#nvUgc').classList.remove('on'); $('#nvNum').classList.add('on');
+  $('#tituloTopo').textContent='Portfólio'; $('#periodo').hidden=false;
+}
+$('#nvNum').onclick=function(){
+  if(!$('#vUgc').hidden){ abaPortfolio(); $('#vEdicao').hidden=true; $('#vMetricas').hidden=false; carregarMetricas(); return; }
+  if(!$('#vEdicao').hidden) $('#goMetricas').click(); else window.scrollTo({top:0,behavior:'smooth'});
+};
+$('#nvUgc').onclick=function(){
+  $('#vMetricas').hidden=true; $('#vEdicao').hidden=true; $('#vUgc').hidden=false;
+  $('#nvNum').classList.remove('on'); $('#nvUgc').classList.add('on');
+  $('#tituloTopo').textContent='UGC/Publicidade'; $('#periodo').hidden=true;
+  if(!$('#ugcFrame').getAttribute('src')) $('#ugcFrame').src='ugc/';
+  window.scrollTo({top:0});
+};
 $('#menuFechar').onclick=function(){ $('#app').classList.add('menu-fechado'); };
 $('#menuAbrir').onclick=function(){ $('#app').classList.remove('menu-fechado'); };
 $('#periodo').onchange=function(){ carregarMetricas(); };
