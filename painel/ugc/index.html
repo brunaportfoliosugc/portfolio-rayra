@@ -15437,7 +15437,7 @@ input:focus {
   height: 10px;
   margin: 14px 0;
   border-radius: 99px;
-  background: repeating-linear-gradient(90deg, #9cbbd8 0 14px, #fbf7ee 14px 28px);
+  background: repeating-linear-gradient(90deg, var(--acento, #111) 0 14px, #fbf7ee 14px 28px);
 }
 
 .painel-body .rt-f-mini {
@@ -15606,7 +15606,7 @@ input:focus {
 .painel-body .rt-f-fala {
   margin: 8px 0;
   padding: 2px 0 2px 12px;
-  border-left: 3px solid #9cbbd8;
+  border-left: 3px solid var(--acento, #111);
   font-family: var(--fonte-titulo);
   font-size: 15px;
   line-height: 1.55;
@@ -20855,7 +20855,7 @@ window.Auth = {
                 <input type="checkbox" id="ugc-roteiro-marca-cor-ativa">
                 <span data-i18n="ugc_cor_marca_ativa_label">Personalizar</span>
               </label>
-              <input type="color" id="ugc-roteiro-marca-cor" class="ugc-roteiro-cor-input" value="#9cbbd8" disabled data-i18n-aria="ugc_cor_marca_label" aria-label="Cor da marca">
+              <input type="color" id="ugc-roteiro-marca-cor" class="ugc-roteiro-cor-input" value="#111111" disabled data-i18n-aria="ugc_cor_marca_label" aria-label="Cor da marca">
             </div>
           </div>
         </div>
@@ -25994,7 +25994,10 @@ window.Auth = {
       document.getElementById('ugc-roteiro-modelo-cena').addEventListener('click', ugcInserirModeloCena);
       document.getElementById('ugc-roteiro-marca-cor-ativa').addEventListener('change', (e) => {
         document.getElementById('ugc-roteiro-marca-cor').disabled = !e.target.checked;
+        ugcRenderizarFichaRoteiro();
       });
+      // a cor da marca pinta as listras e a barra da fala na ficha ao vivo
+      document.getElementById('ugc-roteiro-marca-cor').addEventListener('input', () => ugcRenderizarFichaRoteiro());
       document.getElementById('ugc-moodboard-anexar').addEventListener('click', () => {
         document.getElementById('ugc-moodboard-input').click();
       });
@@ -37855,6 +37858,8 @@ Antes de desistir de [resultado], vê isso.`;
       }
       h += '<div class="rt-f-assinatura"><strong>' + escapeHtml(CRIADORA.nomeCompleto) + '</strong>UGC creator · Portfólio: ' + escapeHtml(location.host) + '</div>';
       corpo.innerHTML = h;
+      // listras e barra da fala: cor da marca quando marcada, senão preto
+      corpo.style.setProperty('--acento', document.getElementById('ugc-roteiro-marca-cor-ativa').checked ? document.getElementById('ugc-roteiro-marca-cor').value : '#111111');
       ugcFolgaDoQuadro(corpo);
 
       const total = ugcRoteiroBlocos.length;
@@ -38166,7 +38171,7 @@ Antes de desistir de [resultado], vê isso.`;
       const corAtiva = !!(roteiro && roteiro.marca_cor);
       document.getElementById('ugc-roteiro-marca-cor-ativa').checked = corAtiva;
       document.getElementById('ugc-roteiro-marca-cor').disabled = !corAtiva;
-      document.getElementById('ugc-roteiro-marca-cor').value = (roteiro && roteiro.marca_cor) || '#9cbbd8';
+      document.getElementById('ugc-roteiro-marca-cor').value = (roteiro && roteiro.marca_cor) || '#111111';
 
       const selectTrabalho = document.getElementById('ugc-roteiro-trabalho');
       selectTrabalho.innerHTML =
