@@ -1,0 +1,1520 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Roteiro para aprovação</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,500;1,9..144,600&family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --paper:      #FBFBF9;
+    --ink:        #241726;
+    --ink-70:     rgba(36,23,38,0.68);
+    --ink-45:     rgba(36,23,38,0.45);
+    --card:       #FFFFFF;
+    --line:       rgba(36,23,38,0.12);
+    --shadow:     0 20px 50px rgba(36,23,38,0.14);
+    --erro:       #C4453C;
+    --font-display: 'Fraunces', Georgia, serif;
+    --font-body:    'Manrope', 'Segoe UI', sans-serif;
+    --font-mono:    'IBM Plex Mono', ui-monospace, monospace;
+
+    /* ---- Acento de marca: default = cor padrão do painel (marrom, em RGB).
+       Sobrescrito via JS (aplicarTemaMarca) quando o roteiro tem
+       marca_cor — assim, sem cor definida, nada muda visualmente. Só usado
+       como ACENTO (número das seções, selo da cena, aro das cores) — o
+       cabeçalho em si é sempre escuro neutro, não muda com a marca. ---- */
+    --marca-rgb: 122, 102, 81;
+    --marca: rgb(var(--marca-rgb));
+    --marca-85: rgba(var(--marca-rgb), 0.85);
+    --marca-08: rgba(var(--marca-rgb), 0.08);
+    /* Acento de marca usado como TEXTO sobre fundo branco (rótulos, tags de
+       tempo) — cai pra cor padrão quando a cor da marca é clara demais
+       pra ler em cima de branco (cálculo de luminância no JS). */
+    --marca-texto-sobre-branco: var(--marca);
+    --marca-texto-capa: #fff;
+
+    --capa-bg: #17171d;
+    --capa-fg: #FFFFFF;
+  }
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  body{
+    font-family: var(--font-body);
+    color:var(--ink);
+    background:var(--paper);
+    min-height:100vh;
+    padding:40px 16px 64px;
+  }
+  .pagina{ max-width:640px; margin:0 auto; }
+
+  .topo{ text-align:center; margin-bottom:36px; }
+  .topo .assinatura{
+    font-family: var(--font-display);
+    font-style:italic;
+    font-weight:500;
+    font-size:1.8rem;
+    color:var(--ink);
+  }
+  .topo .selo{
+    display:block;
+    margin-top:8px;
+    font-family:var(--font-mono);
+    font-size:10.5px;
+    letter-spacing:.12em;
+    text-transform:uppercase;
+    color:var(--ink-45);
+  }
+
+  /* ---------- capa — ficha técnica, sempre escura, sem lavagem de cor da
+     marca (a marca_cor vira acento em outros lugares, não no fundo) ---------- */
+  .capa{
+    position:relative;
+    background:var(--capa-bg);
+    color:var(--capa-fg);
+    border-radius:6px;
+    padding:26px 28px 28px;
+    margin-bottom:22px;
+  }
+  .capa-topo{
+    position:relative;
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    gap:16px;
+    margin-bottom:24px;
+    padding-bottom:18px;
+    border-bottom:1px solid rgba(255,255,255,.14);
+    flex-wrap:wrap;
+  }
+  .capa-titulo-selo{
+    font-family:var(--font-display);
+    font-weight:600;
+    font-size:1.15rem;
+  }
+  .capa-titulo-selo small{
+    font-family:var(--font-body);
+    font-weight:500;
+    font-size:12px;
+    opacity:.6;
+    margin-left:8px;
+  }
+  .capa-assinatura{
+    font-family:var(--font-mono);
+    font-size:11px;
+    letter-spacing:.06em;
+    opacity:.75;
+  }
+
+  .capa-campos{
+    position:relative;
+    display:flex;
+    flex-wrap:wrap;
+    gap:22px 36px;
+  }
+  .capa-campo{ min-width:0; }
+  .capa-campo-rotulo{
+    display:block;
+    font-family:var(--font-mono);
+    font-size:10px;
+    letter-spacing:.12em;
+    text-transform:uppercase;
+    opacity:.55;
+    margin-bottom:6px;
+  }
+  .capa-campo-valor{
+    display:block;
+    font-family:var(--font-body);
+    font-weight:700;
+    font-size:1.05rem;
+    line-height:1.2;
+    text-wrap:balance;
+  }
+  .capa-campo-marca .capa-campo-valor{ font-size:1.2rem; }
+  .capa-campo-campanha{ display:block; font-size:12px; font-weight:500; opacity:.6; margin-top:2px; }
+
+  /* ---------- destaques ---------- */
+  .cartao{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:4px;
+    padding:26px 30px;
+    margin-bottom:28px;
+  }
+  .destaque h3{
+    font-family:var(--font-display);
+    font-style:italic;
+    font-weight:500;
+    font-size:1.05rem;
+    margin:0 0 6px;
+    color:var(--marca-texto-sobre-branco);
+  }
+  .rt-doc{
+    font-size:14.5px;
+    line-height:1.6;
+    color:var(--ink-70);
+  }
+  .rt-doc p{ margin:0 0 12px; }
+  .rt-doc p:last-child{ margin-bottom:0; }
+  .rt-doc ul, .rt-doc ol{ margin:0 0 12px; padding-left:22px; }
+
+  /* ---------- títulos de seção ---------- */
+  .secao-titulo{
+    display:flex;
+    align-items:baseline;
+    gap:10px;
+    margin:0 0 16px;
+    font-family:var(--font-mono);
+    font-size:11.5px;
+    letter-spacing:.16em;
+    text-transform:uppercase;
+    color:var(--ink-45);
+  }
+  .secao-titulo::after{
+    content:'';
+    flex:1;
+    height:1px;
+    background:var(--line);
+    align-self:center;
+  }
+  .secao-contagem{ font-weight:600; color:var(--ink-45); }
+
+  .secao-titulo.numerada{ margin-bottom:18px; }
+  .secao-titulo.numerada .num{
+    font-weight:700;
+    color:var(--marca-texto-sobre-branco);
+  }
+  .secao-titulo.numerada span:nth-child(2){ color:var(--ink-70); }
+
+  /* ---------- Conceito + Direção de cena lado a lado ---------- */
+  .conceito-direcao-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:20px;
+  }
+  .conceito-direcao-grid .cartao{ margin-bottom:0; }
+  @media (max-width:680px){
+    .conceito-direcao-grid{ grid-template-columns:1fr; }
+  }
+
+  .direcao-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:14px;
+  }
+  .direcao-item{
+    background:var(--paper);
+    border-radius:4px;
+    padding:12px 14px;
+  }
+  .direcao-label{
+    display:block;
+    font-family:var(--font-mono);
+    font-size:9.5px;
+    font-weight:600;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    color:var(--marca-texto-sobre-branco);
+    margin-bottom:5px;
+  }
+
+  /* ---------- moodboard + paleta de cores lado a lado ---------- */
+  .moodboard-cores-grid{
+    display:grid;
+    grid-template-columns:1fr auto;
+    gap:24px;
+    align-items:start;
+  }
+  @media (max-width:560px){
+    .moodboard-cores-grid{ grid-template-columns:1fr; }
+  }
+  .cores-lista{
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+    min-width:150px;
+  }
+  .cor-chip-topo{
+    display:flex;
+    align-items:center;
+    gap:9px;
+  }
+  .cor-chip-bolinha{
+    width:20px;
+    height:20px;
+    border-radius:5px;
+    box-shadow:0 0 0 1px var(--line), inset 0 0 0 1px rgba(255,255,255,.4);
+    flex-shrink:0;
+  }
+  .cor-chip-rotulo{
+    font-size:12.5px;
+    font-weight:700;
+    color:var(--ink-70);
+  }
+  .cor-chip-hex{
+    display:block;
+    font-family:var(--font-mono);
+    font-size:10px;
+    letter-spacing:.04em;
+    text-transform:uppercase;
+    color:var(--ink-45);
+    margin-left:29px;
+  }
+
+  /* ---------- quadro livre de fotos (moodboard e por cena) — a criadora
+     arrasta cada foto pra posição que quiser no painel (pode sobrepor,
+     como colagem); todas ficam com a mesma largura e a altura original da
+     imagem (sem cortar em quadrado). ---------- */
+  #rt-moodboard-secao{ margin-bottom:32px; }
+  .quadro-livre{
+    position:relative;
+    width:100%;
+    aspect-ratio:16/10;
+    overflow:visible;
+  }
+  .quadro-livre.quadro-cena{ aspect-ratio:1/1; }
+  .foto-livre{
+    position:absolute;
+    width:24%;
+    transform:translate(-50%,-50%);
+    border-radius:6px;
+    overflow:hidden;
+    box-shadow:0 10px 26px rgba(36,23,38,0.22);
+  }
+  .foto-livre.foto-cena{ width:36%; }
+  .foto-livre img{ width:100%; height:auto; display:block; }
+  .foto-livre::after{
+    content:'';
+    position:absolute; inset:0;
+    background:linear-gradient(180deg, transparent 55%, rgba(0,0,0,.5));
+  }
+  .foto-livre .foto-legenda{
+    position:absolute;
+    left:8px; bottom:6px;
+    z-index:1;
+    color:#fff;
+    font-family:var(--font-display);
+    font-style:italic;
+    font-weight:600;
+    font-size:.85rem;
+    text-shadow:0 2px 8px rgba(0,0,0,.5);
+  }
+
+  /* ---------- cena ---------- */
+  .cena{
+    position:relative;
+    background:var(--card);
+    border-radius:4px;
+    box-shadow:var(--shadow);
+    margin-bottom:24px;
+  }
+  .cena-cabecalho{
+    display:flex;
+    flex-direction:column;
+    gap:16px;
+    padding:20px 24px 14px 24px;
+  }
+  .cena-topo-linha{
+    position:relative;
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .cena-numero-selo{
+    position:relative;
+    display:inline-flex;
+    align-items:center;
+  }
+  .cena-numero-fundo{
+    position:absolute;
+    left:-4px;
+    top:50%;
+    transform:translateY(-50%);
+    font-family:var(--font-display);
+    font-style:normal;
+    font-weight:600;
+    font-size:2.8rem;
+    line-height:1;
+    color:var(--marca);
+    opacity:.3;
+    z-index:0;
+    pointer-events:none;
+    white-space:nowrap;
+  }
+  .cena-numero-label{
+    position:relative;
+    z-index:1;
+    font-family:var(--font-mono);
+    font-size:18px;
+    font-weight:700;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    color:var(--ink-70);
+    padding-left:34px;
+  }
+  .cena-titulo{
+    font-family:var(--font-display);
+    font-style:italic;
+    font-weight:600;
+    font-size:1.2rem;
+  }
+  .cena-funcao-tag{
+    font-family:var(--font-mono);
+    font-size:10px;
+    font-weight:600;
+    letter-spacing:.06em;
+    text-transform:uppercase;
+    color:var(--marca-texto-capa);
+    background:var(--marca);
+    padding:4px 9px;
+    border-radius:2px;
+  }
+  .cena-faixa-tempo{
+    margin-left:auto;
+    font-family:var(--font-mono);
+    font-size:12.5px;
+    color:var(--ink-45);
+  }
+
+  .cena-corpo{
+    display:grid;
+    grid-template-columns:minmax(200px, 46%) 1fr;
+  }
+  .cena-corpo.cena-sem-fotos{ grid-template-columns:1fr; }
+  @media (max-width:640px){
+    .cena-corpo{ grid-template-columns:1fr; }
+  }
+
+  .cena-texto{
+    padding:22px 26px 26px;
+    display:flex;
+    flex-direction:column;
+    gap:18px;
+    min-width:0;
+  }
+
+  .campo-rotulo{
+    font-family:var(--font-mono);
+    font-size:10.5px;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    color:var(--marca-texto-sobre-branco);
+    margin:0 0 5px;
+  }
+  .campo-rotulo.campo-rotulo-destaque{
+    font-size:13px;
+    font-weight:700;
+    letter-spacing:.06em;
+  }
+  .campo-texto{
+    margin:0;
+    font-size:15px;
+    line-height:1.6;
+    color:var(--ink);
+    white-space:pre-wrap;
+  }
+  .campo-texto.leve{ color:var(--ink-70); font-size:13.5px; }
+  .campo-texto.vazio{ color:var(--ink-45); font-style:italic; }
+
+  .estado{
+    text-align:center;
+    padding:70px 16px;
+    color:var(--ink-45);
+    font-size:15px;
+    font-family:var(--font-body);
+  }
+  .estado-icone{ margin-bottom:12px; color:var(--marca); }
+  #estado-erro .estado-icone{ color:var(--erro); }
+
+  .rodape{ text-align:center; margin-top:36px; }
+  .rodape p{ font-size:12.5px; color:var(--ink-45); line-height:1.6; }
+  .rodape .assinatura-mini{
+    font-family: var(--font-display);
+    font-style:italic;
+    font-size:1.15rem;
+    color:var(--ink-70);
+  }
+
+  .comentario-titulo{
+    font-family:var(--font-display);
+    font-style:italic;
+    font-weight:600;
+    font-size:1.4rem;
+    margin-bottom:6px;
+  }
+  .comentario-sub{ font-size:13.5px; color:var(--ink-70); margin-bottom:18px; }
+  .cm-input, .cm-textarea{
+    width:100%;
+    border:1px solid var(--line);
+    border-radius:3px;
+    padding:11px 13px;
+    font-family:var(--font-body);
+    font-size:14px;
+    color:var(--ink);
+    background:var(--paper);
+    margin-bottom:10px;
+  }
+  .cm-input:focus, .cm-textarea:focus{
+    outline:none;
+    border-color:var(--marca-texto-sobre-branco);
+  }
+  .cm-textarea{ min-height:90px; resize:vertical; }
+  .cm-botao{
+    border:none;
+    border-radius:2px;
+    padding:12px 22px;
+    font-family:var(--font-mono);
+    font-size:12px;
+    font-weight:600;
+    letter-spacing:.04em;
+    text-transform:uppercase;
+    color:var(--marca-texto-capa);
+    background:var(--marca);
+    cursor:pointer;
+  }
+  .cm-botao:disabled{ opacity:0.5; cursor:default; }
+  .cm-status{ margin-top:12px; font-size:13px; }
+  .cm-status-ok{ color:#2E7D4F; }
+  .cm-status-erro{ color:var(--erro); }
+
+  /* ---------- decupagem: referência, tipo de fala, notas ---------- */
+  .faixa-ref{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:14px;
+    background:#4b3935;
+    color:#fff;
+    text-decoration:none;
+    border-radius:6px;
+    padding:14px 18px;
+    margin-bottom:12px;
+  }
+  .faixa-ref strong{ display:block; font-size:14px; }
+  .faixa-ref small{ display:block; font-size:12px; opacity:.75; }
+  .faixa-ref-botao{
+    flex-shrink:0;
+    background:#f5e1b4;
+    color:#4b3935;
+    font-weight:700;
+    font-size:13px;
+    border-radius:4px;
+    padding:9px 16px;
+  }
+  .cena-topo-linha{ flex-wrap:wrap; }
+  .cena-tipo-tag{
+    font-family:var(--font-mono);
+    font-size:10px;
+    font-weight:600;
+    letter-spacing:.06em;
+    text-transform:uppercase;
+    color:var(--ink-70);
+    border:1px solid var(--line);
+    padding:3px 8px;
+    border-radius:2px;
+  }
+  .cena-tipo-tag.tipo-ao-vivo{ background:#7a6651; border-color:#7a6651; color:#fff; }
+  .cena-tipo-tag.tipo-cta{ background:#f5e1b4; border-color:#f5e1b4; color:#4b3935; }
+  .cena-ao-vivo{ border-left:4px solid #7a6651; }
+  .fala-repetida .campo-rotulo{ color:var(--ink-45); }
+  .fala-repetida .campo-texto{ color:var(--ink-45); font-style:italic; font-size:13.5px; }
+  .notas-lista{ padding-left:18px; font-size:14px; line-height:1.7; color:var(--ink-70); }
+
+
+  /* ================= Ficha de gravação (roteiro em blocos) ================= */
+  body.modo-ficha{ background:#f1f1f1; padding-top:24px; }
+  body.modo-ficha .pagina{ max-width:720px; }
+  .ficha{
+    --acento:#9cbbd8;
+    background:#fbf7ee;
+    border:1px solid #ebe3d0;
+    border-radius:18px;
+    padding:6px 28px 24px;
+    margin-bottom:20px;
+    color:#4b3935;
+    font-size:15px;
+    line-height:1.7;
+    overflow-wrap:anywhere;
+  }
+  .ficha-listras{
+    height:10px;
+    margin:18px 0;
+    border-radius:99px;
+    background:repeating-linear-gradient(90deg, var(--acento) 0 14px, #fbf7ee 14px 28px);
+  }
+  .ficha-mini{
+    display:block;
+    font-family:var(--font-mono);
+    font-size:10.5px;
+    font-weight:600;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    line-height:1.5;
+  }
+  .ficha h1{
+    font-family:var(--font-display);
+    font-size:1.55rem;
+    line-height:1.3;
+    margin:2px 0 14px;
+  }
+  .ficha-meta{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:8px 18px;
+    border-top:1px solid #ebe3d0;
+    padding-top:14px;
+  }
+  .ficha-chips{ display:flex; flex-wrap:wrap; gap:6px; margin-top:10px; }
+  .ficha-chips span{
+    border:1px solid #8da6bf;
+    color:#7a6651;
+    border-radius:99px;
+    padding:1px 11px;
+    font-size:12px;
+    font-weight:700;
+  }
+  .ficha-chips.tags span{ border-color:transparent; background:#eef3f8; }
+  .ficha-sec{ margin-top:26px; }
+  .ficha-sec h2{
+    display:flex;
+    gap:8px;
+    align-items:baseline;
+    font-family:var(--font-display);
+    font-size:1.15rem;
+    margin:0 0 10px;
+  }
+  .ficha-sec h2 i{ font-style:normal; color:#8da6bf; }
+  .ficha-texto{ white-space:pre-wrap; }
+  .ficha-gancho{
+    background:#fffdf8;
+    border:1px solid #ebe3d0;
+    border-radius:12px;
+    padding:10px 14px;
+    margin-bottom:8px;
+    font-family:var(--font-display);
+    font-size:1.05rem;
+    line-height:1.5;
+  }
+  .ficha-tempos{ display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px; }
+  .ficha-tempos span{
+    flex:1;
+    min-width:96px;
+    background:#f3eddd;
+    border-radius:8px;
+    padding:5px 9px;
+    font-size:12px;
+    line-height:1.4;
+    color:#8a7c77;
+    font-weight:600;
+  }
+  .ficha-tempos b{ display:block; color:#4b3935; }
+  .ficha-cena{
+    background:#fffdf8;
+    border:1px solid #ebe3d0;
+    border-radius:14px;
+    padding:16px 18px 18px;
+    margin-bottom:14px;
+  }
+  .ficha-cena-topo{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+  .ficha-cena-n{ font-family:var(--font-display); font-size:1.6rem; font-weight:600; color:#8da6bf; }
+  .ficha-cena h3{ flex:1; font-family:var(--font-display); font-size:1.1rem; margin:0; }
+  .ficha-pilula{
+    background:#eef3f8;
+    color:#7a6651;
+    border-radius:99px;
+    padding:1px 11px;
+    font-size:12px;
+    font-weight:700;
+  }
+  .ficha-fala{
+    margin:12px 0;
+    padding:2px 0 2px 14px;
+    border-left:3px solid var(--acento);
+    font-family:var(--font-display);
+    font-size:1.15rem;
+    line-height:1.55;
+    white-space:pre-wrap;
+  }
+  .ficha-grade{ display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:10px 18px; }
+  .ficha-grade small{
+    display:block;
+    font-family:var(--font-mono);
+    font-size:10px;
+    font-weight:600;
+    letter-spacing:.09em;
+    text-transform:uppercase;
+    color:#7a6651;
+  }
+  .ficha-grade p{ font-size:14px; line-height:1.55; white-space:pre-wrap; }
+  /* fotos da cena: grandes, lado a lado, sem cortar */
+  .ficha-fotos{ display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:10px; margin-top:16px; align-items:start; }
+  .ficha-fotos.uma{ grid-template-columns:minmax(0, 380px); justify-content:center; }
+  .ficha-fotos figure{ margin:0; }
+  .ficha-fotos img{ display:block; width:100%; height:auto; border-radius:12px; }
+  .ficha-fotos figcaption{ font-size:12.5px; color:#8a7c77; margin-top:4px; text-align:center; }
+  body.modo-ficha{ overflow-x:hidden; }
+  .ficha .quadro-livre{ margin-bottom:12px; }
+  .ficha .foto-livre{ box-shadow:0 4px 14px rgba(0,0,0,.18); }
+  /* sombra escura só na foto que tem legenda */
+  .ficha .foto-livre::after{ display:none; }
+  .ficha .foto-livre .foto-legenda{ left:0; right:0; bottom:0; padding:12px 8px 5px; background:linear-gradient(180deg, transparent, rgba(0,0,0,.6)); }
+  .ficha .cores-lista{ flex-direction:row; flex-wrap:wrap; }
+  .ficha-assinatura{ margin-top:26px; padding-top:12px; border-top:1px solid #ebe3d0; font-size:13px; }
+  .ficha-assinatura strong{ display:block; font-family:var(--font-display); font-size:1.25rem; color:#7a6651; }
+  .ficha-assinatura a{ color:inherit; }
+  @media (max-width:560px){
+    .ficha{ padding:4px 16px 20px; }
+    .ficha-meta, .ficha-grade{ grid-template-columns:minmax(0,1fr); }
+    .ficha-fotos{ grid-template-columns:minmax(0,1fr); }
+  }
+
+  /* respostas da marca na ficha */
+  .ficha-sec h2 small{ margin-left:auto; font-family:var(--font-body); font-size:12px; font-weight:600; color:#8a7c77; }
+  button.ficha-gancho{ display:flex; gap:12px; align-items:flex-start; width:100%; text-align:left; color:inherit; cursor:pointer; }
+  button.ficha-gancho::before{ content:''; flex:none; width:18px; height:18px; border-radius:50%; border:2px solid #8da6bf; margin-top:4px; }
+  button.ficha-gancho[aria-pressed="true"]{ border-color:#7a6651; background:#f3eee7; }
+  button.ficha-gancho[aria-pressed="true"]::before{ border-color:#7a6651; background:#7a6651; box-shadow:inset 0 0 0 3px #fff; }
+  .ficha-cena.ok{ border-color:#3f7d5c; background:#f4faf6; }
+  .ficha-cena.adj{ border-color:#b0702a; background:#fff8ef; }
+  .ficha-estado{ border-radius:99px; padding:1px 11px; font-size:11.5px; font-weight:700; background:#efeae0; color:#8a7c77; }
+  .ficha-estado.ok{ background:#dcefe4; color:#3f7d5c; }
+  .ficha-estado.adj{ background:#fbe8cf; color:#b0702a; }
+  .ficha-botoes{ display:flex; flex-wrap:wrap; gap:8px; margin-top:16px; }
+  .ficha-botoes button{ font:inherit; font-size:13px; font-weight:700; cursor:pointer; border-radius:99px; border:1px solid #7a6651; background:#fff; color:#7a6651; padding:8px 16px; }
+  .ficha-botoes button.on{ background:#3f7d5c; border-color:#3f7d5c; color:#fff; }
+  .ficha-botoes button.cheio{ background:#7a6651; color:#fff; }
+  .ficha-botoes button:disabled{ opacity:.5; cursor:default; }
+  .ficha-resp{ margin-top:12px; }
+  .ficha-resp textarea, .ficha-nome input{ width:100%; font:inherit; font-size:15px; color:inherit; background:#fff; border:1px solid #e6e1da; border-radius:10px; padding:10px 12px; }
+  .ficha-resp textarea{ min-height:90px; resize:vertical; }
+  .ficha-enviado{ margin-top:10px; font-size:13.5px; background:#fff; border:1px dashed #b0702a; border-radius:10px; padding:7px 12px; line-height:1.55; white-space:pre-wrap; }
+  .ficha-enviado b{ color:#b0702a; }
+  .ficha-erro{ margin-top:8px; font-size:13px; color:var(--erro); }
+  .ficha-nome{ margin-bottom:14px; }
+  .ficha-nome label{ display:block; font-size:13px; margin-bottom:4px; }
+  .ficha-progresso{ display:flex; align-items:center; gap:12px; font-size:13px; font-weight:600; color:#8a7c77; margin-top:6px; }
+  .ficha-barra{ flex:1; max-width:180px; height:7px; border-radius:99px; background:#ebe3d0; overflow:hidden; }
+  .ficha-barra i{ display:block; height:100%; width:0; background:#3f7d5c; }
+
+  [hidden]{ display:none !important; }
+
+  @media (max-width:480px){
+    .cartao{ padding:20px; }
+    .capa{ padding:26px 20px 22px; }
+    .capa-assinatura{ font-size:.92rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="pagina">
+  <div id="topo" class="topo">
+    <div class="assinatura" data-criadora="nome"></div>
+    <span class="selo">Roteiro para aprovação</span>
+  </div>
+
+  <div id="estado-carregando" class="estado">
+    <div class="estado-icone">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8" opacity="0.3"/><path d="M21 12a9 9 0 0 0-9-9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </div>
+    Carregando roteiro...
+  </div>
+  <div id="estado-erro" class="estado" hidden>
+    <div class="estado-icone">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M12 9v4M12 17h.01M10.29 3.86l-8.18 14.14A2 2 0 0 0 3.82 21h16.36a2 2 0 0 0 1.71-3l-8.18-14.14a2 2 0 0 0-3.42 0z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+    <span id="estado-erro-texto">Este link não é válido ou o roteiro foi removido. Peça um novo link.</span>
+  </div>
+
+  <div id="conteudo" hidden>
+    <div id="rt-ficha" class="ficha" hidden></div>
+    <a id="rt-ref" class="faixa-ref" target="_blank" rel="noopener noreferrer" hidden>
+      <span><strong>Vídeo de referência</strong><small>Assista antes de gravar</small></span>
+      <span class="faixa-ref-botao">Assistir</span>
+    </a>
+
+    <header class="capa">
+      <div class="capa-topo">
+        <span class="capa-titulo-selo">Roteiro de Gravação<small data-criadora="por"></small></span>
+        <span class="capa-assinatura" data-criadora="arroba"></span>
+      </div>
+      <div class="capa-campos">
+        <div class="capa-campo capa-campo-marca">
+          <span class="capa-campo-rotulo">Marca</span>
+          <span id="rt-marca" class="capa-campo-valor"></span>
+          <span id="rt-campanha" class="capa-campo-campanha" hidden></span>
+        </div>
+        <div class="capa-campo">
+          <span class="capa-campo-rotulo">Produto</span>
+          <span id="rt-produto" class="capa-campo-valor">—</span>
+        </div>
+        <div class="capa-campo">
+          <span class="capa-campo-rotulo">Formato</span>
+          <span id="rt-formato" class="capa-campo-valor">—</span>
+        </div>
+        <div class="capa-campo" id="rt-total-campo" hidden>
+          <span class="capa-campo-rotulo">Tempo total</span>
+          <span id="rt-total" class="capa-campo-valor"></span>
+        </div>
+        <div class="capa-campo" id="rt-qtd-campo" hidden>
+          <span class="capa-campo-rotulo">Cenas</span>
+          <span id="rt-qtd" class="capa-campo-valor"></span>
+        </div>
+      </div>
+    </header>
+
+    <div id="rt-conteudo-cartao" class="cartao" hidden>
+      <div class="destaque">
+        <h3>Roteiro</h3>
+        <div id="rt-conteudo" class="rt-doc"></div>
+      </div>
+    </div>
+
+    <div id="rt-moodboard-secao" hidden>
+      <p class="secao-titulo"><span>Moodboard</span></p>
+      <div class="moodboard-cores-grid">
+        <div id="rt-moodboard"></div>
+        <div id="rt-cores" class="cores-lista" hidden></div>
+      </div>
+    </div>
+
+    <div class="conceito-direcao-grid">
+      <div id="rt-conceito-cartao" class="cartao" hidden>
+        <p class="secao-titulo numerada"><span class="num">01</span><span>Conceito</span></p>
+        <p id="rt-conceito" class="campo-texto"></p>
+      </div>
+
+      <div id="rt-direcao-cartao" class="cartao" hidden>
+        <p class="secao-titulo numerada"><span class="num">02</span><span>Direção de cena</span></p>
+        <div class="direcao-grid">
+          <div class="direcao-item" id="rt-direcao-cenario-item" hidden><span class="direcao-label">Cenário</span><p id="rt-direcao-cenario" class="campo-texto leve"></p></div>
+          <div class="direcao-item" id="rt-direcao-luz-item" hidden><span class="direcao-label">Luz</span><p id="rt-direcao-luz" class="campo-texto leve"></p></div>
+          <div class="direcao-item" id="rt-direcao-figurino-item" hidden><span class="direcao-label">Figurino e beleza</span><p id="rt-direcao-figurino" class="campo-texto leve"></p></div>
+          <div class="direcao-item" id="rt-direcao-edicao-item" hidden><span class="direcao-label">Edição</span><p id="rt-direcao-edicao" class="campo-texto leve"></p></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="rt-cenas-secao">
+      <p class="secao-titulo"><span>Cenas</span><span id="rt-cenas-contagem" class="secao-contagem"></span></p>
+      <div id="rt-cenas"></div>
+    </div>
+
+    <div id="rt-notas-cartao" class="cartao" hidden>
+      <p class="secao-titulo"><span>Notas de gravação</span></p>
+      <ul id="rt-notas" class="notas-lista"></ul>
+    </div>
+
+
+    <div id="rt-comentario" class="cartao" hidden>
+      <div class="comentario-titulo">Deixar um comentário</div>
+      <p class="comentario-sub">Alguma observação sobre o roteiro? Escreve aqui que eu recebo.</p>
+      <input type="text" id="cm-autor" class="cm-input" placeholder="Seu nome (opcional)" maxlength="100">
+      <textarea id="cm-mensagem" class="cm-textarea" placeholder="Escreva seu comentário..." maxlength="2000"></textarea>
+      <button type="button" id="cm-enviar" class="cm-botao">Enviar comentário</button>
+      <p id="cm-status" class="cm-status" hidden></p>
+    </div>
+  </div>
+
+  <div class="rodape">
+    <p><span class="assinatura-mini" data-criadora="nome"></span></p>
+    <p>Dúvidas ou ajustes? É só responder a mensagem que te mandou esse link.</p>
+  </div>
+</div>
+
+<script src="roteiro-parser.js"></script>
+<script>
+(function () {
+  // Supabase da Rayra: só a chave pública. O acesso é protegido pelas funções do
+  // banco (roteiro_publico / roteiro_responder / roteiro_comentar), que conferem
+  // id + token e a validade do link.
+  var SUPABASE_URL = 'https://ayhgsfccyxkxklkiqloz.supabase.co';
+  var SUPABASE_CHAVE = 'sb_publishable_W5CC0tOVnjJkeaHb1L7bYQ_r411iNx6';
+  var CRIADORA = { nome: '', instagram: '' };
+
+  function rpc(nome, corpo) {
+    return fetch(SUPABASE_URL + '/rest/v1/rpc/' + nome, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', apikey: SUPABASE_CHAVE },
+      body: JSON.stringify(corpo),
+    }).then(function (r) {
+      return r.json().then(function (j) {
+        if (!r.ok) throw new Error((j && j.message) || 'erro');
+        return j;
+      });
+    });
+  }
+
+  function aplicarCriadora(c) {
+    CRIADORA.nome = (c && c.nome) || '';
+    CRIADORA.instagram = String((c && c.instagram) || '').replace(/^@/, '');
+    document.querySelectorAll('[data-criadora="nome"]').forEach(function (el) { el.textContent = CRIADORA.nome; });
+    document.querySelectorAll('[data-criadora="por"]').forEach(function (el) { el.textContent = CRIADORA.nome ? 'por ' + CRIADORA.nome : ''; });
+    document.querySelectorAll('[data-criadora="arroba"]').forEach(function (el) { el.textContent = CRIADORA.instagram ? '@' + CRIADORA.instagram : ''; });
+  }
+
+  function texto(el, valor) {
+    el.textContent = valor || '';
+  }
+
+  function escapeHtml(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  function mostrarErro(mensagem) {
+    document.getElementById('estado-carregando').hidden = true;
+    if (mensagem) document.getElementById('estado-erro-texto').textContent = mensagem;
+    document.getElementById('estado-erro').hidden = false;
+  }
+
+  // Converte "#rrggbb" (ou "#rgb") em [r,g,b] pra usar como custom property
+  // --marca-rgb, seguindo o mesmo padrão de --ink-70 etc (rgba(var(--x-rgb),
+  // alpha) em vez de color-mix(), por segurança de suporte de navegador).
+  function hexParaRgb(hex) {
+    if (!hex) return null;
+    var limpo = String(hex).trim().replace('#', '');
+    if (limpo.length === 3) limpo = limpo.split('').map(function (c) { return c + c; }).join('');
+    if (!/^[0-9a-fA-F]{6}$/.test(limpo)) return null;
+    var num = parseInt(limpo, 16);
+    return [(num >> 16) & 255, (num >> 8) & 255, num & 255];
+  }
+
+  function luminanciaRelativa(rgb) {
+    return (0.299 * rgb[0] + 0.587 * rgb[1] + 0.114 * rgb[2]) / 255;
+  }
+
+  // Sobrescreve --marca-rgb (default = cor padrão do painel) quando o roteiro
+  // tem marca_cor. Escolhe texto branco/escuro na capa conforme a luminância
+  // da cor, pra nunca ficar ilegível independente do tom escolhido pela marca.
+  // --marca-texto-sobre-branco resolve o caso inverso: quando a própria cor
+  // da marca é clara demais pra servir de TEXTO em cima de fundo branco
+  // (rótulos, tags de tempo), cai pra cor padrão em vez de sumir.
+  function aplicarTemaMarca(marcaCor) {
+    var rgb = hexParaRgb(marcaCor);
+    if (!rgb) return;
+    var root = document.documentElement.style;
+    var luminancia = luminanciaRelativa(rgb);
+    root.setProperty('--marca-rgb', rgb.join(', '));
+    root.setProperty('--marca-texto-sobre-branco', luminancia > 0.6 ? '#7a6651' : 'var(--marca)');
+    root.setProperty('--marca-texto-capa', luminancia > 0.6 ? '#4b3935' : '#fff');
+  }
+
+  // Quadro livre de fotos — reaproveitado pelo moodboard geral e pela
+  // galeria de cada cena. Cada foto fica no x/y que a criadora escolheu no
+  // painel (arrastando), todas com a mesma largura e a altura original da
+  // imagem — não muda conforme a quantidade, só a posição é livre (pode
+  // sobrepor, como colagem). São só visuais, sem link/clique.
+  function quadroLivre(imagens, variante) {
+    if (!imagens || imagens.length === 0) return '';
+    var sufixo = variante ? ' quadro-' + variante : '';
+    var sufixoFoto = variante ? ' foto-' + variante : '';
+    var larguraPadrao = variante === 'cena' ? 36 : 24;
+    return (
+      '<div class="quadro-livre' + sufixo + '">' +
+      imagens
+        .map(function (ref) {
+          var url = ref && ref.url ? ref.url : ref;
+          var rotulo = ref && ref.rotulo ? ref.rotulo : '';
+          var x = ref && typeof ref.x === 'number' ? ref.x : 20;
+          var y = ref && typeof ref.y === 'number' ? ref.y : 20;
+          var w = ref && typeof ref.w === 'number' ? ref.w : larguraPadrao;
+          return (
+            '<div class="foto-livre' + sufixoFoto + '" style="left:' + x + '%; top:' + y + '%; width:' + w + '%;">' +
+            '<img src="' + escapeHtml(url) + '" alt="Referência visual">' +
+            (rotulo ? '<span class="foto-legenda">' + escapeHtml(rotulo) + '</span>' : '') +
+            '</div>'
+          );
+        })
+        .join('') +
+      '</div>'
+    );
+  }
+
+  function campo(rotulo, valor, leve, destaque) {
+    if (!valor) return '';
+    return (
+      '<div>' +
+      '<p class="campo-rotulo' + (destaque ? ' campo-rotulo-destaque' : '') + '">' + rotulo + '</p>' +
+      '<p class="campo-texto' + (leve ? ' leve' : '') + '">' + escapeHtml(valor) + '</p>' +
+      '</div>'
+    );
+  }
+
+  function colTexto(c) {
+    var fala = c.fala_repetida
+      ? '<div class="fala-repetida"><p class="campo-rotulo">Mesma fala</p><p class="campo-texto">' + escapeHtml(c.fala_repetida) + '</p></div>'
+      : campo('Narração', c.fala, false, true);
+    var blocos = [
+      fala,
+      campo('O que fazer', c.o_que_fazer),
+      campo('Cena', c.descricao_cena, true, true),
+      campo('Enquadramento', c.enquadramento, true),
+      campo('Referência', c.referencia, true),
+    ]
+      .filter(Boolean)
+      .join('');
+    return '<div class="cena-texto">' + (blocos || '<p class="campo-texto vazio">Sem detalhes ainda.</p>') + '</div>';
+  }
+
+  // Cenas lidas do texto + o que só existe no banco (as fotos).
+  function juntarCenas(doTexto, doBanco) {
+    var banco = doBanco || [];
+    if (!doTexto.length) return banco;
+    if (banco.length && banco.length !== doTexto.length) return banco;
+    return doTexto.map(function (cena, i) {
+      var junta = {};
+      var base = banco[i] || {};
+      Object.keys(base).forEach(function (k) { junta[k] = base[k]; });
+      Object.keys(cena).forEach(function (k) { if (cena[k]) junta[k] = cena[k]; });
+      return junta;
+    });
+  }
+
+  // "2,5s" -> duração; "0:02-0:04,5" -> momento em que a cena acaba.
+  function lerTempo(t) {
+    var limpo = String(t || '').trim().replace(/,/g, '.');
+    var d = limpo.match(/^(\d+(?:\.\d+)?)\s*(?:s|seg|segundos?)$/i);
+    if (d) return { duracao: Number(d[1]) };
+    var f = limpo.match(/^\d+:\d{2}(?:\.\d+)?\s*(?:[-–—]|a|até)\s*(\d+):(\d{2}(?:\.\d+)?)$/i);
+    if (f) return { fim: Number(f[1]) * 60 + Number(f[2]) };
+    return null;
+  }
+
+  // Só mostra o total se TODAS as cenas tiverem tempo no mesmo formato.
+  function tempoTotal(cenas) {
+    var tempos = cenas.map(function (c) { return lerTempo(c.tempo || c.faixa_tempo); });
+    if (!tempos.length || tempos.some(function (t) { return !t; })) return '';
+    var total = 0;
+    if (tempos.every(function (t) { return t.duracao != null; })) tempos.forEach(function (t) { total += t.duracao; });
+    else if (tempos.every(function (t) { return t.fim != null; })) total = tempos[tempos.length - 1].fim;
+    else return '';
+    return String(Math.round(total * 10) / 10).replace('.', ',') + 's';
+  }
+
+  function mostrarResumo(roteiro, lido, cenas) {
+    var ref = document.getElementById('rt-ref');
+    ref.hidden = !lido.link;
+    if (lido.link) ref.href = lido.link;
+
+    var total = roteiro.duracao_prevista ? '' : tempoTotal(cenas);
+    document.getElementById('rt-total-campo').hidden = !total;
+    texto(document.getElementById('rt-total'), total);
+    document.getElementById('rt-qtd-campo').hidden = !cenas.length;
+    texto(document.getElementById('rt-qtd'), String(cenas.length || ''));
+
+    document.getElementById('rt-notas-cartao').hidden = !lido.notas.length || !cenas.length;
+    document.getElementById('rt-notas').innerHTML = lido.notas.map(function (n) { return '<li>' + escapeHtml(n) + '</li>'; }).join('');
+  }
+
+  function montarCenas(cenas) {
+    var ultimaFala = '';
+    return cenas
+      .map(function (c, i) {
+        var tipo = c.tipo || c.tipo_cena || '';
+        var repetida = /^\(?mesma(\s+fala)?\)?\.?$/i.test(c.fala || '') || (!c.fala && /mesma/i.test(tipo));
+        c.fala_repetida = repetida ? ultimaFala : '';
+        if (repetida && ultimaFala) c.fala = '';
+        else if (c.fala) ultimaFala = c.fala;
+
+        var classeTipo = /ao\s*vivo|som\s*direto/i.test(tipo) ? ' tipo-ao-vivo' : /cta/i.test(tipo) ? ' tipo-cta' : '';
+        var tempo = c.tempo || c.faixa_tempo;
+        var temFotos = c.referencias_imagens && c.referencias_imagens.length > 0;
+        return (
+          '<article class="cena' + (classeTipo === ' tipo-ao-vivo' ? ' cena-ao-vivo' : '') + '">' +
+          '<div class="cena-cabecalho">' +
+          '<div class="cena-topo-linha">' +
+          '<span class="cena-numero-selo">' +
+          '<span class="cena-numero-fundo">' + String(i + 1).padStart(2, '0') + '</span>' +
+          '<span class="cena-numero-label">Cena</span>' +
+          '</span>' +
+          (c.funcao_cena ? '<span class="cena-funcao-tag">' + escapeHtml(c.funcao_cena) + '</span>' : '') +
+          (tipo ? '<span class="cena-tipo-tag' + classeTipo + '">' + escapeHtml(tipo) + '</span>' : '') +
+          (tempo ? '<span class="cena-faixa-tempo">' + escapeHtml(tempo) + '</span>' : '') +
+          '</div>' +
+          '</div>' +
+          '<div class="cena-corpo' + (temFotos ? '' : ' cena-sem-fotos') + '">' +
+          (temFotos ? '<div class="cena-fotos">' + quadroLivre(c.referencias_imagens, 'cena') + '</div>' : '') +
+          colTexto(c) +
+          '</div>' +
+          '</article>'
+        );
+      })
+      .join('');
+  }
+
+    // Lê o texto do roteiro. Tem que ser IGUAL no painel e no link público.
+    // Antes da 1ª cena: "Referência: link". Dentro da cena (tudo opcional): Tempo, Tipo,
+    // Fala, Detalhes, Enquadramento, Referência. No fim: "Notas de gravação:".
+    // Leitor único compartilhado com o painel (roteiro-parser.js).
+    function lerRoteiro(texto) {
+      return RoteiroParser.ler(texto);
+    }
+
+    // O editor guarda HTML: cada parágrafo/linha vira uma linha de texto, inclusive a
+    // primeira, que o navegador costuma deixar solta antes do primeiro <div>.
+    function extrairRoteiroDoConteudo(html) {
+      return RoteiroParser.lerHtml(html);
+    }
+
+  // ---------- Ficha de gravação (roteiros salvos em blocos) ----------
+  // Folha creme com conceito, ganchos e roteiro cena a cena. Roteiros que ainda
+  // não viraram blocos continuam na apresentação de antes (renderizar).
+  // Campo vazio simplesmente não aparece pra marca.
+  function folgaDoQuadro(raiz) {
+    raiz.querySelectorAll('.quadro-livre').forEach(function (quadro) {
+      var medir = function () {
+        var q = quadro.getBoundingClientRect();
+        var acima = 0;
+        var abaixo = 0;
+        quadro.querySelectorAll('.foto-livre').forEach(function (foto) {
+          var r = foto.getBoundingClientRect();
+          acima = Math.max(acima, q.top - r.top);
+          abaixo = Math.max(abaixo, r.bottom - q.bottom);
+        });
+        quadro.style.marginTop = Math.ceil(acima) + 'px';
+        quadro.style.marginBottom = Math.ceil(abaixo) + 12 + 'px';
+      };
+      medir();
+      quadro.querySelectorAll('img').forEach(function (img) { img.addEventListener('load', medir); });
+      if (window.ResizeObserver) new ResizeObserver(medir).observe(quadro);
+    });
+  }
+
+  function renderizarFicha(roteiro, cenas, extra) {
+    var interativa = !!(extra && extra.respostas_ativas) && roteiro.status !== 'Entregue';
+    var tem = function (t) { return !!(t && String(t).trim()); };
+    var e = escapeHtml;
+    var secao = 0;
+    function abrirSecao(titulo) {
+      secao++;
+      return '<section class="ficha-sec"><h2><i>' + String(secao).padStart(2, '0') + '</i> ' + titulo + '</h2>';
+    }
+    function fotos(lista) {
+      var validas = (lista || []).filter(function (f) { return f && (f.url || typeof f === 'string'); });
+      if (!validas.length) return '';
+      return (
+        '<div class="ficha-fotos' + (validas.length === 1 ? ' uma' : '') + '">' +
+        validas
+          .map(function (f) {
+            var url = f.url || f;
+            return '<figure><a href="' + e(url) + '" target="_blank" rel="noopener noreferrer"><img src="' + e(url) + '" alt="' + e(f.rotulo || 'Referência visual da cena') + '" loading="lazy"></a>' + (tem(f.rotulo) ? '<figcaption>' + e(f.rotulo) + '</figcaption>' : '') + '</figure>';
+          })
+          .join('') +
+        '</div>'
+      );
+    }
+
+    var marca = tem(roteiro.marca) ? roteiro.marca : '';
+    var formatos = roteiro.formatos && roteiro.formatos.length ? roteiro.formatos : tem(roteiro.formato_video) ? [roteiro.formato_video] : [];
+    var tags = String(roteiro.tags_conceito || '').split(',').map(function (t) { return t.trim(); }).filter(Boolean);
+    var ganchos = (roteiro.ganchos || []).map(function (g, i) { return { t: g, i: i }; }).filter(function (g) { return tem(g.t); });
+
+    var h = '<div class="ficha-listras"></div>' +
+      '<span class="ficha-mini">Ficha de gravação</span>' +
+      '<h1>Vídeo para ' + e(marca || 'a marca') + '</h1>';
+
+    var meta = [
+      ['Marca', marca],
+      ['Produto', roteiro.produto],
+      ['Campanha', roteiro.campanha],
+    ].filter(function (par) { return tem(par[1]); });
+    if (meta.length) {
+      h += '<div class="ficha-meta">' + meta.map(function (par) { return '<p><span class="ficha-mini">' + par[0] + '</span>' + e(par[1]) + '</p>'; }).join('') + '</div>';
+    }
+    if (formatos.length) h += '<div class="ficha-chips">' + formatos.map(function (f) { return '<span>' + e(f) + '</span>'; }).join('') + '</div>';
+
+    if (tem(roteiro.conceito) || tags.length) {
+      h += abrirSecao('Conceito') +
+        (tem(roteiro.conceito) ? '<p class="ficha-texto">' + e(roteiro.conceito) + '</p>' : '') +
+        (tags.length ? '<div class="ficha-chips tags">' + tags.map(function (t) { return '<span>' + e(t) + '</span>'; }).join('') + '</div>' : '') +
+        '</section>';
+    }
+
+    var direcao = [
+      ['Cenário', roteiro.direcao_cenario],
+      ['Luz', roteiro.direcao_luz],
+      ['Figurino e beleza', roteiro.direcao_figurino],
+      ['Edição', roteiro.direcao_edicao],
+    ].filter(function (par) { return tem(par[1]); });
+    if (direcao.length) {
+      h += abrirSecao('Direção de cena') + '<div class="ficha-grade">' + direcao.map(function (par) { return '<div><small>' + par[0] + '</small><p>' + e(par[1]) + '</p></div>'; }).join('') + '</div></section>';
+    }
+
+    var mood = roteiro.moodboard_imagens || [];
+    var cores = (roteiro.cores || []).filter(function (c) { return c && (c.hex || c.rotulo); });
+    if (mood.length || cores.length) {
+      h += abrirSecao('Moodboard e cores') +
+        (mood.length ? quadroLivre(mood, 'moodboard') : '') +
+        (cores.length ? '<div class="cores-lista">' + cores.map(function (c) {
+          return '<span class="cor-chip"><span class="cor-chip-topo"><span class="cor-chip-bolinha" style="background:' + e(c.hex || '#ccc') + '"></span>' +
+            (c.rotulo ? '<span class="cor-chip-rotulo">' + e(c.rotulo) + '</span>' : '') + '</span>' +
+            (c.hex ? '<span class="cor-chip-hex">' + e(c.hex) + '</span>' : '') + '</span>';
+        }).join('') + '</div>' : '') +
+        '</section>';
+    }
+
+    if (ganchos.length) {
+      var abre = abrirSecao(ganchos.length > 1 ? 'Opções de gancho' : 'O gancho');
+      if (interativa) abre = abre.replace('</h2>', '<small>escolha o preferido</small></h2>');
+      h += abre +
+        ganchos.map(function (g) {
+          return interativa
+            ? '<button type="button" class="ficha-gancho" data-gancho="' + g.i + '" aria-pressed="' + (roteiro.gancho_escolhido === g.i) + '">“' + e(g.t) + '”</button>'
+            : '<div class="ficha-gancho">“' + e(g.t) + '”</div>';
+        }).join('') +
+        (interativa ? '<p class="ficha-erro" id="ficha-erro-gancho" hidden></p>' : '') +
+        '</section>';
+    }
+
+    h += abrirSecao('Roteiro cena a cena');
+    if (interativa) h += '<div class="ficha-nome"><label for="ficha-nome">Seu nome (opcional)</label><input type="text" id="ficha-nome" maxlength="100"></div>';
+    h += '<div class="ficha-tempos">' + cenas.map(function (c, i) {
+      return '<span><b>' + (i + 1) + ' · ' + e(c.funcao_cena || 'Cena') + '</b>' + e(c.faixa_tempo || '') + '</span>';
+    }).join('') + '</div>';
+    h += cenas.map(function (c, i) {
+      var campos = [
+        ['Ação da criadora', c.descricao_cena],
+        ['Enquadramento', c.enquadramento],
+        ['B-roll', c.broll],
+        ['Texto na tela', c.texto_tela],
+      ].filter(function (par) { return tem(par[1]); });
+      return (
+        '<article class="ficha-cena" data-cena="' + e(c.id || '') + '">' +
+        '<div class="ficha-cena-topo"><span class="ficha-cena-n">' + String(i + 1).padStart(2, '0') + '</span><h3>' + e(c.funcao_cena || 'Cena ' + (i + 1)) + '</h3>' +
+        (tem(c.faixa_tempo) ? '<span class="ficha-pilula">' + e(c.faixa_tempo) + '</span>' : '') + '</div>' +
+        (tem(c.fala) ? '<p class="ficha-fala">' + e(c.fala) + '</p>' : '') +
+        (campos.length ? '<div class="ficha-grade">' + campos.map(function (par) { return '<div><small>' + par[0] + '</small><p>' + e(par[1]) + '</p></div>'; }).join('') + '</div>' : '') +
+        fotos(c.referencias_imagens) +
+        (interativa ? '<div class="ficha-acoes"></div>' : '') +
+        '</article>'
+      );
+    }).join('');
+    if (interativa) h += '<div class="ficha-progresso"><span id="ficha-contagem"></span><span class="ficha-barra"><i id="ficha-barra"></i></span></div>';
+    h += '</section>';
+
+    h += '<div class="ficha-assinatura">' + (CRIADORA.nome ? '<strong>' + e(CRIADORA.nome) + '</strong>' : '') + 'UGC creator' + (CRIADORA.instagram ? ' · @' + e(CRIADORA.instagram) : '') + ' · Portfólio: <a href="' + e(location.origin) + '" target="_blank" rel="noopener">' + e(location.host) + '</a></div>';
+
+    var ficha = document.getElementById('rt-ficha');
+    ficha.innerHTML = h;
+    // a cor da marca, quando escolhida, pinta as listras e a barra da fala
+    var rgb = hexParaRgb(roteiro.marca_cor);
+    if (rgb) ficha.style.setProperty('--acento', 'rgb(' + rgb.join(',') + ')');
+
+    // esconde a apresentação antiga: fica só a ficha e a caixa de comentário
+    aplicarTemaMarca(roteiro.marca_cor);
+    Array.prototype.forEach.call(document.getElementById('conteudo').children, function (el) {
+      if (el !== ficha && el.id !== 'rt-comentario') el.hidden = true;
+    });
+    ficha.hidden = false;
+    document.body.classList.add('modo-ficha');
+    document.getElementById('topo').hidden = true;
+    document.getElementById('estado-carregando').hidden = true;
+    document.getElementById('conteudo').hidden = false;
+    folgaDoQuadro(ficha);
+    document.title = (marca ? marca + ' — ' : '') + 'Roteiro para aprovação';
+    if (interativa) ligarRespostas(ficha, roteiro, cenas, (extra && extra.respostas) || []);
+  }
+
+  // Botões da marca: escolher gancho, aprovar cena, comentar e sugerir outro texto.
+  function ligarRespostas(ficha, roteiro, cenas, respostas) {
+    var porId = {};
+    cenas.forEach(function (c) { porId[c.id] = { fala: c.fala || '', situacao: c.status_marca || null, modo: null, texto: '', enviando: false, erro: '' }; });
+    var campoNome = document.getElementById('ficha-nome');
+    try { campoNome.value = localStorage.getItem('roteiro-nome') || ''; } catch (err) { /* sem armazenamento */ }
+    campoNome.addEventListener('input', function () {
+      try { localStorage.setItem('roteiro-nome', campoNome.value); } catch (err) { /* sem armazenamento */ }
+    });
+
+    function enviar(dados) {
+      var params = new URLSearchParams(window.location.search);
+      dados.id = params.get('id');
+      dados.token = params.get('token');
+      dados.autor = campoNome.value.trim();
+      return rpc('roteiro_responder', {
+        p_id: dados.id,
+        p_token: dados.token,
+        p_tipo: dados.tipo,
+        p_cena_id: dados.cena_id || null,
+        p_gancho: dados.gancho === undefined ? null : dados.gancho,
+        p_texto: dados.texto || null,
+        p_autor: dados.autor || null,
+      })
+        .then(function (resp) {
+          if (!resp || !resp.ok) throw new Error((resp && resp.error) || 'erro');
+          return resp;
+        });
+    }
+
+    function pintarContagem() {
+      var aprovadas = cenas.filter(function (c) { return porId[c.id].situacao === 'aprovada'; }).length;
+      document.getElementById('ficha-contagem').textContent = aprovadas + ' de ' + cenas.length + (cenas.length === 1 ? ' cena aprovada' : ' cenas aprovadas');
+      document.getElementById('ficha-barra').style.width = (cenas.length ? Math.round((aprovadas * 100) / cenas.length) : 0) + '%';
+    }
+
+    function pintarCena(id) {
+      var s = porId[id];
+      var artigo = ficha.querySelector('.ficha-cena[data-cena="' + id + '"]');
+      if (!artigo) return;
+      artigo.classList.toggle('ok', s.situacao === 'aprovada');
+      artigo.classList.toggle('adj', s.situacao === 'ajuste');
+      var estado = s.situacao === 'aprovada' ? '<span class="ficha-estado ok">Aprovada</span>' : s.situacao === 'ajuste' ? '<span class="ficha-estado adj">Ajuste pedido</span>' : '<span class="ficha-estado">Aguardando</span>';
+      var antigo = artigo.querySelector('.ficha-estado');
+      if (antigo) antigo.remove();
+      artigo.querySelector('.ficha-cena-topo').insertAdjacentHTML('beforeend', estado);
+
+      var h = '<div class="ficha-botoes">' +
+        '<button type="button" data-acao="aprovar" class="' + (s.situacao === 'aprovada' ? 'on' : '') + '">' + (s.situacao === 'aprovada' ? '✓ Cena aprovada' : 'Aprovar cena') + '</button>' +
+        '<button type="button" data-acao="comentario">Comentar</button>' +
+        '<button type="button" data-acao="sugestao">Sugerir outro texto</button></div>';
+      if (s.modo) {
+        h += '<div class="ficha-resp"><textarea maxlength="2000" aria-label="' + (s.modo === 'sugestao' ? 'Seu texto sugerido' : 'Seu comentário') + '" placeholder="' + (s.modo === 'sugestao' ? 'Escreva como ficaria a fala' : 'Escreva seu comentário') + '">' + escapeHtml(s.texto) + '</textarea>' +
+          '<div class="ficha-botoes"><button type="button" data-acao="enviar" class="cheio">Enviar</button><button type="button" data-acao="cancelar">Cancelar</button></div></div>';
+      }
+      respostas.filter(function (r) { return r.cena_id === id; }).forEach(function (r) {
+        h += '<div class="ficha-enviado"><b>' + (r.tipo === 'sugestao' ? 'Texto sugerido' : 'Comentário') + (r.autor ? ' de ' + escapeHtml(r.autor) : '') + ':</b> ' + escapeHtml(r.texto) + '</div>';
+      });
+      if (s.erro) h += '<p class="ficha-erro">' + escapeHtml(s.erro) + '</p>';
+      var acoes = artigo.querySelector('.ficha-acoes');
+      acoes.innerHTML = h;
+      if (s.enviando) acoes.querySelectorAll('button').forEach(function (b) { b.disabled = true; });
+    }
+
+    function mandarDaCena(id, dados) {
+      var s = porId[id];
+      s.enviando = true;
+      s.erro = '';
+      pintarCena(id);
+      dados.cena_id = id;
+      enviar(dados)
+        .then(function (resp) {
+          s.situacao = resp.situacao;
+          if (resp.resposta) respostas.push(resp.resposta);
+          s.modo = null;
+          s.texto = '';
+        })
+        .catch(function (err) {
+          console.error('Erro ao responder:', err);
+          s.erro = 'Não deu pra enviar agora. Tenta de novo em instantes.';
+        })
+        .then(function () {
+          s.enviando = false;
+          pintarCena(id);
+          pintarContagem();
+        });
+    }
+
+    ficha.addEventListener('input', function (ev) {
+      if (ev.target.tagName !== 'TEXTAREA') return;
+      porId[ev.target.closest('.ficha-cena').getAttribute('data-cena')].texto = ev.target.value;
+    });
+
+    ficha.addEventListener('click', function (ev) {
+      var gancho = ev.target.closest('button[data-gancho]');
+      if (gancho) {
+        var escolhido = Number(gancho.getAttribute('data-gancho'));
+        var novo = gancho.getAttribute('aria-pressed') === 'true' ? null : escolhido;
+        var aviso = document.getElementById('ficha-erro-gancho');
+        aviso.hidden = true;
+        enviar({ tipo: 'gancho', gancho: novo })
+          .then(function () {
+            ficha.querySelectorAll('button[data-gancho]').forEach(function (b) {
+              b.setAttribute('aria-pressed', String(Number(b.getAttribute('data-gancho')) === novo));
+            });
+          })
+          .catch(function (err) {
+            console.error('Erro ao escolher o gancho:', err);
+            aviso.textContent = 'Não deu pra salvar a escolha. Tenta de novo.';
+            aviso.hidden = false;
+          });
+        return;
+      }
+      var botao = ev.target.closest('button[data-acao]');
+      if (!botao) return;
+      var id = botao.closest('.ficha-cena').getAttribute('data-cena');
+      var s = porId[id];
+      var acao = botao.getAttribute('data-acao');
+      if (acao === 'aprovar') return mandarDaCena(id, { tipo: s.situacao === 'aprovada' ? 'desaprovar' : 'aprovar' });
+      if (acao === 'enviar') {
+        if (!s.texto.trim()) return;
+        return mandarDaCena(id, { tipo: s.modo, texto: s.texto });
+      }
+      s.modo = acao === 'cancelar' ? null : acao;
+      s.texto = acao === 'sugestao' ? s.fala : '';
+      s.erro = '';
+      pintarCena(id);
+      var area = ficha.querySelector('.ficha-cena[data-cena="' + id + '"] textarea');
+      if (area) area.focus();
+    });
+
+    cenas.forEach(function (c) { pintarCena(c.id); });
+    pintarContagem();
+  }
+
+  function renderizar(roteiro, cenasBanco) {
+    aplicarTemaMarca(roteiro.marca_cor);
+    document.getElementById('topo').hidden = true;
+    texto(document.getElementById('rt-marca'), roteiro.marca || 'Roteiro');
+    texto(document.getElementById('rt-produto'), roteiro.produto || '—');
+    if (roteiro.campanha) {
+      document.getElementById('rt-campanha').hidden = false;
+      texto(document.getElementById('rt-campanha'), roteiro.campanha);
+    }
+
+    var formato = [roteiro.tipo_conteudo, roteiro.duracao_prevista].filter(Boolean).join(' · ');
+    texto(document.getElementById('rt-formato'), formato || '—');
+
+    var temCores = roteiro.cores && roteiro.cores.length > 0;
+    document.getElementById('rt-cores').hidden = !temCores;
+    if (temCores) {
+      document.getElementById('rt-cores').innerHTML = roteiro.cores
+        .map(function (c) {
+          return (
+            '<span class="cor-chip">' +
+            '<span class="cor-chip-topo"><span class="cor-chip-bolinha" style="background:' + escapeHtml(c.hex || '#ccc') + '"></span>' +
+            (c.rotulo ? '<span class="cor-chip-rotulo">' + escapeHtml(c.rotulo) + '</span>' : '') + '</span>' +
+            (c.hex ? '<span class="cor-chip-hex">' + escapeHtml(c.hex) + '</span>' : '') +
+            '</span>'
+          );
+        })
+        .join('');
+    }
+
+    document.getElementById('rt-conceito-cartao').hidden = !roteiro.conceito;
+    if (roteiro.conceito) texto(document.getElementById('rt-conceito'), roteiro.conceito);
+
+    var direcaoCampos = [
+      ['cenario', roteiro.direcao_cenario],
+      ['luz', roteiro.direcao_luz],
+      ['figurino', roteiro.direcao_figurino],
+      ['edicao', roteiro.direcao_edicao],
+    ];
+    var temDirecao = false;
+    direcaoCampos.forEach(function (par) {
+      var preenchido = !!par[1];
+      if (preenchido) temDirecao = true;
+      document.getElementById('rt-direcao-' + par[0] + '-item').hidden = !preenchido;
+      if (preenchido) texto(document.getElementById('rt-direcao-' + par[0]), par[1]);
+    });
+    document.getElementById('rt-direcao-cartao').hidden = !temDirecao;
+
+    // O editor novo (painel > UGC/Publi > Roteiro) escreve tudo num único
+    // campo de texto rico, sem cadastrar cena por cena. Se já não vierem
+    // cenas prontas do banco (roteiro de antes dessa mudança), tenta
+    // reconhecer a estrutura "Cena N — Tipo / Fala: / Detalhes:" dentro do
+    // texto pra manter a apresentação em cards. Sem esse padrão, cai pro
+    // documento corrido (comportamento de antes, sem quebrar nada).
+    // O texto do roteiro manda (é onde ficam tempo, tipo, enquadramento e referência);
+    // do banco vêm as fotos de cada cena. Roteiro antigo, cujo texto não bate com as
+    // cenas salvas, continua mostrando o que está no banco.
+    var lido = extrairRoteiroDoConteudo(roteiro.conteudo);
+    var cenas = juntarCenas(lido.cenas, cenasBanco);
+    mostrarResumo(roteiro, lido, cenas);
+
+    var mostrarDocumentoCorrido = !!roteiro.conteudo && cenas.length === 0;
+    document.getElementById('rt-conteudo-cartao').hidden = !mostrarDocumentoCorrido;
+    if (mostrarDocumentoCorrido) {
+      // O conteúdo só é escrito pela própria criadora, autenticada, no editor
+      // do painel — não é texto vindo de terceiro, então innerHTML aqui é
+      // seguro (ao contrário de aceitar HTML de qualquer formulário público).
+      document.getElementById('rt-conteudo').innerHTML = roteiro.conteudo;
+    }
+
+    var temMoodboard = roteiro.moodboard_imagens && roteiro.moodboard_imagens.length > 0;
+    document.getElementById('rt-moodboard-secao').hidden = !temMoodboard;
+    if (temMoodboard) {
+      document.getElementById('rt-moodboard').innerHTML = quadroLivre(roteiro.moodboard_imagens, 'moodboard');
+    }
+
+    // Sem cena nenhuma reconhecida mas com texto exibido no documento
+    // corrido acima, a seção "Cenas" (vazia) só atrapalharia — some com ela.
+    document.getElementById('rt-cenas-secao').hidden = mostrarDocumentoCorrido;
+
+    var cont = document.getElementById('rt-cenas');
+    var contagem = document.getElementById('rt-cenas-contagem');
+    contagem.textContent = cenas && cenas.length ? '· ' + cenas.length : '';
+
+    if (mostrarDocumentoCorrido) {
+      // nada a montar em #rt-cenas — a seção inteira está escondida acima.
+    } else if (!cenas || cenas.length === 0) {
+      cont.innerHTML = '<div class="cena"><div class="cena-cabecalho"><span class="campo-texto vazio">Nenhuma cena cadastrada ainda.</span></div></div>';
+    } else {
+      cont.innerHTML = montarCenas(cenas);
+    }
+
+    document.getElementById('estado-carregando').hidden = true;
+    document.getElementById('conteudo').hidden = false;
+    document.title = (roteiro.marca ? roteiro.marca + ' — ' : '') + 'Roteiro para aprovação';
+  }
+
+  var params = new URLSearchParams(window.location.search);
+  var id = params.get('id');
+  var token = params.get('token');
+
+  if (!id || !token) {
+    mostrarErro();
+    return;
+  }
+
+  var UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+  if (!UUID.test(id) || !UUID.test(token)) {
+    mostrarErro();
+    return;
+  }
+
+  rpc('roteiro_publico', { p_id: id, p_token: token })
+    .then(function (resp) {
+      if (!resp || !resp.ok) throw new Error(resp && resp.error === 'link expirado' ? 'expirado' : 'invalido');
+      aplicarCriadora(resp.criadora);
+      // comentário geral: só enquanto o roteiro recebe respostas (em blocos e não entregue)
+      document.getElementById('rt-comentario').hidden = !resp.respostas_ativas;
+      if (resp.roteiro.modelo_blocos && resp.cenas && resp.cenas.length) renderizarFicha(resp.roteiro, resp.cenas, resp);
+      else renderizar(resp.roteiro, resp.cenas);
+    })
+    .catch(function (err) {
+      console.error('Erro ao carregar roteiro público:', err);
+      mostrarErro(err.message === 'expirado' ? 'Esse link expirou. Peça um novo link' + (CRIADORA.nome ? ' para ' + CRIADORA.nome.split(' ')[0] : '') + '.' : null);
+    });
+
+  document.getElementById('cm-enviar').addEventListener('click', function () {
+    var mensagem = document.getElementById('cm-mensagem').value.trim();
+    var statusEl = document.getElementById('cm-status');
+    if (!mensagem) return;
+
+    var btn = document.getElementById('cm-enviar');
+    btn.disabled = true;
+    statusEl.hidden = true;
+
+    rpc('roteiro_comentar', {
+      p_id: id,
+      p_token: token,
+      p_mensagem: mensagem,
+      p_autor: document.getElementById('cm-autor').value.trim() || null,
+    })
+      .then(function (resp) {
+        if (!resp || !resp.ok) throw new Error('erro');
+        document.getElementById('cm-mensagem').value = '';
+        statusEl.textContent = 'Comentário enviado! Obrigada.';
+        statusEl.className = 'cm-status cm-status-ok';
+        statusEl.hidden = false;
+        btn.disabled = false;
+      })
+      .catch(function (err) {
+        console.error('Erro ao enviar comentário:', err);
+        statusEl.textContent = 'Não deu pra enviar agora. Tenta de novo em instantes.';
+        statusEl.className = 'cm-status cm-status-erro';
+        statusEl.hidden = false;
+        btn.disabled = false;
+      });
+  });
+})();
+</script>
+
+</body>
+</html>
