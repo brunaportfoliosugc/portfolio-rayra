@@ -17606,6 +17606,8 @@ html.embutido .app{display:block;min-height:0}
 .ugc-olho{display:none!important}
 /* sem a página Ganchos (banco de ideias) por enquanto */
 .ugc-subnav-btn[data-ugc-pagina="ganchos"],#ugc-pagina-ganchos{display:none!important}
+/* o site da Rayra não tem /orcamento/ nem /bio/ */
+#ugc-orc-aviso,#ugc-orc-bloco,.ugc-orc-bloco,#bio-abrir-pagina{display:none!important}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
@@ -17835,7 +17837,7 @@ window.Auth = {
             </div>
             <div class="dash-capa-rodape">
               <div class="dash-capa-texto">
-                <h2 class="saudacao" id="dash-saudacao">Bom dia, Bru!</h2>
+                <h2 class="saudacao" id="dash-saudacao">Bom dia!</h2>
                 <p class="dash-data" id="dash-data">Hoje</p>
               </div>
               <div class="dash-capa-acoes">
@@ -18233,7 +18235,7 @@ window.Auth = {
                 <div id="email-config-resend" class="pl-modal-linha">
                   <div class="cal-form-campo">
                     <label for="email-config-remetente">Remetente (De)</label>
-                    <input type="text" id="email-config-remetente" placeholder="Bruna Medeiros <contato@seudominio.com>">
+                    <input type="text" id="email-config-remetente" placeholder="Rayra Abreu <contato@seudominio.com>">
                   </div>
                   <div class="cal-form-campo">
                     <label for="email-config-contato">E-mail de contato (reply-to)</label>
@@ -18267,7 +18269,7 @@ window.Auth = {
                 <div id="email-modo-texto-campos">
                   <div class="cal-form-campo">
                     <label for="email-corpo-texto">Texto do e-mail</label>
-                    <textarea id="email-corpo-texto" rows="10" placeholder="Oi, {{nome}}! Meu nome é Bruna..."></textarea>
+                    <textarea id="email-corpo-texto" rows="10" placeholder="Oi, {{nome}}! Meu nome é Rayra..."></textarea>
                   </div>
                   <div class="pl-modal-linha">
                     <div class="cal-form-campo">
@@ -20884,9 +20886,13 @@ window.Auth = {
         </div>
 
         <div class="cal-form-campo" id="ugc-roteiro-nicho-campo">
-          <label>Nicho <small>(os mesmos do seu portfólio)</small></label>
+          <label>Nicho <small>(seus nichos: adicione os seus, a lista fica salva)</small></label>
           <div id="ugc-roteiro-nicho-opcoes" class="ugc-nicho-opcoes"></div>
-          <p class="dash-aviso" id="ugc-roteiro-nicho-aviso" hidden>Pra guardar o nicho, falta rodar o arquivo roteiro-nicho.sql no Supabase.</p>
+          <div class="ugc-formato-novo">
+            <input type="text" id="ugc-roteiro-nicho-novo" placeholder="Ex: Beleza, Comida, Casa e decoração">
+            <button type="button" id="ugc-roteiro-nicho-add" class="cal-btn">+ Adicionar</button>
+          </div>
+          <p class="dash-aviso" id="ugc-roteiro-nicho-aviso" hidden>Pra guardar os nichos, falta rodar o arquivo roteiros-ajustes-2.sql no Supabase.</p>
         </div>
 
         <div class="cal-form-campo" id="ugc-roteiro-formato-campo">
@@ -20896,7 +20902,7 @@ window.Auth = {
             <input type="text" id="ugc-roteiro-formato-novo" placeholder="Ex: Unboxing, Tutorial, GRWM">
             <button type="button" id="ugc-roteiro-formato-add" class="cal-btn">+ Adicionar</button>
           </div>
-          <p class="dash-aviso" id="ugc-roteiro-formato-aviso" hidden>Pra guardar os formatos, falta rodar o arquivo roteiro-formato-video.sql no Supabase.</p>
+          <p class="dash-aviso" id="ugc-roteiro-formato-aviso" hidden>Pra guardar os formatos, falta rodar o arquivo roteiros-ajustes-2.sql no Supabase.</p>
         </div>
 
         <div class="cal-form-campo">
@@ -21688,7 +21694,7 @@ window.Auth = {
           </div>
           <div class="cal-form-campo">
             <label for="ugc-orc-contato-instagram" data-i18n="ugc_orc_campo_instagram">Instagram (sem o @)</label>
-            <input type="text" id="ugc-orc-contato-instagram" placeholder="brunalmedeiroos">
+            <input type="text" id="ugc-orc-contato-instagram" placeholder="seuinstagram">
           </div>
         </div>
         <div class="cal-form-acoes">
@@ -22939,7 +22945,7 @@ window.Auth = {
         bio_link_destino: 'Link de destino',
         bio_no_fim: 'Fim da conversa',
         bio_no_nome: 'Nome da etapa (só pra você)',
-        bio_no_texto: 'O que a Bruna fala',
+        bio_no_texto: 'O que você fala',
         bio_no_depois: 'Depois, vai para',
         bio_no_dica: 'Texto de dica no campo',
         bio_no_guardar: 'Guardar a resposta como',
@@ -24337,7 +24343,7 @@ window.Auth = {
         bio_link_destino: 'Destination link',
         bio_no_fim: 'End of conversation',
         bio_no_nome: 'Step name (just for you)',
-        bio_no_texto: 'What Bruna says',
+        bio_no_texto: 'What you say',
         bio_no_depois: 'Then go to',
         bio_no_dica: 'Hint text in the field',
         bio_no_guardar: 'Save the answer as',
@@ -25222,6 +25228,14 @@ window.Auth = {
     // não expõe a URL/anon key em window.Auth (só o cliente já pronto).
     const FUNCTIONS_URL = SUPABASE_URL + '/functions/v1';
 
+    // Junta a mensagem e o código do erro do Supabase no fim do aviso, pra dar
+    // pra saber o que aconteceu (permissão, coluna que falta etc.).
+    function ugcDetalheErro(err) {
+      if (!err) return '';
+      const partes = [err.message || String(err), err.code ? 'código ' + err.code : ''].filter(Boolean);
+      return partes.length ? '\n\n(' + partes.join(' · ') + ')' : '';
+    }
+
     // ---- Ponto de entrada: guarda de autenticação + carga inicial ----
     (async function iniciar() {
       const auth = await Auth.checkAuth();
@@ -25392,7 +25406,7 @@ window.Auth = {
         mostrarConfigSalvo();
       } catch (err) {
         console.error('Erro ao salvar configuração:', err);
-        alert(tr('erro_salvar_generico'));
+        alert(tr('erro_salvar_generico') + ugcDetalheErro(err));
       }
     }
 
@@ -25959,7 +25973,15 @@ window.Auth = {
         if (aba) filtroRoteirosEntregues = aba.dataset.abaEntregue === '1';
         renderizarRoteiros();
       });
+      document.getElementById('ugc-roteiro-nicho-add').addEventListener('click', ugcAdicionarNicho);
+      document.getElementById('ugc-roteiro-nicho-novo').addEventListener('keydown', (e) => {
+        if (e.key !== 'Enter') return;
+        e.preventDefault();
+        ugcAdicionarNicho();
+      });
       document.getElementById('ugc-roteiro-nicho-opcoes').addEventListener('click', (e) => {
+        const excluirNicho = e.target.closest('[data-nicho-excluir]');
+        if (excluirNicho) return ugcExcluirNicho(excluirNicho.dataset.nichoExcluir);
         const botao = e.target.closest('[data-nicho]');
         if (!botao) return;
         // clicar de novo no nicho escolhido tira a escolha
@@ -27312,7 +27334,7 @@ window.Auth = {
       const perfil = document.getElementById('rt-m-perfil').value.trim().replace(/^@/, '');
       const legenda = document.getElementById('rt-m-legenda').value.trim();
       const pedido = [
-        'Use as minhas skills bruna-creator e roteiro-e-storytelling como base.',
+        'Leve em conta o meu jeito de falar, o meu nicho e o meu público.',
         '',
         `Analisa este vídeo${perfil ? ' de @' + perfil : ''} e me devolve a análise EXATAMENTE neste formato, um campo por vez, sem texto antes nem depois:`,
         '',
@@ -27426,7 +27448,7 @@ window.Auth = {
       }
       const blocos = outras.map((r, i) => `--- ${i + 1}. ${r.perfil ? '@' + String(r.perfil).replace(/^@/, '') : 'perfil não informado'}${r.titulo ? ' | ' + r.titulo : ''} ---\n${r.transcricao.trim()}`);
       const prompt = [
-        'Use as minhas skills bruna-creator e roteiro-e-storytelling como base.',
+        'Leve em conta o meu jeito de falar, o meu nicho e o meu público.',
         '',
         `Quero estudar o que está funcionando no meu nicho. Abaixo estão as transcrições dos ${outras.length} reels mais recentes de outras creators que eu guardei. Analisa tudo e me entrega:`,
         '',
@@ -28423,7 +28445,7 @@ window.Auth = {
         renderizarTudo();
       } catch (err) {
         console.error('Erro ao excluir mensagem:', err);
-        alert(tr('erro_excluir_generico'));
+        alert(tr('erro_excluir_generico') + ugcDetalheErro(err));
       }
     }
 
@@ -28915,7 +28937,7 @@ window.Auth = {
         renderizarCategoriaPicker();
       } catch (err) {
         console.error('Erro ao criar categoria:', err);
-        alert(tr('erro_salvar_generico'));
+        alert(tr('erro_salvar_generico') + ugcDetalheErro(err));
       }
     }
 
@@ -28964,7 +28986,7 @@ window.Auth = {
         renderizarCalendario();
       } catch (err) {
         console.error('Erro ao atualizar cor da categoria:', err);
-        alert(tr('erro_salvar_generico'));
+        alert(tr('erro_salvar_generico') + ugcDetalheErro(err));
         renderizarListaGerenciarCategorias(); // desfaz o swatch visualmente
       }
     }
@@ -28983,7 +29005,7 @@ window.Auth = {
         renderizarCalendario();
       } catch (err) {
         console.error('Erro ao excluir categoria:', err);
-        alert(tr('erro_excluir_generico'));
+        alert(tr('erro_excluir_generico') + ugcDetalheErro(err));
       }
     }
 
@@ -29193,7 +29215,7 @@ window.Auth = {
         await carregarTarefas();
       } catch (err) {
         console.error('Erro ao excluir série de tarefas:', err);
-        alert(tr('erro_excluir_generico'));
+        alert(tr('erro_excluir_generico') + ugcDetalheErro(err));
       }
     }
 
@@ -29219,7 +29241,7 @@ window.Auth = {
         await carregarTarefas();
       } catch (err) {
         console.error('Erro ao excluir tarefa:', err);
-        alert(tr('erro_excluir_generico'));
+        alert(tr('erro_excluir_generico') + ugcDetalheErro(err));
       }
     }
 
@@ -29294,7 +29316,7 @@ window.Auth = {
         mostrarInstagramDesconectado();
       } catch (err) {
         console.error('Erro ao desconectar Instagram:', err);
-        alert(tr('erro_salvar_generico'));
+        alert(tr('erro_salvar_generico') + ugcDetalheErro(err));
       } finally {
         btn.disabled = false;
       }
@@ -29378,7 +29400,7 @@ window.Auth = {
         mostrarTiktokDesconectado();
       } catch (err) {
         console.error('Erro ao desconectar TikTok:', err);
-        alert(tr('erro_salvar_generico'));
+        alert(tr('erro_salvar_generico') + ugcDetalheErro(err));
       } finally {
         btn.disabled = false;
       }
@@ -29808,7 +29830,7 @@ window.Auth = {
         bioUltimoSalvo = bioHora();
       } catch (err) {
         console.error('Erro ao salvar config do link na bio:', err);
-        alert(tr('erro_salvar_generico'));
+        alert(tr('erro_salvar_generico') + ugcDetalheErro(err));
       } finally {
         btn.textContent = tr('bio_salvar');
         bioAtualizarStatus();
@@ -30239,7 +30261,7 @@ window.Auth = {
         await carregarInstagramAutomacoes();
       } catch (err) {
         console.error('Erro ao alternar automação:', err);
-        alert(tr('erro_salvar_generico'));
+        alert(tr('erro_salvar_generico') + ugcDetalheErro(err));
       }
     }
 
@@ -30751,7 +30773,7 @@ window.Auth = {
         await carregarInstagramAutomacoes();
       } catch (err) {
         console.error('Erro ao salvar automação:', err);
-        alert(tr('erro_salvar_generico'));
+        alert(tr('erro_salvar_generico') + ugcDetalheErro(err));
       } finally {
         btn.disabled = false;
       }
@@ -30768,7 +30790,7 @@ window.Auth = {
         await carregarInstagramAutomacoes();
       } catch (err) {
         console.error('Erro ao excluir automação:', err);
-        alert(tr('erro_excluir_generico'));
+        alert(tr('erro_excluir_generico') + ugcDetalheErro(err));
       }
     }
 
@@ -30968,7 +30990,7 @@ window.Auth = {
         alert(resumo);
       } catch (err) {
         console.error('Erro ao processar a fila do Instagram:', err);
-        alert(tr('erro_salvar_generico'));
+        alert(tr('erro_salvar_generico') + ugcDetalheErro(err));
       } finally {
         btn.disabled = false;
         btn.textContent = textoOriginal;
@@ -31408,7 +31430,7 @@ window.Auth = {
         await carregarPlanejador();
       } catch (err) {
         console.error('Erro ao renomear pilar:', err);
-        alert(tr('erro_salvar_generico'));
+        alert(tr('erro_salvar_generico') + ugcDetalheErro(err));
         renderizarBancoIdeias();
       }
     }
@@ -31421,7 +31443,7 @@ window.Auth = {
         await carregarPlanejador();
       } catch (err) {
         console.error('Erro ao excluir pilar:', err);
-        alert(tr('erro_excluir_generico'));
+        alert(tr('erro_excluir_generico') + ugcDetalheErro(err));
       }
     }
 
@@ -31432,7 +31454,7 @@ window.Auth = {
         await carregarPlanejador();
       } catch (err) {
         console.error('Erro ao marcar ideia como gravada:', err);
-        alert(tr('erro_salvar_generico'));
+        alert(tr('erro_salvar_generico') + ugcDetalheErro(err));
       }
     }
 
@@ -31521,7 +31543,7 @@ window.Auth = {
         await carregarPlanejador();
       } catch (err) {
         console.error('Erro ao salvar ideia:', err);
-        alert(tr('erro_salvar_generico'));
+        alert(tr('erro_salvar_generico') + ugcDetalheErro(err));
       }
     }
 
@@ -31536,7 +31558,7 @@ window.Auth = {
         await carregarPlanejador();
       } catch (err) {
         console.error('Erro ao excluir ideia:', err);
-        alert(tr('erro_excluir_generico'));
+        alert(tr('erro_excluir_generico') + ugcDetalheErro(err));
       }
     }
 
@@ -32925,7 +32947,7 @@ window.Auth = {
         btRenderizar();
       } catch (err) {
         console.error('Erro ao salvar conteúdo:', err);
-        alert(tr('erro_salvar_generico'));
+        alert(tr('erro_salvar_generico') + ugcDetalheErro(err));
       }
     }
 
@@ -32939,7 +32961,7 @@ window.Auth = {
         btRenderizar();
       } catch (err) {
         console.error('Erro ao excluir conteúdo:', err);
-        alert(tr('erro_excluir_generico'));
+        alert(tr('erro_excluir_generico') + ugcDetalheErro(err));
       }
     }
 
@@ -33055,7 +33077,7 @@ window.Auth = {
         btRenderizar();
       } catch (err) {
         console.error('Erro ao marcar conteúdo como gravado:', err);
-        alert(tr('erro_salvar_generico'));
+        alert(tr('erro_salvar_generico') + ugcDetalheErro(err));
       }
     }
 
@@ -33847,7 +33869,7 @@ Antes de desistir de [resultado], vê isso.`;
         dgToast('Copiado.');
       } catch (err) {
         console.error('Erro ao copiar:', err);
-        alert(tr('ugc_erro_copiar'));
+        alert(tr('ugc_erro_copiar') + ugcDetalheErro(err));
       }
     }
 
@@ -33894,7 +33916,7 @@ Antes de desistir de [resultado], vê isso.`;
           }
         } catch (err) {
           console.error('Erro no banco de ganchos:', err);
-          alert(tr('erro_salvar_generico'));
+          alert(tr('erro_salvar_generico') + ugcDetalheErro(err));
         }
       });
       area.addEventListener('input', (e) => {
@@ -34440,7 +34462,7 @@ Antes de desistir de [resultado], vê isso.`;
         await carregarPlanejador();
       } catch (err) {
         console.error('Erro ao excluir achado:', err);
-        alert(tr('erro_excluir_generico'));
+        alert(tr('erro_excluir_generico') + ugcDetalheErro(err));
       }
     }
 
@@ -35031,7 +35053,7 @@ Antes de desistir de [resultado], vê isso.`;
         await carregarRadar();
       } catch (err) {
         console.error('Erro ao marcar notícia como usada:', err);
-        alert(tr('erro_salvar_generico'));
+        alert(tr('erro_salvar_generico') + ugcDetalheErro(err));
       }
     }
 
@@ -35045,7 +35067,7 @@ Antes de desistir de [resultado], vê isso.`;
         await carregarRadar();
       } catch (err) {
         console.error('Erro ao excluir notícia:', err);
-        alert(tr('erro_excluir_generico'));
+        alert(tr('erro_excluir_generico') + ugcDetalheErro(err));
       }
     }
 
@@ -35506,7 +35528,7 @@ Antes de desistir de [resultado], vê isso.`;
         else await carregarFinanceiroReceitasAvulsas();
       } catch (err) {
         console.error('Erro ao salvar registro financeiro:', err);
-        alert(tr('erro_salvar_generico'));
+        alert(tr('erro_salvar_generico') + ugcDetalheErro(err));
       }
     }
 
@@ -35523,7 +35545,7 @@ Antes de desistir de [resultado], vê isso.`;
         else await carregarFinanceiroReceitasAvulsas();
       } catch (err) {
         console.error('Erro ao excluir registro financeiro:', err);
-        alert(tr('erro_excluir_generico'));
+        alert(tr('erro_excluir_generico') + ugcDetalheErro(err));
       }
     }
 
@@ -35758,7 +35780,7 @@ Antes de desistir de [resultado], vê isso.`;
         renderizarMetasVisaoGeral();
       } catch (err) {
         console.error('Erro ao marcar hábito:', err);
-        alert(tr('erro_salvar_generico'));
+        alert(tr('erro_salvar_generico') + ugcDetalheErro(err));
       }
     }
 
@@ -35913,7 +35935,7 @@ Antes de desistir de [resultado], vê isso.`;
         await carregarMetas();
       } catch (err) {
         console.error('Erro ao salvar meta:', err);
-        alert(tr('erro_salvar_generico'));
+        alert(tr('erro_salvar_generico') + ugcDetalheErro(err));
       } finally {
         btn.disabled = false;
       }
@@ -35929,7 +35951,7 @@ Antes de desistir de [resultado], vê isso.`;
         await carregarMetas();
       } catch (err) {
         console.error('Erro ao excluir meta:', err);
-        alert(tr('erro_excluir_generico'));
+        alert(tr('erro_excluir_generico') + ugcDetalheErro(err));
       }
     }
 
@@ -36025,7 +36047,7 @@ Antes de desistir de [resultado], vê isso.`;
         await carregarMetas();
       } catch (err) {
         console.error('Erro ao salvar hábito:', err);
-        alert(tr('erro_salvar_generico'));
+        alert(tr('erro_salvar_generico') + ugcDetalheErro(err));
       } finally {
         btn.disabled = false;
       }
@@ -36041,7 +36063,7 @@ Antes de desistir de [resultado], vê isso.`;
         await carregarMetas();
       } catch (err) {
         console.error('Erro ao excluir hábito:', err);
-        alert(tr('erro_excluir_generico'));
+        alert(tr('erro_excluir_generico') + ugcDetalheErro(err));
       }
     }
 
@@ -36601,7 +36623,7 @@ Antes de desistir de [resultado], vê isso.`;
         await carregarUGC();
       } catch (err) {
         console.error('Erro ao salvar trabalho:', err);
-        alert(tr('erro_salvar_generico'));
+        alert(tr('erro_salvar_generico') + ugcDetalheErro(err));
       } finally {
         btn.disabled = false;
       }
@@ -36624,68 +36646,120 @@ Antes de desistir de [resultado], vê isso.`;
         await carregarUGC();
       } catch (err) {
         console.error('Erro ao excluir trabalho:', err);
-        alert(tr('erro_excluir_generico'));
+        alert(tr('erro_excluir_generico') + ugcDetalheErro(err));
       }
     }
 
     // ---- Roteiros (biblioteca) ----
-    // ---- Roteiros por nicho (os mesmos nichos do portfólio) ----
-    // O nicho fica na coluna ugc_roteiros.nicho (roteiro-nicho.sql). Enquanto a
-    // coluna não existe, a lista segue como sempre e o nicho não é enviado.
+    // ---- Nichos: lista própria (tabela ugc_nichos), a mesma usada nos contatos da Prospecção ----
+    // O nicho do roteiro fica na coluna ugc_roteiros.nicho (o nome do nicho).
     let ugcRoteiroNicho = '';
     let ugcRoteiroNichoOk = null; // null = ainda verificando, true/false = coluna existe ou não
-    let ugcNichosPortfolio = null; // nichos do portfólio, na ordem do site
+    let ugcNichosLista = null; // [{ id, nome }] da tabela ugc_nichos; null = ainda carregando
+    let ugcNichosTabelaOk = null;
     let ugcNichosCarregando = false;
 
+    // Os contatos da Prospecção usam a mesma lista de nichos.
+    function ugcSincronizarNichosContato() {
+      NICHOS_CONTATO.splice(0, NICHOS_CONTATO.length, ...(ugcNichosLista || []).map((n) => n.nome));
+    }
+
     async function ugcCarregarNichosRoteiro() {
-      if (ugcNichosCarregando || (ugcRoteiroNichoOk !== null && ugcNichosPortfolio)) return;
+      if (ugcNichosCarregando || (ugcRoteiroNichoOk !== null && ugcNichosLista)) return;
       ugcNichosCarregando = true;
       try {
         if (ugcRoteiroNichoOk === null) {
           const { error } = await Auth.sb.from('ugc_roteiros').select('nicho').limit(1);
           ugcRoteiroNichoOk = !error;
         }
-        if (!ugcNichosPortfolio) {
-          const { data } = await Auth.sb
-            .from('portfolio_itens')
-            .select('categoria,titulo,ordem')
-            .eq('tipo', 'nicho')
-            .order('ordem', { ascending: true })
-            .order('created_at', { ascending: true });
-          ugcNichosPortfolio = data && data.length ? data : PF_NICHOS_PADRAO;
+        if (!ugcNichosLista) {
+          const tab = await Auth.sb.from('ugc_nichos').select('id,nome,created_at').order('created_at', { ascending: true });
+          if (tab.error) console.error('Erro ao carregar os nichos:', tab.error);
+          ugcNichosTabelaOk = !tab.error;
+          ugcNichosLista = tab.error ? [] : tab.data || [];
+          ugcSincronizarNichosContato();
         }
       } catch (err) {
         console.error('Erro ao carregar os nichos dos roteiros:', err);
         if (ugcRoteiroNichoOk === null) ugcRoteiroNichoOk = false;
-        if (!ugcNichosPortfolio) ugcNichosPortfolio = PF_NICHOS_PADRAO;
+        if (!ugcNichosLista) {
+          ugcNichosLista = [];
+          ugcNichosTabelaOk = false;
+        }
       } finally {
         ugcNichosCarregando = false;
       }
       renderizarRoteiros();
+      if (typeof renderizarBaseContatos === 'function') renderizarBaseContatos();
     }
 
-    // Nichos do portfólio + os que algum roteiro ainda usa mas já saíram do portfólio.
+    // Nichos da lista + os que algum roteiro ainda usa mas já saíram da lista.
     function ugcNichosRoteiro() {
-      const lista = [...(ugcNichosPortfolio || PF_NICHOS_PADRAO)];
+      const lista = (ugcNichosLista || []).map((n) => ({ id: n.id, categoria: n.nome, titulo: n.nome }));
       ugcRoteirosCache.forEach((r) => {
-        if (r.nicho && !lista.some((n) => n.categoria === r.nicho)) lista.push({ categoria: r.nicho, titulo: r.nicho });
+        if (r.nicho && !lista.some((n) => n.categoria === r.nicho)) lista.push({ id: null, categoria: r.nicho, titulo: r.nicho });
       });
       return lista;
     }
 
     function ugcRenderizarNichoOpcoes() {
       const caixa = document.getElementById('ugc-roteiro-nicho-opcoes');
-      caixa.innerHTML = ugcNichosRoteiro()
-        .map((n) => `<button type="button" class="ugc-nicho-btn${n.categoria === ugcRoteiroNicho ? ' ativo' : ''}" data-nicho="${escapeHtml(n.categoria)}">${escapeHtml(n.titulo || n.categoria)}</button>`)
-        .join('');
-      document.getElementById('ugc-roteiro-nicho-aviso').hidden = ugcRoteiroNichoOk !== false;
+      const lista = ugcNichosRoteiro();
+      caixa.innerHTML = lista.length
+        ? lista
+            .map(
+              (n) => `<span class="ugc-formato-chip"><button type="button" class="ugc-nicho-btn${n.categoria === ugcRoteiroNicho ? ' ativo' : ''}" data-nicho="${escapeHtml(n.categoria)}">${escapeHtml(n.titulo || n.categoria)}</button>${
+                n.id ? `<button type="button" class="ugc-formato-x" data-nicho-excluir="${escapeHtml(n.id)}" aria-label="Tirar da lista" title="Tirar da lista">×</button>` : ''
+              }</span>`
+            )
+            .join('')
+        : `<span class="ugc-formato-vazio">${ugcNichosLista ? 'Nenhum nicho ainda. Escreva um abaixo e aperte Adicionar.' : 'Carregando...'}</span>`;
+      document.getElementById('ugc-roteiro-nicho-aviso').hidden = ugcNichosLista === null || (ugcRoteiroNichoOk !== false && ugcNichosTabelaOk !== false);
+    }
+
+    async function ugcAdicionarNicho() {
+      const campo = document.getElementById('ugc-roteiro-nicho-novo');
+      const nome = campo.value.trim();
+      if (!nome) return;
+      const existente = (ugcNichosLista || []).find((n) => rtNorm(n.nome) === rtNorm(nome));
+      if (!existente) {
+        if (ugcNichosTabelaOk === false) {
+          alert('Pra guardar os nichos, falta rodar o arquivo roteiros-ajustes-2.sql no Supabase.');
+          return;
+        }
+        const { data, error } = await Auth.sb.from('ugc_nichos').insert({ nome }).select();
+        if (error) {
+          console.error('Erro ao salvar nicho:', error);
+          alert('Não deu pra salvar o nicho.' + ugcDetalheErro(error));
+          return;
+        }
+        ugcNichosLista = [...(ugcNichosLista || []), data[0]];
+        ugcSincronizarNichosContato();
+      }
+      ugcRoteiroNicho = existente ? existente.nome : nome;
+      campo.value = '';
+      ugcRenderizarNichoOpcoes();
+    }
+
+    async function ugcExcluirNicho(id) {
+      const n = (ugcNichosLista || []).find((x) => x.id === id);
+      if (!n || !(await confirmarAcao(`Tirar "${n.nome}" da lista de nichos? Os roteiros e contatos que já usam esse nicho não mudam.`))) return;
+      const { error } = await Auth.sb.from('ugc_nichos').delete().eq('id', id);
+      if (error) {
+        console.error('Erro ao excluir nicho:', error);
+        alert(tr('erro_excluir_generico') + ugcDetalheErro(error));
+        return;
+      }
+      ugcNichosLista = ugcNichosLista.filter((x) => x.id !== id);
+      ugcSincronizarNichosContato();
+      ugcRenderizarNichoOpcoes();
     }
 
     function ugcAtualizarFiltroNicho() {
       document.getElementById('ugc-roteiros-nicho-aviso').hidden = ugcRoteiroNichoOk !== false;
     }
 
-    // ---- Formato de vídeo do roteiro (lista que a Bruna monta e fica salva) ----
+    // ---- Formato de vídeo do roteiro (lista que ela monta e fica salva) ----
     // A lista fica na tabela ugc_formatos_video e a escolha na coluna
     // ugc_roteiros.formato_video (roteiro-formato-video.sql).
     let ugcFormatoColunaOk = null;
@@ -36739,13 +36813,13 @@ Antes de desistir de [resultado], vê isso.`;
       const existente = (ugcFormatosLista || []).find((f) => rtNorm(f.nome) === rtNorm(nome));
       if (!existente) {
         if (!ugcFormatosTabelaOk) {
-          alert('Pra guardar os formatos, falta rodar o arquivo roteiro-formato-video.sql no Supabase.');
+          alert('Pra guardar os formatos, falta rodar o arquivo roteiros-ajustes-2.sql no Supabase.');
           return;
         }
         const { data, error } = await Auth.sb.from('ugc_formatos_video').insert({ nome }).select();
         if (error) {
           console.error('Erro ao salvar formato:', error);
-          alert(tr('erro_excluir_generico'));
+          alert('Não deu pra salvar o formato.' + ugcDetalheErro(error));
           return;
         }
         ugcFormatosLista = [...(ugcFormatosLista || []), data[0]];
@@ -36763,7 +36837,7 @@ Antes de desistir de [resultado], vê isso.`;
       const { error } = await Auth.sb.from('ugc_formatos_video').delete().eq('id', id);
       if (error) {
         console.error('Erro ao excluir formato:', error);
-        alert(tr('erro_excluir_generico'));
+        alert(tr('erro_excluir_generico') + ugcDetalheErro(error));
         return;
       }
       ugcFormatosLista = ugcFormatosLista.filter((x) => x.id !== id);
@@ -37279,7 +37353,7 @@ Antes de desistir de [resultado], vê isso.`;
         alert(tr('ugc_roteiro_copiado'));
       } catch (err) {
         console.error('Erro ao copiar roteiro:', err);
-        alert(tr('ugc_erro_copiar'));
+        alert(tr('ugc_erro_copiar') + ugcDetalheErro(err));
       }
     }
 
@@ -37296,7 +37370,7 @@ Antes de desistir de [resultado], vê isso.`;
         abrirModalRoteiro(ugcRoteirosCache.find((r) => r.id === ugcRoteiroAbertoId));
       } catch (err) {
         console.error('Erro ao zerar visualizações:', err);
-        alert(tr('erro_excluir_generico'));
+        alert(tr('erro_excluir_generico') + ugcDetalheErro(err));
       }
     }
 
@@ -38042,7 +38116,7 @@ Antes de desistir de [resultado], vê isso.`;
         }
       } catch (err) {
         console.error('Erro ao tratar a resposta da marca:', err);
-        alert(tr('erro_salvar_generico'));
+        alert(tr('erro_salvar_generico') + ugcDetalheErro(err));
       } finally {
         botao.disabled = false;
       }
@@ -38066,7 +38140,7 @@ Antes de desistir de [resultado], vê isso.`;
         await carregarUGC();
       } catch (err) {
         console.error('Erro ao zerar as respostas:', err);
-        alert(tr('erro_excluir_generico'));
+        alert(tr('erro_excluir_generico') + ugcDetalheErro(err));
       }
     }
 
@@ -38143,6 +38217,7 @@ Antes de desistir de [resultado], vê isso.`;
       ugcRenderizarNichoOpcoes();
       ugcRoteiroFormatos = ugcFormatosDoRoteiro(roteiro);
       document.getElementById('ugc-roteiro-formato-novo').value = '';
+      document.getElementById('ugc-roteiro-nicho-novo').value = '';
       ugcRenderizarFormatoOpcoes();
       document.getElementById('ugc-roteiro-tags').value = roteiro ? roteiro.tags_conceito || '' : '';
       [0, 1, 2].forEach((i) => {
@@ -38262,7 +38337,7 @@ Antes de desistir de [resultado], vê isso.`;
         renderizarComentariosRoteiro(roteiroId);
       } catch (err) {
         console.error('Erro ao excluir comentário:', err);
-        alert(tr('erro_excluir_generico'));
+        alert(tr('erro_excluir_generico') + ugcDetalheErro(err));
       }
     }
 
@@ -38391,7 +38466,7 @@ Antes de desistir de [resultado], vê isso.`;
         return roteiroId;
       } catch (err) {
         console.error('Erro ao salvar roteiro:', err);
-        alert(tr('erro_salvar_generico'));
+        alert(tr('erro_salvar_generico') + ugcDetalheErro(err));
       } finally {
         btn.disabled = false;
       }
@@ -38407,7 +38482,7 @@ Antes de desistir de [resultado], vê isso.`;
         await carregarUGC();
       } catch (err) {
         console.error('Erro ao excluir roteiro:', err);
-        alert(tr('erro_excluir_generico'));
+        alert(tr('erro_excluir_generico') + ugcDetalheErro(err));
       }
     }
 
@@ -38451,12 +38526,15 @@ Antes de desistir de [resultado], vê isso.`;
           infoValidade.textContent = `${tr('ugc_link_valido_prefixo')}${formatarDataHora(new Date(novaExpiracao))}`;
           infoValidade.classList.remove('ugc-link-expirado');
           await carregarUGC();
+        } else {
+          console.error('Erro ao renovar a validade do link:', erroAtualizar);
+          alert('O link está pronto, mas não deu pra renovar a validade dele.' + ugcDetalheErro(erroAtualizar));
         }
 
         alert(copiou ? tr('ugc_link_roteiro_copiado') : 'O link está na caixinha abaixo do botão: selecione e copie.');
       } catch (err) {
         console.error('Erro ao gerar link do roteiro:', err);
-        alert(tr('ugc_erro_copiar'));
+        alert(tr('ugc_erro_copiar') + ugcDetalheErro(err));
       } finally {
         btn.disabled = false;
       }
@@ -38483,7 +38561,7 @@ Antes de desistir de [resultado], vê isso.`;
         alert(tr('ugc_link_revogado_copiado'));
       } catch (err) {
         console.error('Erro ao revogar link do roteiro:', err);
-        alert(tr('ugc_erro_copiar'));
+        alert(tr('ugc_erro_copiar') + ugcDetalheErro(err));
       } finally {
         btn.disabled = false;
       }
@@ -38491,25 +38569,8 @@ Antes de desistir de [resultado], vê isso.`;
 
     // ---- Base de contatos (dentro de Prospecção) ----
     const SITUACOES_CONTATO = ['Lead', 'Abordagem enviada', 'Conversando', 'Cliente', 'Parada', 'Marca futura'];
-    // Os 4 primeiros são os mesmos nichos do portfólio público; o resto são
-    // segmentos comuns de marcas que contratam UGC.
-    const NICHOS_CONTATO = [
-      'Tech',
-      'Beleza',
-      'Entretenimento',
-      'Experiência',
-      'Casa e Decoração',
-      'Moda',
-      'Saúde e Bem-estar',
-      'Alimentos e Bebidas',
-      'Pets',
-      'Infantil',
-      'Fitness e Esporte',
-      'Viagem e Turismo',
-      'Educação',
-      'Finanças',
-      'Outros',
-    ];
+    // Nichos dos contatos: os mesmos da lista de nichos dos roteiros (tabela ugc_nichos).
+    const NICHOS_CONTATO = []; // preenchida com a lista de ugc_nichos (ugcSincronizarNichosContato)
     let contatoAbertoId = null;
     let contatoSnapshotInicial = '';
 
@@ -38639,7 +38700,7 @@ Antes de desistir de [resultado], vê isso.`;
         await carregarUGC();
       } catch (err) {
         console.error('Erro ao excluir contatos em lote:', err);
-        alert(tr('erro_excluir_generico'));
+        alert(tr('erro_excluir_generico') + ugcDetalheErro(err));
         await carregarUGC();
       } finally {
         btn.disabled = false;
@@ -38739,7 +38800,7 @@ Antes de desistir de [resultado], vê isso.`;
       const { error } = await Auth.sb.from('ugc_base_contatos').update({ selecionada: true }).in('id', ids);
       if (error) {
         console.error('Erro ao selecionar contatos:', error);
-        alert(tr('erro_salvar_generico'));
+        alert(tr('erro_salvar_generico') + ugcDetalheErro(error));
         await carregarUGC();
       }
     }
@@ -38753,7 +38814,7 @@ Antes de desistir de [resultado], vê isso.`;
       const { error } = await Auth.sb.from('ugc_base_contatos').update({ selecionada: false }).in('id', ids);
       if (error) {
         console.error('Erro ao limpar seleção:', error);
-        alert(tr('erro_salvar_generico'));
+        alert(tr('erro_salvar_generico') + ugcDetalheErro(error));
         await carregarUGC();
       }
     }
@@ -38897,7 +38958,7 @@ Antes de desistir de [resultado], vê isso.`;
         await carregarUGC();
       } catch (err) {
         console.error('Erro ao salvar contato:', err);
-        alert(tr('erro_salvar_generico'));
+        alert(tr('erro_salvar_generico') + ugcDetalheErro(err));
       } finally {
         btn.disabled = false;
       }
@@ -38913,7 +38974,7 @@ Antes de desistir de [resultado], vê isso.`;
         await carregarUGC();
       } catch (err) {
         console.error('Erro ao excluir contato:', err);
-        alert(tr('erro_excluir_generico'));
+        alert(tr('erro_excluir_generico') + ugcDetalheErro(err));
       }
     }
 
@@ -39613,7 +39674,7 @@ Antes de desistir de [resultado], vê isso.`;
       const { error } = await Auth.sb.from('ugc_base_contatos').update({ ultimo_envio_email: hoje }).eq('id', destinatario.id);
       if (error) {
         console.error('Erro ao marcar como enviada:', error);
-        alert(tr('erro_salvar_generico'));
+        alert(tr('erro_salvar_generico') + ugcDetalheErro(error));
         return;
       }
       const contato = ugcBaseContatosCache.find((c) => c.id === destinatario.id);
@@ -39859,7 +39920,7 @@ Antes de desistir de [resultado], vê isso.`;
         await carregarUGC();
       } catch (err) {
         console.error('Erro ao salvar contrato:', err);
-        alert(tr('erro_salvar_generico'));
+        alert(tr('erro_salvar_generico') + ugcDetalheErro(err));
       } finally {
         btn.disabled = false;
       }
@@ -39880,7 +39941,7 @@ Antes de desistir de [resultado], vê isso.`;
         await carregarUGC();
       } catch (err) {
         console.error('Erro ao excluir contrato:', err);
-        alert(tr('erro_excluir_generico'));
+        alert(tr('erro_excluir_generico') + ugcDetalheErro(err));
       }
     }
 
@@ -40048,7 +40109,7 @@ Antes de desistir de [resultado], vê isso.`;
         await carregarUGC();
       } catch (err) {
         console.error('Erro ao salvar preço:', err);
-        alert(tr('erro_salvar_generico'));
+        alert(tr('erro_salvar_generico') + ugcDetalheErro(err));
       } finally {
         btn.disabled = false;
       }
@@ -40064,7 +40125,7 @@ Antes de desistir de [resultado], vê isso.`;
         await carregarUGC();
       } catch (err) {
         console.error('Erro ao excluir preço:', err);
-        alert(tr('erro_excluir_generico'));
+        alert(tr('erro_excluir_generico') + ugcDetalheErro(err));
       }
     }
 
@@ -40315,7 +40376,7 @@ Antes de desistir de [resultado], vê isso.`;
         ugcPropostaSnapshotInicial = capturarEstadoProposta();
       } catch (err) {
         console.error('Erro ao copiar resumo da proposta:', err);
-        alert(tr('ugc_erro_copiar'));
+        alert(tr('ugc_erro_copiar') + ugcDetalheErro(err));
       }
     }
 
@@ -40383,7 +40444,7 @@ Antes de desistir de [resultado], vê isso.`;
         await carregarUGC();
       } catch (err) {
         console.error('Erro ao ligar/desligar a página de orçamento:', err);
-        alert(tr('erro_salvar_generico'));
+        alert(tr('erro_salvar_generico') + ugcDetalheErro(err));
         renderizarOrcPagina();
       }
     }
@@ -40403,7 +40464,7 @@ Antes de desistir de [resultado], vê isso.`;
         alert(tr('ugc_orc_novo_link_ok'));
       } catch (err) {
         console.error('Erro ao gerar novo link do orçamento:', err);
-        alert(tr('erro_salvar_generico'));
+        alert(tr('erro_salvar_generico') + ugcDetalheErro(err));
       }
     }
 
@@ -40452,7 +40513,7 @@ Antes de desistir de [resultado], vê isso.`;
         await carregarUGC();
       } catch (err) {
         console.error('Erro ao salvar os textos da página de orçamento:', err);
-        alert(tr('erro_salvar_generico'));
+        alert(tr('erro_salvar_generico') + ugcDetalheErro(err));
       } finally {
         btn.disabled = false;
       }
@@ -40786,7 +40847,7 @@ Antes de desistir de [resultado], vê isso.`;
         if (eraNovo) alert(tr('ugc_pacote_criado'));
       } catch (err) {
         console.error('Erro ao salvar pacote:', err);
-        alert(tr('erro_salvar_generico'));
+        alert(tr('erro_salvar_generico') + ugcDetalheErro(err));
       } finally {
         btn.disabled = false;
       }
@@ -40802,7 +40863,7 @@ Antes de desistir de [resultado], vê isso.`;
         await carregarUGC();
       } catch (err) {
         console.error('Erro ao excluir pacote:', err);
-        alert(tr('erro_excluir_generico'));
+        alert(tr('erro_excluir_generico') + ugcDetalheErro(err));
       }
     }
 
@@ -40833,7 +40894,7 @@ Antes de desistir de [resultado], vê isso.`;
         alert(tr('ugc_resumo_copiado'));
       } catch (err) {
         console.error('Erro ao copiar resumo do pacote:', err);
-        alert(tr('ugc_erro_copiar'));
+        alert(tr('ugc_erro_copiar') + ugcDetalheErro(err));
       }
     }
 
@@ -41146,7 +41207,7 @@ Antes de desistir de [resultado], vê isso.`;
         await carregarClientes();
       } catch (err) {
         console.error('Erro ao excluir cliente:', err);
-        alert(tr('erro_excluir_generico'));
+        alert(tr('erro_excluir_generico') + ugcDetalheErro(err));
       }
     }
 
@@ -41981,7 +42042,7 @@ Antes de desistir de [resultado], vê isso.`;
         await carregarClientes();
       } catch (err) {
         console.error('Erro ao excluir cliente:', err);
-        alert(tr('erro_excluir_generico'));
+        alert(tr('erro_excluir_generico') + ugcDetalheErro(err));
       }
     }
 
@@ -42202,7 +42263,7 @@ Antes de desistir de [resultado], vê isso.`;
         mcMostrarEditor();
       } catch (err) {
         console.error('Erro ao excluir nota:', err);
-        alert(tr('erro_excluir_generico'));
+        alert(tr('erro_excluir_generico') + ugcDetalheErro(err));
       }
     }
 
@@ -42301,7 +42362,7 @@ Antes de desistir de [resultado], vê isso.`;
         mcRenderizarLista();
       } catch (err) {
         console.error('Erro ao remover arquivo:', err);
-        alert(tr('erro_excluir_generico'));
+        alert(tr('erro_excluir_generico') + ugcDetalheErro(err));
       }
     }
 
@@ -42491,7 +42552,7 @@ Antes de desistir de [resultado], vê isso.`;
 
     function dgErro(err, contexto) {
       console.error('Erro em Nos Desafiando a Viver do UGC (' + contexto + '):', err);
-      alert(tr('erro_salvar_generico'));
+      alert(tr('erro_salvar_generico') + ugcDetalheErro(err));
     }
 
     async function dgCarregar() {
@@ -45850,11 +45911,11 @@ Antes de desistir de [resultado], vê isso.`;
         const daPasta = itens.filter((i) => i.tipo === 'prompt_campos' && ids.includes(i.pasta_id)).sort((a, b) => (a.ordem || 0) - (b.ordem || 0));
         // O modelo E-mail da central de Ferramentas > Abordagem entra junto, sem cópia.
         abdModelos = [...abdModelosEmbutidos(), ...daPasta];
-        abdModelosErro = ids.length === 0 ? 'Não achei a pasta "Abordagem" em Ferramentas.' : '';
+        abdModelosErro = ''; // sem a pasta Abordagem em Ferramentas, ficam só os modelos embutidos
       } catch (err) {
         console.error('Modelos de abordagem indisponíveis:', err);
         abdModelos = abdModelosEmbutidos();
-        abdModelosErro = 'Não consegui carregar as Ferramentas.';
+        abdModelosErro = ''; // o painel da Rayra não tem Ferramentas: ficam os modelos embutidos
       }
     }
 
@@ -45931,7 +45992,7 @@ Antes de desistir de [resultado], vê isso.`;
               abdRedesenhar();
             } catch (err) {
               console.error('Erro ao marcar como enviada:', err);
-              alert(tr('erro_salvar_generico'));
+              alert(tr('erro_salvar_generico') + ugcDetalheErro(err));
               enviei.disabled = false;
             }
           });
@@ -45948,7 +46009,7 @@ Antes de desistir de [resultado], vê isso.`;
       const { error } = await Auth.sb.from('ugc_contato_abordagens').delete().eq('id', abordagem.id);
       if (error) {
         console.error('Erro ao excluir abordagem:', error);
-        alert(tr('erro_excluir_generico'));
+        alert(tr('erro_excluir_generico') + ugcDetalheErro(error));
         return;
       }
       abdIndexar([...abdPorContato.values()].flat().filter((a) => a.id !== abordagem.id));
@@ -46293,7 +46354,7 @@ Antes de desistir de [resultado], vê isso.`;
         renderizarBaseContatos();
       } catch (err) {
         console.error('Erro ao salvar abordagem:', err);
-        alert(tr('erro_salvar_generico'));
+        alert(tr('erro_salvar_generico') + ugcDetalheErro(err));
       } finally {
         btn.disabled = false;
       }
@@ -46432,7 +46493,7 @@ Antes de desistir de [resultado], vê isso.`;
       const { data, error } = await Auth.sb.from('painel_checklist_dia').insert({ data: dataParaISO(new Date()), texto }).select();
       if (error || !data || !data[0]) {
         console.error('Erro ao adicionar tarefa do dia:', error);
-        alert(tr('erro_salvar_generico'));
+        alert(tr('erro_salvar_generico') + ugcDetalheErro(error));
         return false;
       }
       dashCheckCache.push(data[0]);
@@ -46455,7 +46516,7 @@ Antes de desistir de [resultado], vê isso.`;
       const { error } = await Auth.sb.from('painel_checklist_dia').delete().eq('id', tarefa.id);
       if (error) {
         console.error('Erro ao excluir tarefa do dia:', error);
-        alert(tr('erro_excluir_generico'));
+        alert(tr('erro_excluir_generico') + ugcDetalheErro(error));
         return;
       }
       dashCheckCache = dashCheckCache.filter((t) => t.id !== tarefa.id);
@@ -47081,7 +47142,7 @@ Antes de desistir de [resultado], vê isso.`;
       const { data, error } = await Auth.sb.from('painel_notas_rapidas').insert({ conteudo: '' }).select();
       if (error || !data || !data[0]) {
         console.error('Erro ao criar nota:', error);
-        alert(tr('erro_salvar_generico'));
+        alert(tr('erro_salvar_generico') + ugcDetalheErro(error));
         return;
       }
       notasCache.unshift(data[0]);
@@ -47147,7 +47208,7 @@ Antes de desistir de [resultado], vê isso.`;
       const { error } = await Auth.sb.from('painel_notas_rapidas').delete().eq('id', nota.id);
       if (error) {
         console.error('Erro ao excluir nota:', error);
-        alert(tr('erro_excluir_generico'));
+        alert(tr('erro_excluir_generico') + ugcDetalheErro(error));
         return;
       }
       notaPendentes.delete(nota.id);
@@ -47903,7 +47964,7 @@ Antes de desistir de [resultado], vê isso.`;
           const { data, error } = await Auth.sb.from('ugc_base_contatos').insert({ marca: busca.value.trim(), situacao: 'Lead' }).select();
           if (error) {
             console.error('Erro ao criar a marca:', error);
-            alert(tr('erro_salvar_generico'));
+            alert(tr('erro_salvar_generico') + ugcDetalheErro(error));
             criar.disabled = false;
             return;
           }
@@ -47981,7 +48042,7 @@ Antes de desistir de [resultado], vê isso.`;
         abdRedesenhar();
       } catch (err) {
         console.error('Erro ao registrar a abordagem:', err);
-        alert(tr('erro_salvar_generico'));
+        alert(tr('erro_salvar_generico') + ugcDetalheErro(err));
       } finally {
         botao.disabled = false;
       }
@@ -48089,7 +48150,7 @@ Antes de desistir de [resultado], vê isso.`;
         abdRedesenhar();
       } catch (err) {
         console.error('Erro ao atualizar a abordagem:', err);
-        alert(tr('erro_salvar_generico'));
+        alert(tr('erro_salvar_generico') + ugcDetalheErro(err));
         botao.disabled = false;
       }
     }
@@ -48445,7 +48506,7 @@ Antes de desistir de [resultado], vê isso.`;
         const { data, error } = c ? await tabela.update(linha).eq('id', c.id).select() : await tabela.insert(linha).select();
         if (error) {
           console.error('Erro ao salvar caderno:', error);
-          alert(tr('erro_salvar_generico'));
+          alert(tr('erro_salvar_generico') + ugcDetalheErro(error));
           b.disabled = false;
           return;
         }
@@ -48637,7 +48698,7 @@ Antes de desistir de [resultado], vê isso.`;
           }
         } catch (err) {
           console.error('Erro em Estudos:', err);
-          alert(tr('erro_salvar_generico'));
+          alert(tr('erro_salvar_generico') + ugcDetalheErro(err));
         }
       });
       const mostrarDica = (e) => {
@@ -48664,7 +48725,7 @@ Antes de desistir de [resultado], vê isso.`;
             await estTrocarMascote(e.target.files[0]);
           } catch (err) {
             console.error('Erro ao trocar o mascote:', err);
-            alert(tr('erro_salvar_generico'));
+            alert(tr('erro_salvar_generico') + ugcDetalheErro(err));
           }
           return;
         }
@@ -48673,7 +48734,7 @@ Antes de desistir de [resultado], vê isso.`;
             await estSubirPdf(e.target.files[0]);
           } catch (err) {
             console.error('Erro ao anexar PDF:', err);
-            alert(tr('erro_salvar_generico'));
+            alert(tr('erro_salvar_generico') + ugcDetalheErro(err));
           }
         }
       });
@@ -49833,7 +49894,7 @@ Antes de desistir de [resultado], vê isso.`;
           desenhar();
         } catch (err) {
           console.error('Erro nos adesivos da capa:', err);
-          alert(tr('erro_salvar_generico'));
+          alert(tr('erro_salvar_generico') + ugcDetalheErro(err));
         }
       });
     }
@@ -50413,7 +50474,7 @@ Antes de desistir de [resultado], vê isso.`;
         await pfCarregar();
       } catch (err) {
         console.error('Erro ao voltar ao original:', err);
-        alert(tr('erro_excluir_generico'));
+        alert(tr('erro_excluir_generico') + ugcDetalheErro(err));
       }
     }
 
@@ -50542,7 +50603,7 @@ Antes de desistir de [resultado], vê isso.`;
         await pfCarregar();
       } catch (err) {
         console.error('Erro ao salvar item do portfólio:', err);
-        alert(tr('erro_salvar_generico'));
+        alert(tr('erro_salvar_generico') + ugcDetalheErro(err));
       } finally {
         btn.disabled = false;
       }
@@ -50568,7 +50629,7 @@ Antes de desistir de [resultado], vê isso.`;
         await pfCarregar();
       } catch (err) {
         console.error('Erro ao excluir item do portfólio:', err);
-        alert(tr('erro_excluir_generico'));
+        alert(tr('erro_excluir_generico') + ugcDetalheErro(err));
       }
     }
 
@@ -50589,7 +50650,7 @@ Antes de desistir de [resultado], vê isso.`;
         if (falha) throw falha.error;
       } catch (err) {
         console.error('Erro ao reordenar o portfólio:', err);
-        alert(tr('erro_salvar_generico'));
+        alert(tr('erro_salvar_generico') + ugcDetalheErro(err));
       }
       await pfCarregar();
     }
