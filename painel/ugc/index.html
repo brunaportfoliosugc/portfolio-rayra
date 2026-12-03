@@ -18275,74 +18275,6 @@ body:has(#est-mini) #rt-aviso-ajuste {
   .painel-body .pg-capa-nav { width: 100%; align-self: stretch; }
 }
 
-</style>
-<style>
-/* Página só da aba UGC/Publicidade: esconde o resto do menu */
-.ugc-voltar { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; padding: 10px 14px; border-radius: 12px; color: inherit; text-decoration: none; font-weight: 600; opacity: .8; }
-.ugc-voltar:hover { opacity: 1; background: rgba(0,0,0,.05); }
-#ugc-login { position: fixed; inset: 0; z-index: 9999; display: flex; align-items: center; justify-content: center; background: #f6f7fb; padding: 16px; }
-#ugc-login[hidden] { display: none; }
-#ugc-login form { width: 100%; max-width: 360px; background: #fff; border-radius: 18px; padding: 28px; box-shadow: 0 10px 40px rgba(0,0,0,.08); display: flex; flex-direction: column; gap: 12px; font-family: Montserrat, sans-serif; }
-#ugc-login h1 { margin: 0 0 4px; font-size: 22px; } #ugc-login p { margin: 0 0 8px; opacity: .7; font-size: 14px; }
-#ugc-login input { padding: 12px 14px; border: 1px solid #d9dce5; border-radius: 10px; font: inherit; }
-#ugc-login button { padding: 12px; border: 0; border-radius: 10px; background: #9cbbd8; color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
-#ugc-login-erro { color: #c0392b; font-size: 13px; min-height: 1em; }
-</style>
-<style>
-/* ==========================================================================
-   Painel Creator: cores e fontes do painel de fora (painel/index.html).
-   Fica por último pra sobrescrever o visual que veio do painel original.
-   ========================================================================== */
-.painel-body{
-  --coral:#4b3935; --coral-rgb:75,57,53; --coral-hover:#4b3935; --coral-escuro:#4b3935;
-  --creme:#f1f1f1; --branco:#fff; --butter:#f5e1b4;
-  --grafite:#4b3935; --grafite-rgb:75,57,53;
-  --texto-suave:rgba(75,57,53,.7); --borda:rgba(75,57,53,.18);
-  --raio-lg:18px; --raio-md:16px; --raio-sm:10px;
-  --sombra:0 1px 2px rgba(75,57,53,.04),0 14px 32px rgba(75,57,53,.08); --sombra-forte:0 10px 24px rgba(75,57,53,.22);
-  --fonte-titulo:'Fraunces',Georgia,serif; --fonte-corpo:'Montserrat',sans-serif;
-}
-#ugc-login{background:#f1f1f1} #ugc-login form{font-family:'Montserrat',sans-serif}
-#ugc-login button{background:#4b3935}
-
-/* divisórias de fichário + folha */
-.painel-body .main,.painel-body .conteudo,.painel-body .tab-panel,.painel-body .pg-capa,.painel-body .pg-capa-nav{min-width:0;max-width:100%}
-.painel-body .pg-capa:not([hidden]){flex-direction:column;align-items:stretch;flex-wrap:nowrap}
-.painel-body .pg-capa-nav{width:100%}
-.painel-body .pg-capa-nav .ugc-subnav{display:flex;flex-wrap:nowrap;gap:5px;align-items:flex-end;padding:0 18px;margin:0 0 -24px;overflow-x:auto;scrollbar-width:thin}
-.painel-body .pg-capa-nav .ugc-subnav-btn{flex-shrink:0;white-space:nowrap;border:0;border-radius:12px 12px 0 0;background:#fff;padding:10px 13px 11px;box-shadow:inset 0 -6px 8px -8px rgba(75,57,53,.35)}
-.painel-body .pg-capa-nav .ugc-subnav-btn.ativo{background:var(--coral);color:#fff;padding-top:14px;box-shadow:none}
-.painel-body #panel-ugc .ugc-pagina:not([hidden]){background-color:#fff;border-top:3px solid var(--coral);border-radius:18px;padding:26px;box-shadow:var(--sombra)}
-.painel-body #panel-ugc .ugc-pagina :is(.card,.card-numero){border-color:rgba(75,57,53,.12);box-shadow:0 4px 14px rgba(75,57,53,.06)}
-.painel-body .abd-doc-texto{line-height:28px;background-image:repeating-linear-gradient(transparent 0 27px,rgba(75,57,53,.09) 27px 28px);background-origin:content-box;background-clip:content-box}
-html.embutido .painel-body .main{background:transparent}
-html.embutido .painel-body .conteudo{padding:0 8px 40px}
-html.embutido .painel-body .pg-capa{padding:0}
-
-@media (max-width:768px){
-  .painel-body .pg-capa-nav .ugc-subnav{display:grid;grid-template-columns:repeat(auto-fit,minmax(78px,1fr));gap:6px;width:100%;margin:0;padding:0;overflow:visible}
-  .painel-body .pg-capa-nav .ugc-subnav-btn,.painel-body .pg-capa-nav .ugc-subnav-btn.ativo{white-space:normal;min-width:0;min-height:44px;padding:6px 4px;font-size:11.5px;line-height:1.2;border-radius:10px;border:1px solid rgba(75,57,53,.12);box-shadow:none}
-  .painel-body .pg-capa-nav .ugc-subnav-btn.ativo{border-color:var(--coral)}
-  .painel-body #panel-ugc .ugc-pagina:not([hidden]){background:transparent;border:0;border-radius:0;padding:0;box-shadow:none}
-  html.embutido .painel-body .conteudo{padding:0 0 32px}
-  .painel-body .card{padding:18px 16px}
-  .painel-body .cards-numeros{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-  .painel-body .card-numero{padding:14px;min-width:0}
-}
-
-/* Dentro do painel da Rayra: some com o menu e a barra próprios desta página */
-html.embutido .painel-body{background:transparent}
-html.embutido .sidebar,html.embutido .mobile-topbar,html.embutido .overlay,html.embutido .topbar{display:none!important}
-html.embutido .app{display:block;min-height:0}
-/* sem o botão de olhinho (esconder valores) */
-.ugc-olho{display:none!important}
-/* sem a página Ganchos (banco de ideias) por enquanto */
-.ugc-subnav-btn[data-ugc-pagina="ganchos"],#ugc-pagina-ganchos{display:none!important}
-/* botão com fundo marrom precisa de letra branca */
-.painel-body .pib-nova{color:#fff}
-/* só o que o menu de fora já faz */
-.nav-item[data-tab="portfolio"]{display:none!important}
-html.embutido .pg-capa-linha,html.embutido .pc-argolas{display:none!important}
 /* Gestão: Minha semana, Metas, Financeiro (só ganhos) e Precificação.
    Cores sempre pelas variáveis da paleta. Para trocar as cores do gráfico,
    mude --gan-ugc e --gan-pub. */
@@ -18368,6 +18300,7 @@ html.embutido .pg-capa-linha,html.embutido .pc-argolas{display:none!important}
 .gan-tipo>span{font-weight:700;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase}
 .gan-tipo>strong{font-family:'Fraunces',Georgia,serif;font-size:1.9rem;line-height:1.15;overflow-wrap:anywhere}
 .gan-linha{display:flex;justify-content:space-between;gap:8px;font-size:.84rem}
+.painel-body .gan .gan-total{font-family:'Fraunces',Georgia,serif;font-size:1.5rem}
 .gan-comparo{font-size:.8rem;font-weight:700;margin:4px 0 0}
 .gan-legenda{display:flex;gap:16px;flex-wrap:wrap;font-size:.82rem}
 .gan-legenda i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--gan-ugc);box-shadow:inset 0 0 0 1px var(--grafite)}
@@ -18447,11 +18380,76 @@ html.embutido .pg-capa-linha,html.embutido .pc-argolas{display:none!important}
   .gan-grafico,.gan-meses{gap:2px}
   .gan-valor-topo{display:none}
 }
+
+</style>
+<style>
+/* Página só da aba UGC/Publicidade: esconde o resto do menu */
+.ugc-voltar { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; padding: 10px 14px; border-radius: 12px; color: inherit; text-decoration: none; font-weight: 600; opacity: .8; }
+.ugc-voltar:hover { opacity: 1; background: rgba(0,0,0,.05); }
+#ugc-login { position: fixed; inset: 0; z-index: 9999; display: flex; align-items: center; justify-content: center; background: #f6f7fb; padding: 16px; }
+#ugc-login[hidden] { display: none; }
+#ugc-login form { width: 100%; max-width: 360px; background: #fff; border-radius: 18px; padding: 28px; box-shadow: 0 10px 40px rgba(0,0,0,.08); display: flex; flex-direction: column; gap: 12px; font-family: Montserrat, sans-serif; }
+#ugc-login h1 { margin: 0 0 4px; font-size: 22px; } #ugc-login p { margin: 0 0 8px; opacity: .7; font-size: 14px; }
+#ugc-login input { padding: 12px 14px; border: 1px solid #d9dce5; border-radius: 10px; font: inherit; }
+#ugc-login button { padding: 12px; border: 0; border-radius: 10px; background: #9cbbd8; color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+#ugc-login-erro { color: #c0392b; font-size: 13px; min-height: 1em; }
+</style>
+<style>
+/* ==========================================================================
+   Painel Creator: cores e fontes do painel de fora (painel/index.html).
+   Fica por último pra sobrescrever o visual que veio do painel original.
+   ========================================================================== */
+.painel-body{
+  --coral:#4b3935; --coral-rgb:75,57,53; --coral-hover:#4b3935; --coral-escuro:#4b3935;
+  --creme:#f1f1f1; --branco:#fff; --butter:#f5e1b4;
+  --grafite:#4b3935; --grafite-rgb:75,57,53;
+  --texto-suave:rgba(75,57,53,.7); --borda:rgba(75,57,53,.18);
+  --raio-lg:18px; --raio-md:16px; --raio-sm:10px;
+  --sombra:0 1px 2px rgba(75,57,53,.04),0 14px 32px rgba(75,57,53,.08); --sombra-forte:0 10px 24px rgba(75,57,53,.22);
+  --fonte-titulo:'Fraunces',Georgia,serif; --fonte-corpo:'Montserrat',sans-serif;
+}
+#ugc-login{background:#f1f1f1} #ugc-login form{font-family:'Montserrat',sans-serif}
+#ugc-login button{background:#4b3935}
+
+/* divisórias de fichário + folha */
+.painel-body .main,.painel-body .conteudo,.painel-body .tab-panel,.painel-body .pg-capa,.painel-body .pg-capa-nav{min-width:0;max-width:100%}
+.painel-body .pg-capa:not([hidden]){flex-direction:column;align-items:stretch;flex-wrap:nowrap}
+.painel-body .pg-capa-nav{width:100%}
+.painel-body .pg-capa-nav .ugc-subnav{display:flex;flex-wrap:nowrap;gap:5px;align-items:flex-end;padding:0 18px;margin:0 0 -24px;overflow-x:auto;scrollbar-width:thin}
+.painel-body .pg-capa-nav .ugc-subnav-btn{flex-shrink:0;white-space:nowrap;border:0;border-radius:12px 12px 0 0;background:#fff;padding:10px 13px 11px;box-shadow:inset 0 -6px 8px -8px rgba(75,57,53,.35)}
+.painel-body .pg-capa-nav .ugc-subnav-btn.ativo{background:var(--coral);color:#fff;padding-top:14px;box-shadow:none}
+.painel-body #panel-ugc .ugc-pagina:not([hidden]){background-color:#fff;border-top:3px solid var(--coral);border-radius:18px;padding:26px;box-shadow:var(--sombra)}
+.painel-body #panel-ugc .ugc-pagina :is(.card,.card-numero){border-color:rgba(75,57,53,.12);box-shadow:0 4px 14px rgba(75,57,53,.06)}
+.painel-body .abd-doc-texto{line-height:28px;background-image:repeating-linear-gradient(transparent 0 27px,rgba(75,57,53,.09) 27px 28px);background-origin:content-box;background-clip:content-box}
+html.embutido .painel-body .main{background:transparent}
+html.embutido .painel-body .conteudo{padding:0 8px 40px}
+html.embutido .painel-body .pg-capa{padding:0}
+
+@media (max-width:768px){
+  .painel-body .pg-capa-nav .ugc-subnav{display:grid;grid-template-columns:repeat(auto-fit,minmax(78px,1fr));gap:6px;width:100%;margin:0;padding:0;overflow:visible}
+  .painel-body .pg-capa-nav .ugc-subnav-btn,.painel-body .pg-capa-nav .ugc-subnav-btn.ativo{white-space:normal;min-width:0;min-height:44px;padding:6px 4px;font-size:11.5px;line-height:1.2;border-radius:10px;border:1px solid rgba(75,57,53,.12);box-shadow:none}
+  .painel-body .pg-capa-nav .ugc-subnav-btn.ativo{border-color:var(--coral)}
+  .painel-body #panel-ugc .ugc-pagina:not([hidden]){background:transparent;border:0;border-radius:0;padding:0;box-shadow:none}
+  html.embutido .painel-body .conteudo{padding:0 0 32px}
+  .painel-body .card{padding:18px 16px}
+  .painel-body .cards-numeros{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .painel-body .card-numero{padding:14px;min-width:0}
+}
+
+/* Dentro do painel da Rayra: some com o menu e a barra próprios desta página */
+html.embutido .painel-body{background:transparent}
+html.embutido .sidebar,html.embutido .mobile-topbar,html.embutido .overlay,html.embutido .topbar{display:none!important}
+html.embutido .app{display:block;min-height:0}
+/* sem o botão de olhinho (esconder valores) */
+.ugc-olho{display:none!important}
+/* sem a página Ganchos (banco de ideias) por enquanto */
+.ugc-subnav-btn[data-ugc-pagina="ganchos"],#ugc-pagina-ganchos{display:none!important}
+/* botão com fundo marrom precisa de letra branca */
+.painel-body .pib-nova{color:#fff}
+/* só o que o menu de fora já faz */
+.nav-item[data-tab="portfolio"]{display:none!important}
+html.embutido .pg-capa-linha,html.embutido .pc-argolas{display:none!important}
 #btn-nota-capa,#btn-nota-abrir,#nota-rapida{display:none!important}.painel-body{--gan-pub:var(--butter)}
-/* tira todas as portas de entrada da Transcrição e dos Ganchos */
-#pl-pagina-ganchos,#pl-pagina-roteiros,#ugc-pagina-ganchos,#pib-apoio-ganchos,#ach-btn-ganchos,
-[data-ugc-pagina="ganchos"],[data-pl-sub="ganchos"],[data-pl-sub="roteiros"],
-[data-a="ver-transc"],[data-a="transcrever"]{display:none!important}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
@@ -18545,15 +18543,16 @@ window.PAINEL = { nome: CRIADORA.nomeCompleto, instagram: CRIADORA.instagram, si
       </div>
 
       <nav class="sidebar-nav">
-        <div class="nav-grupo" data-grupo="principal">
-          <div class="nav-group-label">
-            <span data-i18n="nav_grupo_principal">Principal</span>
-          </div>
-          <div class="nav-group-itens">
-            <button class="nav-item active" data-tab="overview" type="button">
+                    <button class="nav-item active" data-tab="overview" type="button">
               <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7.5" height="7.5" rx="1.6"/><rect x="13" y="3.5" width="7.5" height="7.5" rx="1.6"/><rect x="3.5" y="13" width="7.5" height="7.5" rx="1.6"/><rect x="13" y="13" width="7.5" height="7.5" rx="1.6"/></svg></span>
               <span data-i18n="nav_dashboard">Dashboard</span>
             </button>
+
+        <div class="nav-grupo" data-grupo="trabalho">
+          <div class="nav-group-label">
+            <span>Trabalho</span>
+          </div>
+          <div class="nav-group-itens">
             <button class="nav-item" data-tab="ugc" type="button">
               <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10v4a1 1 0 0 0 1 1h2l9 4.5V4.5L6 9H4a1 1 0 0 0-1 1Z"/><path d="M18.5 9a4 4 0 0 1 0 6"/></svg></span>
               <span data-i18n="nav_ugc">UGC/Publicidade</span>
@@ -18561,6 +18560,10 @@ window.PAINEL = { nome: CRIADORA.nomeCompleto, instagram: CRIADORA.instagram, si
             <button class="nav-item" data-tab="planejador" type="button">
               <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="2.5"/><path d="M8 8.5h8M8 12h8M8 15.5h5"/></svg></span>
               <span data-i18n="nav_planejador">Meus conteúdos</span>
+            </button>
+            <button class="nav-item" data-tab="calendario" type="button">
+              <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.2"/><path d="M3.5 10h17"/><path d="M8 3v4"/><path d="M16 3v4"/></svg></span>
+              <span data-i18n="nav_calendario">Calendário</span>
             </button>
             <button class="nav-item" data-tab="portfolio" type="button">
               <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V13"/><path d="M11 20V8"/><path d="M18 20V4"/></svg></span>
@@ -18573,12 +18576,12 @@ window.PAINEL = { nome: CRIADORA.nomeCompleto, instagram: CRIADORA.instagram, si
 
         <div class="nav-grupo" data-grupo="erp">
           <div class="nav-group-label">
-            <span data-i18n="nav_grupo_erp">Gestão</span>
+            <span data-i18n="nav_grupo_erp">ERP</span>
           </div>
           <div class="nav-group-itens">
-            <button class="nav-item" data-tab="calendario" type="button">
-              <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.2"/><path d="M3.5 10h17"/><path d="M8 3v4"/><path d="M16 3v4"/></svg></span>
-              <span data-i18n="nav_calendario">Calendário</span>
+            <button class="nav-item" data-tab="financeiro" type="button">
+              <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5.5" width="19" height="13" rx="2"/><path d="M2.5 10h19"/><path d="M6 14.5h4"/></svg></span>
+              <span data-i18n="nav_financeiro">Financeiro</span>
             </button>
             <button class="nav-item" data-tab="calculadora-trabalhos" type="button">
               <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5.5" y="3" width="13" height="18" rx="2.2"/><path d="M8 7.3h8"/><path d="M8.3 12h.01M12 12h.01M15.7 12h.01M8.3 16h.01M12 16h.01M15.7 16h.01"/></svg></span>
@@ -18587,10 +18590,6 @@ window.PAINEL = { nome: CRIADORA.nomeCompleto, instagram: CRIADORA.instagram, si
             <button class="nav-item" data-tab="metas" type="button">
               <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/></svg></span>
               <span data-i18n="nav_metas">Metas</span>
-            </button>
-            <button class="nav-item" data-tab="financeiro" type="button">
-              <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5.5" width="19" height="13" rx="2"/><path d="M2.5 10h19"/><path d="M6 14.5h4"/></svg></span>
-              <span data-i18n="nav_financeiro">Financeiro</span>
             </button>
           </div>
         </div>
@@ -22876,7 +22875,7 @@ window.PAINEL = { nome: CRIADORA.nomeCompleto, instagram: CRIADORA.instagram, si
         nav_grupo_criacao: 'Criação de Conteúdo',
         nav_grupo_gestao: 'Gestão',
         nav_grupo_principal: 'Principal',
-        nav_grupo_erp: 'Gestão',
+        nav_grupo_erp: 'ERP',
         nav_grupo_conta: 'Conta',
         nav_calculadora_trabalhos: 'Precificação',
         nav_perfil: 'Perfil',
@@ -24074,7 +24073,7 @@ window.PAINEL = { nome: CRIADORA.nomeCompleto, instagram: CRIADORA.instagram, si
         nav_grupo_criacao: 'Content Creation',
         nav_grupo_gestao: 'Management',
         nav_grupo_principal: 'Main',
-        nav_grupo_erp: 'Management',
+        nav_grupo_erp: 'ERP',
         nav_grupo_conta: 'Account',
         nav_calculadora_trabalhos: 'Pricing',
         nav_perfil: 'Profile',
@@ -44269,8 +44268,6 @@ document.querySelectorAll('[data-site]').forEach((a) => (a.href = window.PAINEL.
 document.querySelectorAll('[data-nome]').forEach((e) => (e.textContent = window.PAINEL.nome));
 document.getElementById('topbar-avatar-inicial').textContent = window.PAINEL.nome.charAt(0).toUpperCase();
 </script>
-</body>
-</html>
 <script>
 /* Gestão: Minha semana ligada ao Calendário, Financeiro só com ganhos e
    Precificação com duas calculadoras. Roda depois do script do painel. */
@@ -44298,9 +44295,17 @@ document.getElementById('topbar-avatar-inicial').textContent = window.PAINEL.nom
   delete CAPA_MENUS.financeiro;
   delete CAPA_MENUS.metas;
 
+  const capaOriginal = window.atualizarCapaPagina;
+  window.atualizarCapaPagina = function (aba) {
+    capaOriginal(aba);
+    const frase = { metas: 'Onde você quer chegar', financeiro: 'Seus ganhos com trabalhos' }[aba];
+    if (frase) document.getElementById('pg-capa-sub').textContent = frase;
+  };
+
   /* ================= Minha semana = Calendário ================= */
   const semanaOriginal = window.renderizarHojeDashboard;
   window.renderizarHojeDashboard = function () {
+    ligarConteudos();
     semanaOriginal();
     document.querySelectorAll('#dsh-dias [data-dia]').forEach((b) => {
       if (itensMeusConteudosDoDia(b.dataset.dia).length) b.classList.add('tem');
@@ -44321,13 +44326,11 @@ document.getElementById('topbar-avatar-inicial').textContent = window.PAINEL.nom
     });
   };
   // os conteúdos agendados precisam estar carregados já na abertura do Dashboard
-  const dadosOriginal = window.carregarDados;
-  window.carregarDados = async function () {
-    await dadosOriginal();
+  function ligarConteudos() {
     if (planejadorAbaCarregada) return;
     planejadorAbaCarregada = true;
     carregarPlanejador().then(() => btCarregar()).then(() => renderizarCalendario()).catch((err) => console.error('Erro ao ligar os conteúdos à semana:', err));
-  };
+  }
 
   /* ================= Financeiro: só os ganhos ================= */
   trocarPainel('panel-financeiro', `
@@ -44339,6 +44342,14 @@ document.getElementById('topbar-avatar-inicial').textContent = window.PAINEL.nom
       </div>
     </div>
     <div class="gan-cards" id="gan-cards"></div>
+    <div class="card">
+      <div class="gan-topo">
+        <h3 class="gan-titulo">A receber</h3>
+        <strong class="gan-total" id="gan-receber-total"></strong>
+      </div>
+      <p class="gan-nota" id="gan-receber-resumo"></p>
+      <div class="gan-lista" id="gan-receber"></div>
+    </div>
     <div class="card">
       <div class="gan-topo">
         <h3 class="gan-titulo" id="gan-ano-titulo"></h3>
@@ -44356,7 +44367,43 @@ document.getElementById('topbar-avatar-inicial').textContent = window.PAINEL.nom
     </div>
     <p class="gan-nota" id="gan-rodape"></p>`);
 
-  const trabalhosComGanho = () => ugcTrabalhosCache.filter((t) => t.status !== 'Cancelado' && !t.permuta && Number(t.valor) > 0);
+  const dataDoGanho = (t) => String(t.data_entrega || t.data_prevista_pagamento || t.created_at || '').slice(0, 10);
+  const valendo = (t) => t.status !== 'Cancelado' && !t.permuta;
+  const trabalhosComGanho = () => ugcTrabalhosCache.filter((t) => valendo(t) && Number(t.valor) > 0);
+  const dataBr = (iso) => iso.split('-').reverse().join('/');
+  const tipoDe = (t) => (t.tipo_trabalho === 'Publicidade' ? 'Publicidade' : 'UGC');
+  const quandoFoi = (t) => (t.data_entrega ? `entrega ${dataBr(t.data_entrega)}`
+    : t.data_prevista_pagamento ? `sem data de entrega · pagamento ${dataBr(t.data_prevista_pagamento)}`
+    : `sem data de entrega · cadastrado em ${dataBr(dataDoGanho(t))}`);
+  function abrirTrabalho(t) { trocarAba('ugc'); trocarSubAbaUGC('trabalhos'); abrirModalTrabalho(t); }
+  function linhaTrabalho(t, detalhe, situacao) {
+    const item = document.createElement('button');
+    item.type = 'button';
+    item.className = 'gan-item';
+    item.innerHTML = `<b>${escapeHtml(t.marca || 'Sem nome')}</b><strong>${Number(t.valor) > 0 ? dinheiro(t.valor) : 'Sem valor'}</strong>
+      <small>${tipoDe(t)} · ${detalhe}</small><small>${situacao}</small>`;
+    item.addEventListener('click', () => abrirTrabalho(t));
+    return item;
+  }
+
+  // tudo o que o UGC/Publi marca como pendente, de qualquer mês
+  function renderizarAReceber() {
+    const hoje = dataParaISO(new Date());
+    const pendentes = ugcTrabalhosCache.filter((t) => valendo(t) && t.status_pagamento !== 'Recebido')
+      .sort((a, b) => (a.data_prevista_pagamento || '9999').localeCompare(b.data_prevista_pagamento || '9999'));
+    const s = somar(pendentes.filter((t) => Number(t.valor) > 0));
+    el('gan-receber-total').innerHTML = dinheiro(s.total);
+    el('gan-receber-resumo').innerHTML = pendentes.length
+      ? `UGC ${dinheiro(s.ugc)} · Publicidade ${dinheiro(s.pub)} · ${pendentes.length} ${pendentes.length === 1 ? 'trabalho com pagamento pendente' : 'trabalhos com pagamento pendente'}, de todos os meses.`
+      : 'Nada pendente. Todos os trabalhos estão marcados como recebidos no UGC/Publicidade.';
+    const lista = el('gan-receber');
+    lista.innerHTML = '';
+    pendentes.forEach((t) => {
+      const previsto = t.data_prevista_pagamento;
+      const situacao = !previsto ? 'Sem data de pagamento' : previsto < hoje ? `! Atrasado desde ${dataBr(previsto)}` : `Previsto para ${dataBr(previsto)}`;
+      lista.appendChild(linhaTrabalho(t, escapeHtml(t.status || ''), situacao));
+    });
+  }
   function somar(lista) {
     const s = { total: 0, recebido: 0, pendente: 0, ugc: 0, pub: 0, n: lista.length };
     lista.forEach((t) => {
@@ -44367,7 +44414,7 @@ document.getElementById('topbar-avatar-inicial').textContent = window.PAINEL.nom
     });
     return s;
   }
-  const doPeriodo = (lista, prefixo) => lista.filter((t) => String(t.data_entrega || '').startsWith(prefixo));
+  const doPeriodo = (lista, prefixo) => lista.filter((t) => dataDoGanho(t).startsWith(prefixo));
   const chaveMes = (ano, mes) => `${ano}-${String(mes + 1).padStart(2, '0')}`;
   function comparar(agora, antes, rotulo) {
     if (!antes) return agora ? `Sem ganhos em ${rotulo} para comparar` : `Sem ganhos em ${rotulo}`;
@@ -44407,7 +44454,7 @@ document.getElementById('topbar-avatar-inicial').textContent = window.PAINEL.nom
     const hoje = new Date();
     // ano corrente compara o mesmo pedaço (janeiro até o mês de hoje); ano fechado compara inteiro
     const ate = ano === hoje.getFullYear() ? hoje.getMonth() : 11;
-    const faixa = (a) => somar(doPeriodo(todos, `${a}-`).filter((t) => Number(t.data_entrega.slice(5, 7)) <= ate + 1)).total;
+    const faixa = (a) => somar(doPeriodo(todos, `${a}-`).filter((t) => Number(dataDoGanho(t).slice(5, 7)) <= ate + 1)).total;
     const comGanho = meses.filter((m) => m.total > 0);
     const melhor = meses.reduce((m, s, i) => (s.total > meses[m].total ? i : m), 0);
     el('gan-ano-titulo').textContent = `Ganhos de ${ano}`;
@@ -44435,7 +44482,7 @@ document.getElementById('topbar-avatar-inicial').textContent = window.PAINEL.nom
       b.addEventListener('click', () => { financeiroMesAtual = new Date(ano, i, 1); renderizarGanhos(); });
     });
 
-    const anos = [...new Set(todos.map((t) => String(t.data_entrega || '').slice(0, 4)).filter(Boolean).concat(String(ano), String(ano - 1)))].sort().reverse();
+    const anos = [...new Set(todos.map((t) => dataDoGanho(t).slice(0, 4)).filter(Boolean).concat(String(ano), String(ano - 1)))].sort().reverse();
     el('gan-anos').innerHTML = '<thead><tr><th>Ano</th><th>UGC</th><th>Publicidade</th><th>Geral</th></tr></thead><tbody>' + anos.map((a) => {
       const s = somar(doPeriodo(todos, `${a}-`));
       return `<tr><td>${a}</td><td>${dinheiro(s.ugc)}</td><td>${dinheiro(s.pub)}</td><td><b>${dinheiro(s.total)}</b></td></tr>`;
@@ -44443,20 +44490,12 @@ document.getElementById('topbar-avatar-inicial').textContent = window.PAINEL.nom
 
     el('gan-lista-titulo').textContent = `Trabalhos de ${MESES_LONGOS[mes]}`;
     const lista = el('gan-lista');
-    lista.innerHTML = doMes.length ? '' : '<p class="texto-vazio">Nenhum ganho neste mês. Os trabalhos com valor e data de entrega aparecem aqui.</p>';
-    [...doMes].sort((a, b) => b.data_entrega.localeCompare(a.data_entrega)).forEach((t) => {
-      const item = document.createElement('button');
-      item.type = 'button';
-      item.className = 'gan-item';
-      item.innerHTML = `<b>${escapeHtml(t.marca || 'Sem nome')}</b><strong>${dinheiro(t.valor)}</strong>
-        <small>${t.tipo_trabalho === 'Publicidade' ? 'Publicidade' : 'UGC'} · entrega ${t.data_entrega.split('-').reverse().join('/')}</small>
-        <small>${t.status_pagamento === 'Recebido' ? '✓ Recebido' : 'A receber'}</small>`;
-      item.addEventListener('click', () => { trocarAba('ugc'); trocarSubAbaUGC('trabalhos'); abrirModalTrabalho(t); });
-      lista.appendChild(item);
+    lista.innerHTML = doMes.length ? '' : '<p class="texto-vazio">Nenhum ganho neste mês. Os trabalhos com valor no UGC/Publicidade aparecem aqui.</p>';
+    [...doMes].sort((a, b) => dataDoGanho(b).localeCompare(dataDoGanho(a))).forEach((t) => {
+      lista.appendChild(linhaTrabalho(t, quandoFoi(t), t.status_pagamento === 'Recebido' ? '✓ Recebido' : 'A receber'));
     });
-    const semData = todos.filter((t) => !t.data_entrega).length;
-    el('gan-rodape').textContent = 'Os ganhos vêm dos trabalhos cadastrados em UGC/Publicidade e entram no mês da data de entrega. Permutas e cancelados não contam.'
-      + (semData ? ` Atenção: ${semData} ${semData === 1 ? 'trabalho com valor está sem data de entrega e não aparece' : 'trabalhos com valor estão sem data de entrega e não aparecem'}.` : '');
+    renderizarAReceber();
+    el('gan-rodape').textContent = 'Tudo aqui vem dos trabalhos do UGC/Publicidade. Cada um entra no mês da data de entrega; sem ela, no mês do pagamento previsto ou do cadastro. Permutas e cancelados não contam.';
   }
   window.renderizarFinanceiro = renderizarGanhos;
   el('gan-antes').addEventListener('click', () => { financeiroMesAtual = new Date(financeiroMesAtual.getFullYear(), financeiroMesAtual.getMonth() - 1, 1); renderizarGanhos(); });
@@ -44614,13 +44653,22 @@ document.getElementById('topbar-avatar-inicial').textContent = window.PAINEL.nom
     if (aba === 'financeiro') renderizarGanhos();
     if (aba === 'calculadora-trabalhos') { carregarCalculo(); prepararProposta(); }
   };
+
+  // se o painel abriu antes deste arquivo chegar, alcança o que já está na tela
+  if (document.getElementById('painel-body').style.visibility === 'visible') {
+    const aberta = document.querySelector('.tab-panel:not([hidden])');
+    if (aberta) window.trocarAba(aberta.id.replace('panel-', ''));
+    window.renderizarHojeDashboard();
+  }
 })();
 </script>
-<script>/* Transcrição de Vídeos e Banco de ganchos não fazem parte do Painel Creator vendido. */
+<script>
+/* Transcrição de Vídeos e Banco de ganchos não fazem parte do Painel Creator vendido. */
 (function () {
   PL_AREAS.ideias = PL_AREAS.ideias.filter((p) => p[0] !== 'ganchos' && p[0] !== 'roteiros');
 })();
-</script><script>
+</script>
+<script>
 // conversa com o menu do painel de fora
 (function () {
   const original = window.trocarAba;
@@ -44632,3 +44680,5 @@ document.getElementById('topbar-avatar-inicial').textContent = window.PAINEL.nom
   };
 })();
 </script>
+</body>
+</html>
