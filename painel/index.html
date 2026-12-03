@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<title>Painel do Portfólio</title>
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<title>Painel Creator</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Fraunces:wght@600;700;900&family=Pinyon+Script&display=swap" rel="stylesheet">
 <style>
 :root{--teal:#7a6651;--teal-d:#5a4a39;--teal-l:#f1e9dd;--bg:#f7f3ec;--ink:#111;--muted:#6a6258;--line:#e4dacb;--card:#fff;--danger:#c0473a;--r:22px;--shadow:0 6px 24px rgba(70,50,30,.08);--bege:#e9dfd0}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -187,6 +187,91 @@ label.btn input[type=file]{display:none}
   .frame{height:70vh}.top{flex-wrap:wrap}
 }
 </style>
+<style>
+/* ==========================================================================
+   Painel Creator: visual de planner. Fica por último pra valer sobre o resto.
+   Para personalizar, é só trocar as cores abaixo e o nome em .marca em.
+   ========================================================================== */
+:root{
+  --destaque:#4b3935; --fita:#f5e1b4; --assinatura:#3b4a6b; --tinta:75,57,53;
+  --teal:#4b3935; --teal-d:#4b3935; --teal-l:rgba(245,225,180,.45); --bg:#f1f1f1; --ink:#4b3935;
+  --muted:rgba(75,57,53,.7); --line:rgba(75,57,53,.14); --card:#fff; --bege:#fff; --r:18px;
+  --shadow:0 1px 2px rgba(75,57,53,.04),0 14px 32px rgba(75,57,53,.08);
+}
+body{font-family:'Montserrat',system-ui,sans-serif;font-size:15px;background:var(--bg) radial-gradient(rgba(var(--tinta),.11) 1px,transparent 1.4px) 0 0/22px 22px}
+h1,h2,h3,.stat .n,.wide .big{font-family:'Fraunces',Georgia,serif}
+.btn:hover{background:var(--destaque);filter:brightness(1.15)}
+.btn.ghost:hover{background:var(--teal-l);filter:none}
+input:focus,textarea:focus,select:focus{box-shadow:0 0 0 3px rgba(var(--tinta),.16)}
+.modal{background:rgba(var(--tinta),.55)}
+.logo-ic{background:var(--destaque)}
+
+/* menu */
+.side{width:252px;border-right:1px solid rgba(var(--tinta),.1)}
+.side .brand{align-items:flex-start;padding:2px 0 14px 4px;margin-bottom:12px;border-bottom:1px dashed rgba(var(--tinta),.2)}
+.marca{display:block;min-width:0}
+.marca b{display:block;font:700 20px/1.3 'Fraunces',Georgia,serif;letter-spacing:.4px;white-space:nowrap}
+.marca em{display:block;width:fit-content;margin-top:4px;padding:0 6px;font:400 30px/1.25 'Pinyon Script',cursive;letter-spacing:0;white-space:nowrap;color:var(--assinatura);background:linear-gradient(var(--fita),var(--fita)) 0 82%/100% 7px no-repeat}
+.side .menu-btn{width:28px;height:28px}
+.side .nv{font-weight:500;font-size:.9rem}
+.side .nv.on{background:var(--fita);box-shadow:none;font-weight:700}
+
+/* argolas entre o menu e a página */
+.argolas{width:0;position:sticky;top:0;height:100vh;z-index:5;pointer-events:none;display:flex;flex-direction:column;justify-content:space-around;padding:90px 0 60px}
+.argolas span{display:flex;flex-direction:column;gap:12px}
+.argolas i{position:relative;width:27px;height:8px;margin-left:-14px;border-radius:8px;background:#fff;border:1.5px solid var(--destaque)}
+.argolas i::before,.argolas i::after{content:"";position:absolute;top:-.5px;width:6px;height:6px;border-radius:50%;background:rgba(var(--tinta),.22)}
+.argolas i::before{left:-3px}.argolas i::after{right:-3px}
+#app.menu-fechado .argolas{display:none}
+
+/* nome da aba em cima do conteúdo */
+.main{padding:18px 32px 0}
+.top{background:transparent;border-radius:0;padding:8px 0 0;align-items:flex-start}
+.titulo{flex:1;min-width:0}
+.top h1{display:inline-block;flex:none;padding:0 6px;font-size:36px;font-weight:700;line-height:1.12;background:linear-gradient(var(--fita),var(--fita)) 0 82%/100% 12px no-repeat}
+.titulo p{margin:6px 0 0 6px;font-size:13px;color:var(--muted)}
+.top select{background:#fff;border:1.5px solid var(--line)}
+#menuAbrir{background:#fff;border:1.5px solid var(--line)}
+.wrap{max-width:1100px;margin:0;padding:22px 0 60px}
+#vEdicao{padding:18px 0 20px;margin:0}
+
+/* folhas de papel com fita */
+.card{border:1px solid rgba(var(--tinta),.06)}
+.card h3{font-size:1.2rem}
+#cContato,.two .card{position:relative}
+#cContato::before,.two .card::before{content:"";position:absolute;top:-11px;left:50%;width:104px;height:23px;margin-left:-52px;transform:rotate(-2deg);background:var(--fita);filter:drop-shadow(0 1px 2px rgba(var(--tinta),.14));clip-path:polygon(0 12%,4% 0,8% 10%,100% 0,96% 30%,100% 52%,96% 76%,100% 100%,6% 94%,0 100%,4% 70%,0 48%);pointer-events:none}
+.two .card+.card::before{background:rgba(var(--tinta),.3)}
+#cContato{margin-top:26px;margin-bottom:26px}
+.two{padding-top:10px}
+
+.ugc-frame{height:calc(100vh - 112px)}
+.mtop,.veu{display:none}
+
+@media(max-width:900px){
+  #app{flex-direction:column}
+  .argolas{display:none}
+  .mtop{display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:40;height:60px;padding:0 14px;background:#fff;border-bottom:1px solid var(--line)}
+  .mtop b{font:700 19px 'Fraunces',Georgia,serif;letter-spacing:.8px}
+  .side,#app.menu-fechado .side{display:flex;position:fixed;left:0;top:0;z-index:70;width:264px;height:100vh;height:100dvh;overflow:auto;flex-direction:column;flex-wrap:nowrap;gap:6px;padding:22px 14px;transform:translateX(-105%);transition:transform .2s;visibility:hidden}
+  #app.menu-aberto .side{transform:none;visibility:visible;box-shadow:0 10px 30px rgba(var(--tinta),.25)}
+  .veu{position:fixed;inset:0;z-index:60;background:rgba(var(--tinta),.4)}
+  #app.menu-aberto .veu{display:block}
+  .side .brand{display:flex}
+  .side .gap{display:block;flex:1}
+  .side .nv{width:100%;padding:.8rem 1rem;font-size:.95rem}
+  .side .nv svg{width:20px;height:20px}
+  .side .foot{margin-left:0}.side .foot .nv{flex:1}
+  .main{padding:0 14px;width:100%}
+  .top{padding:16px 0 0;flex-wrap:nowrap}
+  .top h1{font-size:24px}
+  .titulo p{font-size:12px}
+  .wrap{padding:18px 0 48px;width:100%}
+  .grid5{gap:10px}
+  .grid5>*{min-width:0}
+  .card{padding:18px 16px}
+  .ugc-frame{height:calc(100vh - 150px);height:calc(100dvh - 150px)}
+}
+</style>
 </head>
 <body>
 
@@ -203,17 +288,20 @@ label.btn input[type=file]{display:none}
 </div>
 
 <div id="app" hidden>
+  <div class="mtop"><button class="menu-btn" id="mAbrir" type="button" aria-label="Abrir menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button><b>Painel Creator</b></div>
+  <div class="veu" id="veu"></div>
   <nav class="side" aria-label="Menu">
-    <div class="brand">Painel Admin<button class="menu-btn" id="menuFechar" type="button" aria-label="Fechar menu" title="Fechar menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button></div>
+    <div class="brand"><span class="marca"><b>Painel Creator</b><em>Rayra Abreu</em></span><button class="menu-btn" id="menuFechar" type="button" aria-label="Fechar menu" title="Fechar menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button></div>
     <button class="nv on" id="nvNum"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Portfólio</button>
     <button class="nv" id="nvUgc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10v4a1 1 0 001 1h2l9 4.5V4.5L6 9H4a1 1 0 00-1 1z"/><path d="M18.5 9a4 4 0 010 6"/></svg>UGC/Publicidade</button>
     <span class="gap"></span>
     <div class="foot"><button class="nv" id="sair"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"/></svg>Sair</button><button class="gear" id="trocarSenha" type="button" aria-label="Trocar senha" title="Trocar senha"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg></button></div>
   </nav>
+  <div class="argolas" aria-hidden="true"><span><i></i><i></i><i></i></span><span><i></i><i></i><i></i></span><span><i></i><i></i><i></i></span></div>
   <div class="main">
   <div class="top">
     <button class="menu-btn" id="menuAbrir" type="button" aria-label="Abrir menu" title="Abrir menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></button>
-    <h1 id="tituloTopo">Portfólio</h1>
+    <div class="titulo"><h1 id="tituloTopo">Portfólio</h1><p id="subTopo">Os números da sua vitrine</p></div>
     <select id="periodo" aria-label="Período"><option value="all">Tudo</option><option value="7">7d</option><option value="30">30d</option><option value="90">90d</option></select>
   </div>
 
@@ -313,7 +401,7 @@ $('#goEdit').onclick=function(){ $('#vMetricas').hidden=true; $('#vEdicao').hidd
 $('#goMetricas').onclick=function(){ $('#vEdicao').hidden=true; $('#vMetricas').hidden=false; carregarMetricas(); };
 function abaPortfolio(){
   $('#vUgc').hidden=true; $('#nvUgc').classList.remove('on'); $('#nvNum').classList.add('on');
-  $('#tituloTopo').textContent='Portfólio'; $('#periodo').hidden=false;
+  $('#tituloTopo').textContent='Portfólio'; $('#subTopo').textContent='Os números da sua vitrine'; $('#periodo').hidden=false;
 }
 $('#nvNum').onclick=function(){
   if(!$('#vUgc').hidden){ abaPortfolio(); $('#vEdicao').hidden=true; $('#vMetricas').hidden=false; carregarMetricas(); return; }
@@ -322,12 +410,15 @@ $('#nvNum').onclick=function(){
 $('#nvUgc').onclick=function(){
   $('#vMetricas').hidden=true; $('#vEdicao').hidden=true; $('#vUgc').hidden=false;
   $('#nvNum').classList.remove('on'); $('#nvUgc').classList.add('on');
-  $('#tituloTopo').textContent='UGC/Publicidade'; $('#periodo').hidden=true;
+  $('#tituloTopo').textContent='UGC/Publicidade'; $('#subTopo').textContent='Campanhas, roteiros e conversas com marcas'; $('#periodo').hidden=true;
   if(!$('#ugcFrame').getAttribute('src')) $('#ugcFrame').src='ugc/';
   window.scrollTo({top:0});
 };
 $('#menuFechar').onclick=function(){ $('#app').classList.add('menu-fechado'); };
 $('#menuAbrir').onclick=function(){ $('#app').classList.remove('menu-fechado'); };
+/* menu lateral no celular: abre pelo botão do topo e fecha ao escolher */
+$('#mAbrir').onclick=function(){ $('#app').classList.add('menu-aberto'); };
+$$('#veu,#menuFechar,.side .nv').forEach(function(b){ b.addEventListener('click',function(){ $('#app').classList.remove('menu-aberto'); if(window.innerWidth<=900) $('#app').classList.remove('menu-fechado'); }); });
 $('#periodo').onchange=function(){ carregarMetricas(); };
 
 /* ===== Métricas ===== */

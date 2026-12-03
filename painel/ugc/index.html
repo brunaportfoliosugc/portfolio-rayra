@@ -17581,23 +17581,46 @@ body:has(#est-mini) #rt-aviso-ajuste {
 <!-- Supabase via CDN, seguido da lógica de autenticação compartilhada -->
 <style>
 /* ==========================================================================
-   Tema do painel da Rayra (mesmas cores e fonte de painel/index.html).
+   Painel Creator: cores e fontes do painel de fora (painel/index.html).
    Fica por último pra sobrescrever o visual que veio do painel original.
    ========================================================================== */
 .painel-body{
-  --coral:#7a6651; --coral-rgb:122,102,81; --coral-hover:#5a4a39; --coral-escuro:#5a4a39;
-  --creme:#f7f3ec; --branco:#fff;
-  --grafite:#111; --grafite-rgb:17,17,17;
-  --texto-suave:#6a6258; --borda:#e4dacb;
-  --raio-lg:22px; --raio-md:18px; --raio-sm:14px;
-  --sombra:0 6px 24px rgba(70,50,30,.08); --sombra-forte:0 10px 30px rgba(70,50,30,.16);
-  --fonte-titulo:'Nunito',system-ui,sans-serif; --fonte-corpo:'Nunito',system-ui,sans-serif;
-  font-family:'Nunito',system-ui,sans-serif;
+  --coral:#4b3935; --coral-rgb:75,57,53; --coral-hover:#4b3935; --coral-escuro:#4b3935;
+  --creme:#f1f1f1; --branco:#fff; --butter:#f5e1b4;
+  --grafite:#4b3935; --grafite-rgb:75,57,53;
+  --texto-suave:rgba(75,57,53,.7); --borda:rgba(75,57,53,.18);
+  --raio-lg:18px; --raio-md:16px; --raio-sm:10px;
+  --sombra:0 1px 2px rgba(75,57,53,.04),0 14px 32px rgba(75,57,53,.08); --sombra-forte:0 10px 24px rgba(75,57,53,.22);
+  --fonte-titulo:'Fraunces',Georgia,serif; --fonte-corpo:'Montserrat',sans-serif;
 }
-.painel-body h1,.painel-body h2,.painel-body h3,.painel-body h4{font-family:'Nunito',system-ui,sans-serif;font-weight:800}
-.painel-body .sidebar{background:#e9dfd0}
-#ugc-login{background:#f7f3ec} #ugc-login form{font-family:'Nunito',system-ui,sans-serif}
-#ugc-login button{background:#7a6651}
+#ugc-login{background:#f1f1f1} #ugc-login form{font-family:'Montserrat',sans-serif}
+#ugc-login button{background:#4b3935}
+
+/* divisórias de fichário + folha */
+.painel-body .main,.painel-body .conteudo,.painel-body .tab-panel,.painel-body .pg-capa,.painel-body .pg-capa-nav{min-width:0;max-width:100%}
+.painel-body .pg-capa:not([hidden]){flex-direction:column;align-items:stretch;flex-wrap:nowrap}
+.painel-body .pg-capa-nav{width:100%}
+.painel-body .pg-capa-nav .ugc-subnav{display:flex;flex-wrap:nowrap;gap:5px;align-items:flex-end;padding:0 18px;margin:0 0 -24px;overflow-x:auto;scrollbar-width:thin}
+.painel-body .pg-capa-nav .ugc-subnav-btn{flex-shrink:0;white-space:nowrap;border:0;border-radius:12px 12px 0 0;background:#fff;padding:10px 13px 11px;box-shadow:inset 0 -6px 8px -8px rgba(75,57,53,.35)}
+.painel-body .pg-capa-nav .ugc-subnav-btn.ativo{background:var(--coral);color:#fff;padding-top:14px;box-shadow:none}
+.painel-body #panel-ugc .ugc-pagina:not([hidden]){background-color:#fff;border-top:3px solid var(--coral);border-radius:18px;padding:26px;box-shadow:var(--sombra)}
+.painel-body #panel-ugc .ugc-pagina :is(.card,.card-numero){border-color:rgba(75,57,53,.12);box-shadow:0 4px 14px rgba(75,57,53,.06)}
+.painel-body .abd-doc-texto{line-height:28px;background-image:repeating-linear-gradient(transparent 0 27px,rgba(75,57,53,.09) 27px 28px);background-origin:content-box;background-clip:content-box}
+html.embutido .painel-body .main{background:transparent}
+html.embutido .painel-body .conteudo{padding:0 8px 40px}
+html.embutido .painel-body .pg-capa{padding:0}
+
+@media (max-width:768px){
+  .painel-body .pg-capa-nav .ugc-subnav{display:grid;grid-template-columns:repeat(auto-fit,minmax(78px,1fr));gap:6px;width:100%;margin:0;padding:0;overflow:visible}
+  .painel-body .pg-capa-nav .ugc-subnav-btn,.painel-body .pg-capa-nav .ugc-subnav-btn.ativo{white-space:normal;min-width:0;min-height:44px;padding:6px 4px;font-size:11.5px;line-height:1.2;border-radius:10px;border:1px solid rgba(75,57,53,.12);box-shadow:none}
+  .painel-body .pg-capa-nav .ugc-subnav-btn.ativo{border-color:var(--coral)}
+  .painel-body #panel-ugc .ugc-pagina:not([hidden]){background:transparent;border:0;border-radius:0;padding:0;box-shadow:none}
+  html.embutido .painel-body .conteudo{padding:0 0 32px}
+  .painel-body .card{padding:18px 16px}
+  .painel-body .cards-numeros{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .painel-body .card-numero{padding:14px;min-width:0}
+}
+
 /* Dentro do painel da Rayra: some com o menu e a barra próprios desta página */
 html.embutido .painel-body{background:transparent}
 html.embutido .sidebar,html.embutido .mobile-topbar,html.embutido .overlay,html.embutido .topbar{display:none!important}
@@ -18878,13 +18901,13 @@ window.Auth = {
               <svg class="olho-aberto" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
               <svg class="olho-fechado" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.9 17.9A10.6 10.6 0 0 1 12 19c-6.4 0-10-7-10-7a17.7 17.7 0 0 1 4.1-5M9.9 5.2A9.9 9.9 0 0 1 12 5c6.4 0 10 7 10 7a17.8 17.8 0 0 1-2.1 3.1M14.1 14.1a3 3 0 1 1-4.2-4.2M2 2l20 20"/></svg>
             </button>
-            <button class="ugc-subnav-btn ativo" data-ugc-pagina="visao-geral" type="button" data-i18n="ugc_visao_geral">Visão Geral</button>
-            <button class="ugc-subnav-btn" data-ugc-pagina="trabalhos" type="button" data-i18n="ugc_trabalhos">Campanhas</button>
-            <button class="ugc-subnav-btn" data-ugc-pagina="roteiros" type="button" data-i18n="ugc_roteiros">Roteiros</button>
-            <button class="ugc-subnav-btn" data-ugc-pagina="ganchos" type="button" data-i18n="ugc_ganchos">Ganchos</button>
-            <button class="ugc-subnav-btn" data-ugc-pagina="prospeccao" type="button" data-i18n="ugc_prospeccao">Prospecção</button>
-            <button class="ugc-subnav-btn" data-ugc-pagina="abordagem" type="button" data-i18n="ugc_abordagem">Abordagem</button>
-            <button class="ugc-subnav-btn" data-ugc-pagina="contratos" type="button" data-i18n="ugc_contratos">Contratos</button>
+            <button class="ugc-subnav-btn ativo" data-ugc-pagina="visao-geral" type="button">Visão Geral</button>
+            <button class="ugc-subnav-btn" data-ugc-pagina="trabalhos" type="button">Campanhas</button>
+            <button class="ugc-subnav-btn" data-ugc-pagina="roteiros" type="button">Roteiros</button>
+            <button class="ugc-subnav-btn" data-ugc-pagina="ganchos" type="button">Ganchos</button>
+            <button class="ugc-subnav-btn" data-ugc-pagina="prospeccao" type="button">Prospecção</button>
+            <button class="ugc-subnav-btn" data-ugc-pagina="abordagem" type="button">Abordagem</button>
+            <button class="ugc-subnav-btn" data-ugc-pagina="contratos" type="button">Contratos</button>
           </div>
 
           <!-- Visão Geral: só leitura, tudo derivado de ugc_trabalhos -->
