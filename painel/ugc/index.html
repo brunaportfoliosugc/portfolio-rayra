@@ -17931,6 +17931,86 @@ body:has(#est-mini) #rt-aviso-ajuste {
   .painel-body .pib-lista .pib-rodape { justify-content: space-between; }
 }
 
+/* ---- Calendário: "Agendar postagem" no formulário do dia e as postagens na lista ---- */
+.painel-body .cal-categoria-pill-postagem {
+  border: 1px solid var(--coral);
+  background: var(--butter);
+  color: var(--grafite);
+}
+
+.painel-body .cal-categoria-pill-postagem.ativo {
+  background: var(--coral);
+  color: var(--branco);
+}
+
+.painel-body .cal-form-postagem .cal-so-tarefa {
+  display: none !important;
+}
+
+.painel-body .cal-postagem {
+  margin-bottom: 14px;
+  padding: 14px;
+  border: 1px solid var(--borda);
+  border-radius: 16px;
+  background: var(--branco);
+}
+
+.painel-body .cal-postagem[hidden],
+.painel-body .cal-postagem [hidden] {
+  display: none;
+}
+
+.painel-body .cal-postagem textarea {
+  resize: vertical;
+}
+
+.painel-body .cal-postagem-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.painel-body .cal-postagem-item .cal-tarefa-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.painel-body .cal-postagem-selos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 4px;
+}
+
+.painel-body .cal-postagem-etapa,
+.painel-body .cal-postagem-funcao {
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.painel-body .cal-postagem-etapa.pl-cron-etapa-publicado {
+  opacity: 1;
+}
+
+.painel-body .cal-postagem-funcao {
+  border: 1px solid var(--borda);
+  color: var(--grafite);
+}
+
+.painel-body .cal-postagem-aviso {
+  display: block;
+  font-size: 12px;
+  color: var(--texto-suave);
+}
+
+.painel-body .cal-postagem-aviso.atrasado {
+  color: #d9534f;
+  font-weight: 700;
+}
+
 /* ==========================================================================
    Painel Creator: camada "planner" (papel pontilhado, argolas, fita adesiva,
    título em cada aba e divisórias de fichário). Carrega depois do
@@ -18957,7 +19037,7 @@ window.PAINEL = { nome: CRIADORA.nomeCompleto, instagram: CRIADORA.instagram, si
 
             <!-- Formulário de nova tarefa (escondido até clicar no +) -->
             <form id="cal-form-tarefa" class="cal-form" hidden>
-              <div class="cal-form-campo">
+              <div class="cal-form-campo cal-so-tarefa">
                 <label for="cal-titulo" data-i18n="cal_o_que_e">O que é</label>
                 <input type="text" id="cal-titulo" data-i18n-placeholder="cal_o_que_precisa_entregar" placeholder="O que você precisa entregar?" required>
               </div>
@@ -18974,11 +19054,59 @@ window.PAINEL = { nome: CRIADORA.nomeCompleto, instagram: CRIADORA.instagram, si
                 </div>
                 <button type="button" id="cal-categoria-gerenciar-abrir" class="cal-categoria-gerenciar-link" data-i18n="cal_categoria_gerenciar">Editar categorias</button>
               </div>
+              <!-- Agendar postagem: abre aqui mesmo, embaixo das categorias -->
+              <div class="cal-postagem" id="cal-postagem" hidden>
+                <div class="pl-agendar-modos" id="pl-agendar-modos">
+                  <button type="button" id="pl-agendar-modo-livre" class="cal-btn" data-i18n="pl_agendar_sem_roteiro">✍️ Ideia sem roteiro</button>
+                </div>
+
+                <div id="pl-agendar-roteiros-bloco">
+                <div class="cal-form-campo">
+                  <input type="search" id="pl-agendar-busca" class="rt-busca" autocomplete="off" data-i18n-placeholder="pl_agendar_busca" placeholder="Buscar pelo nome...">
+                </div>
+                <div class="cal-form-campo">
+                  <label data-i18n="pl_cron_etapa">Etapa</label>
+                  <div id="pl-agendar-pastas" class="pl-agendar-pastas"></div>
+                </div>
+
+                <div class="cal-form-campo" id="pl-agendar-roteiros-campo">
+                  <label data-i18n="pl_agendar_conteudos">Conteúdos</label>
+                  <div id="pl-agendar-roteiros" class="pl-agendar-roteiros"></div>
+                </div>
+
+                <div class="cal-form-acoes">
+                  <button type="button" id="pl-modal-agendar-confirmar" class="cal-btn cal-btn-primario" data-i18n="pl_agendar" disabled>Agendar</button>
+                </div>
+                </div>
+
+                <div id="pl-agendar-livre" hidden>
+                  <div class="cal-form-campo">
+                    <label for="pl-agendar-livre-ideia" data-i18n="pl_livre_ideia">Ideia</label>
+                    <textarea id="pl-agendar-livre-ideia" rows="3" maxlength="300" data-i18n-placeholder="pl_livre_ideia_ph" placeholder="Escreva a ideia do conteúdo..."></textarea>
+                  </div>
+                  <div class="cal-form-campo">
+                    <label for="pl-agendar-livre-pasta" data-i18n="pl_livre_pasta">Pasta (onde ela fica no Banco de ideias)</label>
+                    <select id="pl-agendar-livre-pasta"></select>
+                  </div>
+                  <div class="cal-form-campo">
+                    <label for="pl-agendar-livre-breve" data-i18n="pl_livre_breve">Roteiro breve (opcional)</label>
+                    <textarea id="pl-agendar-livre-breve" rows="3"></textarea>
+                  </div>
+                  <div class="cal-form-campo">
+                    <label for="pl-agendar-livre-completo" data-i18n="pl_livre_completo">Roteiro completo (opcional)</label>
+                    <textarea id="pl-agendar-livre-completo" rows="6"></textarea>
+                  </div>
+                  <div class="cal-form-acoes">
+                    <button type="button" id="pl-agendar-livre-voltar" class="cal-btn" data-i18n="pl_livre_voltar">Voltar</button>
+                    <button type="button" id="pl-agendar-livre-salvar" class="cal-btn cal-btn-primario" data-i18n="pl_livre_agendar">Agendar ideia</button>
+                  </div>
+                </div>
+              </div>
               <div class="cal-form-campo">
                 <label for="cal-data" data-i18n="cal_dia">Dia</label>
                 <input type="date" id="cal-data" required>
               </div>
-              <div class="cal-form-linha">
+              <div class="cal-form-linha cal-so-tarefa">
                 <div class="cal-form-campo">
                   <label for="cal-hora-inicio" data-i18n="cal_comeca">Começa</label>
                   <input type="time" id="cal-hora-inicio">
@@ -18988,7 +19116,7 @@ window.PAINEL = { nome: CRIADORA.nomeCompleto, instagram: CRIADORA.instagram, si
                   <input type="time" id="cal-hora-fim">
                 </div>
               </div>
-              <div class="cal-form-linha" id="cal-form-repetir-linha">
+              <div class="cal-form-linha cal-so-tarefa" id="cal-form-repetir-linha">
                 <div class="cal-form-campo">
                   <label for="cal-repetir" data-i18n="cal_repetir">Repetir</label>
                   <select id="cal-repetir">
@@ -18998,20 +19126,20 @@ window.PAINEL = { nome: CRIADORA.nomeCompleto, instagram: CRIADORA.instagram, si
                   </select>
                 </div>
               </div>
-              <div class="cal-form-linha" id="cal-form-dias-semana-linha" hidden>
+              <div class="cal-form-linha cal-so-tarefa" id="cal-form-dias-semana-linha" hidden>
                 <div class="cal-form-campo">
                   <label data-i18n="cal_repetir_dias">Repetir em</label>
                   <div class="cal-dias-semana-picker" id="cal-dias-semana-picker"></div>
                 </div>
               </div>
-              <div class="cal-form-campo">
+              <div class="cal-form-campo cal-so-tarefa">
                 <label data-i18n="cal_itens">Itens</label>
                 <div id="cal-checklist-lista" class="ugc-entregaveis-lista"></div>
                 <button type="button" id="cal-checklist-add" class="cal-btn" data-i18n="cal_adicionar_item">+ Adicionar item</button>
               </div>
               <div class="cal-form-acoes">
                 <button type="button" id="cal-cancelar" class="cal-btn" data-i18n="confirm_cancelar">Cancelar</button>
-                <button type="submit" class="cal-btn cal-btn-primario" id="cal-btn-salvar-tarefa" data-i18n="salvar">Salvar</button>
+                <button type="submit" class="cal-btn cal-btn-primario cal-so-tarefa" id="cal-btn-salvar-tarefa" data-i18n="salvar">Salvar</button>
               </div>
             </form>
           </div>
@@ -19059,33 +19187,6 @@ window.PAINEL = { nome: CRIADORA.nomeCompleto, instagram: CRIADORA.instagram, si
             <div id="pq-proximo" class="pq-proximo" hidden></div>
             <div id="pq-filtros" class="pq-chips"></div>
             <div id="pq-quadro" class="pq-quadro"></div>
-          </div>
-
-          <div id="pl-pagina-calendario" class="pl-pagina" hidden>
-            <div class="pl-vg-cronograma">
-                <div class="pl-cron-cabecalho">
-                  <h3 class="card-titulo pl-pagina-titulo" data-i18n="pl_cronograma">Cronograma de postagem</h3>
-                  <div class="pl-cron-visoes" role="group">
-                    <button type="button" class="pl-cron-visao ativo" data-visao="semana" data-i18n="pl_cron_semanal">Semanal</button>
-                    <button type="button" class="pl-cron-visao" data-visao="mes" data-i18n="pl_cron_mensal">Mensal</button>
-                  </div>
-                </div>
-            <div class="card pl-cronograma-calendario-card">
-              <div class="cal-topo">
-                <button id="pl-cron-mes-anterior" class="cal-btn cal-btn-icon" type="button" data-i18n-aria="cal_mes_anterior" aria-label="Mês anterior">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                </button>
-                <span class="cal-mes-label" id="pl-cron-mes-label">Mês</span>
-                <button id="pl-cron-mes-proximo" class="cal-btn cal-btn-icon" type="button" data-i18n-aria="cal_mes_proximo" aria-label="Próximo mês">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M9 18l6-6-6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                </button>
-              </div>
-              <div class="cal-semana">
-                <span data-i18n="cal_seg">Seg</span><span data-i18n="cal_ter">Ter</span><span data-i18n="cal_qua">Qua</span><span data-i18n="cal_qui">Qui</span><span data-i18n="cal_sex">Sex</span><span data-i18n="cal_sab">Sáb</span><span data-i18n="cal_dom">Dom</span>
-              </div>
-              <div class="pl-cron-grade" id="pl-cron-grade"></div>
-            </div>
-              </div>
           </div>
 
           <div id="pl-pagina-resultados" class="pl-pagina" hidden>
@@ -20101,7 +20202,7 @@ window.PAINEL = { nome: CRIADORA.nomeCompleto, instagram: CRIADORA.instagram, si
 
         <label class="pl-checkbox-linha">
           <input type="checkbox" id="pl-modal-gravado">
-          <span id="pl-modal-gravado-txt" data-i18n="pl_ja_gravado">Já foi gravado (some do Banco de Ideias, continua no Cronograma)</span>
+          <span id="pl-modal-gravado-txt" data-i18n="pl_ja_gravado">Já foi gravado (some do Banco de Ideias, continua no Calendário)</span>
           <span id="pl-modal-gravado-txt-teste" hidden>Já foi gravado</span>
         </label>
 
@@ -20330,64 +20431,6 @@ window.PAINEL = { nome: CRIADORA.nomeCompleto, instagram: CRIADORA.instagram, si
           <button type="button" id="aviso-modal-excluir" class="cal-btn pl-btn-excluir" hidden>Excluir</button>
           <button type="button" id="aviso-modal-desligar" class="cal-btn" hidden>Desligar</button>
           <button type="button" id="aviso-modal-salvar" class="cal-btn cal-btn-primario">Salvar aviso</button>
-        </div>
-      </div>
-    </div>
-
-    <!-- Modal: agendar uma ideia do Banco de Ideias num dia do cronograma -->
-    <div id="pl-modal-agendar-overlay" class="pl-modal-overlay" hidden>
-      <div class="pl-modal pl-modal-agendar">
-        <div class="pl-modal-topo">
-          <span class="pl-modal-titulo-fixo"><span data-i18n="pl_agendar_ideia">Agendar ideia</span> — <span id="pl-modal-agendar-data"></span></span>
-          <button id="pl-modal-agendar-fechar" class="cal-btn cal-btn-icon" type="button" data-i18n-aria="fechar" aria-label="Fechar">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-          </button>
-        </div>
-
-        <div class="pl-agendar-modos" id="pl-agendar-modos">
-          <button type="button" id="pl-agendar-modo-livre" class="cal-btn" data-i18n="pl_agendar_sem_roteiro">✍️ Ideia sem roteiro</button>
-        </div>
-
-        <div id="pl-agendar-roteiros-bloco">
-        <div class="cal-form-campo">
-          <input type="search" id="pl-agendar-busca" class="rt-busca" autocomplete="off" data-i18n-placeholder="pl_agendar_busca" placeholder="Buscar pelo nome...">
-        </div>
-        <div class="cal-form-campo">
-          <label data-i18n="pl_cron_etapa">Etapa</label>
-          <div id="pl-agendar-pastas" class="pl-agendar-pastas"></div>
-        </div>
-
-        <div class="cal-form-campo" id="pl-agendar-roteiros-campo">
-          <label data-i18n="pl_agendar_conteudos">Conteúdos</label>
-          <div id="pl-agendar-roteiros" class="pl-agendar-roteiros"></div>
-        </div>
-
-        <div class="cal-form-acoes">
-          <button type="button" id="pl-modal-agendar-confirmar" class="cal-btn cal-btn-primario" data-i18n="pl_agendar" disabled>Agendar</button>
-        </div>
-        </div>
-
-        <div id="pl-agendar-livre" hidden>
-          <div class="cal-form-campo">
-            <label for="pl-agendar-livre-ideia" data-i18n="pl_livre_ideia">Ideia</label>
-            <textarea id="pl-agendar-livre-ideia" rows="3" maxlength="300" data-i18n-placeholder="pl_livre_ideia_ph" placeholder="Escreva a ideia do conteúdo..."></textarea>
-          </div>
-          <div class="cal-form-campo">
-            <label for="pl-agendar-livre-pasta" data-i18n="pl_livre_pasta">Pasta (onde ela fica no Banco de ideias)</label>
-            <select id="pl-agendar-livre-pasta"></select>
-          </div>
-          <div class="cal-form-campo">
-            <label for="pl-agendar-livre-breve" data-i18n="pl_livre_breve">Roteiro breve (opcional)</label>
-            <textarea id="pl-agendar-livre-breve" rows="3"></textarea>
-          </div>
-          <div class="cal-form-campo">
-            <label for="pl-agendar-livre-completo" data-i18n="pl_livre_completo">Roteiro completo (opcional)</label>
-            <textarea id="pl-agendar-livre-completo" rows="6"></textarea>
-          </div>
-          <div class="cal-form-acoes">
-            <button type="button" id="pl-agendar-livre-voltar" class="cal-btn" data-i18n="pl_livre_voltar">Voltar</button>
-            <button type="button" id="pl-agendar-livre-salvar" class="cal-btn cal-btn-primario" data-i18n="pl_livre_agendar">Agendar ideia</button>
-          </div>
         </div>
       </div>
     </div>
@@ -22264,9 +22307,6 @@ window.PAINEL = { nome: CRIADORA.nomeCompleto, instagram: CRIADORA.instagram, si
     let pilaresCache = [];
     let ideiasCache = [];
     let achadosCache = [];
-    let cronMesAtual = new Date(); // mês exibido no calendário do cronograma
-    let cronModo = 'semana'; // 'semana' (padrão) ou 'mes'
-    let cronSemanaAtual = new Date(); // qualquer dia da semana exibida
     let ideiaAbertaId = null;
     let ideiaSnapshotInicial = '';
     let achadoAbertoId = null;
@@ -22286,7 +22326,6 @@ window.PAINEL = { nome: CRIADORA.nomeCompleto, instagram: CRIADORA.instagram, si
     let achColunasOk = null; // as colunas novas existem (achados-referencias.sql já rodado); null = ainda não conferi
     let achFavoritoOk = null; // a coluna favorito existe (achados-favorito.sql já rodado); null = ainda não conferi
     let achCategoriaModal = 'Gancho';
-    let dataAgendarAtual = null; // data (ISO) do dia clicado no "+" do calendário do cronograma
     let planejamentoSemanalCache = [];
     let planejamentoOk = null; // a tabela planejamento_semanal existe (planejamento-semanal-tabela.sql já rodado); null = ainda não conferi
     // Contexto genérico do modal "escolher pilar": quem abre define o que
@@ -23164,6 +23203,9 @@ window.PAINEL = { nome: CRIADORA.nomeCompleto, instagram: CRIADORA.instagram, si
         cal_dia_semana_abrev_sab: 'Sáb',
         cal_categoria: 'Categoria',
         cal_categoria_nova: '+ Nova categoria',
+        cal_postagem_btn: 'Agendar postagem',
+        cal_postagem_uma: 'postagem agendada',
+        cal_postagem_varias: 'postagens agendadas',
         cal_categoria_nome_placeholder: 'Nome da categoria',
         cal_categoria_cor_aria: 'Cor da categoria',
         cal_categoria_criar: 'Criar',
@@ -23364,7 +23406,7 @@ window.PAINEL = { nome: CRIADORA.nomeCompleto, instagram: CRIADORA.instagram, si
         pl_ja_tem_roteiro: 'Já tem roteiro',
         pl_ideia_criada: 'Ideia criada',
         pl_marcar_gravado: 'Marcar como gravado',
-        pl_ja_gravado: 'Já foi gravado (some do Banco de Ideias, continua no Cronograma)',
+        pl_ja_gravado: 'Já foi gravado (some do Banco de Ideias, continua no Calendário)',
         pl_erro_ordem: 'Não foi possível salvar a nova ordem agora.',
         pl_titulo_ideia_placeholder_reticencias: 'Título da ideia...',
         criar: 'Criar',
@@ -24362,6 +24404,9 @@ window.PAINEL = { nome: CRIADORA.nomeCompleto, instagram: CRIADORA.instagram, si
         cal_dia_semana_abrev_sab: 'Sat',
         cal_categoria: 'Category',
         cal_categoria_nova: '+ New category',
+        cal_postagem_btn: 'Schedule post',
+        cal_postagem_uma: 'scheduled post',
+        cal_postagem_varias: 'scheduled posts',
         cal_categoria_nome_placeholder: 'Category name',
         cal_categoria_cor_aria: 'Category color',
         cal_categoria_criar: 'Create',
@@ -25514,10 +25559,6 @@ window.PAINEL = { nome: CRIADORA.nomeCompleto, instagram: CRIADORA.instagram, si
       document.getElementById('pl-modal-achado-overlay').addEventListener('click', (e) => {
         if (e.target.id === 'pl-modal-achado-overlay') fecharModalAchado();
       });
-      document.getElementById('pl-cron-mes-anterior').addEventListener('click', () => mudarPeriodoCronograma(-1));
-      document.getElementById('pl-cron-mes-proximo').addEventListener('click', () => mudarPeriodoCronograma(1));
-      document.querySelectorAll('.pl-cron-visao').forEach((b) => b.addEventListener('click', () => trocarVisaoCronograma(b.dataset.visao)));
-      document.getElementById('pl-modal-agendar-fechar').addEventListener('click', fecharModalAgendar);
       document.getElementById('pl-modal-agendar-confirmar').addEventListener('click', confirmarAgendamento);
       document.getElementById('pl-agendar-modo-livre').addEventListener('click', () => agendarMostrarLivre(true));
       document.getElementById('pl-agendar-busca').addEventListener('input', (e) => {
@@ -25526,9 +25567,8 @@ window.PAINEL = { nome: CRIADORA.nomeCompleto, instagram: CRIADORA.instagram, si
       });
       document.getElementById('pl-agendar-livre-voltar').addEventListener('click', () => agendarMostrarLivre(false));
       document.getElementById('pl-agendar-livre-salvar').addEventListener('click', salvarIdeiaSemRoteiro);
-      document.getElementById('pl-modal-agendar-overlay').addEventListener('click', (e) => {
-        if (e.target.id === 'pl-modal-agendar-overlay') fecharModalAgendar();
-      });
+      // Enter na busca não pode salvar uma tarefa por engano
+      document.getElementById('pl-agendar-busca').addEventListener('keydown', (e) => { if (e.key === 'Enter') e.preventDefault(); });
       // Radar de Notícias
       document.getElementById('btn-radar-atualizar').addEventListener('click', atualizarNoticias);
       document.querySelectorAll('.radar-filtro-periodo .radar-filtro-btn').forEach((btn) => {
@@ -26131,7 +26171,7 @@ window.PAINEL = { nome: CRIADORA.nomeCompleto, instagram: CRIADORA.instagram, si
 
     const PL_AREAS = {
       ideias: [['banco-teste', 'pls_banco'], ['achados', 'pls_achados'], ['ganchos', 'pls_ganchos'], ['roteiros', 'pls_transcricao']],
-      producao: [['quadro', 'pls_quadro'], ['calendario', 'pls_calendario']],
+      producao: [['quadro', 'pls_quadro']],
       resultados: [['resultados', 'pla_resultados']],
     };
     const plUltimaPagina = { ideias: 'banco-teste', producao: 'quadro', resultados: 'resultados' };
@@ -26691,7 +26731,6 @@ window.PAINEL = { nome: CRIADORA.nomeCompleto, instagram: CRIADORA.instagram, si
       if (pagina === 'ganchos') glAbrir('pl-pagina-ganchos');
       if (pagina === 'quadro') pqRenderizar();
       if (pagina === 'resultados') { prCarregarRedes(); prRenderizarNumeros(); }
-      if (pagina === 'calendario') renderizarCronogramaCalendario();
     }
 
     // ==========================================================================
@@ -27914,11 +27953,6 @@ window.PAINEL = { nome: CRIADORA.nomeCompleto, instagram: CRIADORA.instagram, si
       } else {
         renderizarRadar();
       }
-    }
-
-    function mudarMesCronograma(delta) {
-      cronMesAtual = new Date(cronMesAtual.getFullYear(), cronMesAtual.getMonth() + delta, 1);
-      renderizarCronogramaCalendario();
     }
 
     // Título no topo de cada página (o Dashboard tem o dele, junto da
@@ -29181,7 +29215,7 @@ window.PAINEL = { nome: CRIADORA.nomeCompleto, instagram: CRIADORA.instagram, si
         const itensDoDia = [
           ...tarefasDoDia.map((t) => ({ titulo: t.titulo, tipo: 'tarefa', cor: corCategoriaTarefa(t), feito: t.feito })),
           ...entregasDoDia.map((t) => ({ titulo: t.marca + (t.campanha ? ' · ' + t.campanha : ''), tipo: 'ugc', trabalho: t })),
-          ...conteudosDoDia.map((c) => ({ titulo: c.titulo, tipo: 'conteudo', conteudo: c })),
+          ...conteudosDoDia.map((c) => ({ titulo: (c.statusCru && (btAvisoAtraso(c.statusCru, c.dataAgendada) || {}).atrasado ? '⚠ ' : '') + c.titulo, tipo: 'conteudo', conteudo: c })),
         ];
         const visiveis = itensDoDia.slice(0, CAL_MAX_CHIPS_VISIVEIS);
         const restantes = itensDoDia.length - visiveis.length;
@@ -29255,12 +29289,9 @@ window.PAINEL = { nome: CRIADORA.nomeCompleto, instagram: CRIADORA.instagram, si
       abrirModalTrabalho(trabalho);
     }
 
-    // ---- Camada "Meus conteúdos" no Calendário: os mesmos itens que já
-    // aparecem no Cronograma de postagem (dentro de Meus conteúdos), só
-    // leitura aqui — reaproveita ideiasCache (sistema antigo) e
-    // btItensDoDia (Banco de ideias & Roteiros), ambos carregados junto com
-    // Meus conteúdos (ver trocarAba, gatilho de carregarPlanejador). Clicar
-    // abre o mesmo modal de edição que o Cronograma já usa.
+    // ---- Postagens (Meus conteúdos) no Calendário: ideiasCache (sistema antigo)
+    // e btItensDoDia (Banco de ideias & Roteiros), carregados junto com Meus
+    // conteúdos (ver trocarAba, gatilho de carregarPlanejador).
     function itensMeusConteudosDoDia(isoDia) {
       const jaImportadas = btIdsAntigosMigrados();
       return ideiasCache
@@ -29297,9 +29328,12 @@ window.PAINEL = { nome: CRIADORA.nomeCompleto, instagram: CRIADORA.instagram, si
         : calDiaSelecionado.toLocaleDateString(localeAtual(), { day: '2-digit', month: 'long', weekday: 'long' });
       document.getElementById('cal-dia-titulo').textContent = titulo;
 
+      const postagens = itensMeusConteudosDoDia(isoSelecionado);
+      const soPostagens = doDia.length === 0 && entregasDoDia.length === 0;
+
       document.getElementById('cal-dia-resumo').textContent =
-        doDia.length === 0 && entregasDoDia.length === 0
-          ? tr('cal_nenhuma_entrega')
+        soPostagens
+          ? (postagens.length ? `${postagens.length} ${tr(postagens.length === 1 ? 'cal_postagem_uma' : 'cal_postagem_varias')}` : tr('cal_nenhuma_entrega'))
           : totalPendentes === 0
             ? tr('cal_tudo_feito')
             : `${totalPendentes} ${tr(totalPendentes === 1 ? 'cal_pendente_singular' : 'cal_pendente_plural')}`;
@@ -29307,10 +29341,37 @@ window.PAINEL = { nome: CRIADORA.nomeCompleto, instagram: CRIADORA.instagram, si
       const lista = document.getElementById('cal-lista-tarefas');
       lista.innerHTML = '';
 
-      if (doDia.length === 0 && entregasDoDia.length === 0) return;
-
       doDia.forEach((tarefa) => lista.appendChild(criarItemTarefa(tarefa, false)));
       entregasDoDia.forEach((trabalho) => lista.appendChild(criarItemEntregaUgc(trabalho)));
+      postagens.forEach((item) => lista.appendChild(criarItemPostagem(item)));
+    }
+
+    // Postagem agendada na lista do dia: etapa, o que falta, abrir e tirar da data.
+    function criarItemPostagem(item) {
+      const aviso = item.statusCru ? btAvisoAtraso(item.statusCru, item.dataAgendada) : null;
+      const etapa = item.etapa || plEstagio(item);
+      const linha = document.createElement('div');
+      linha.className = 'cal-tarefa-item cal-postagem-item';
+      linha.innerHTML = `
+        <div class="cal-tarefa-info">
+          <span class="cal-postagem-selos">
+            <span class="cal-postagem-etapa ${PL_CRON_ETAPA_CLASSE[etapa] || ''}">${escapeHtml(traduzirStatusIdeia(etapa))}</span>
+            ${item.funcao ? `<span class="cal-postagem-funcao">${escapeHtml(item.funcao)}</span>` : ''}
+          </span>
+          <span class="cal-tarefa-titulo">${escapeHtml(item.titulo)}</span>
+          ${aviso ? `<span class="cal-postagem-aviso${aviso.atrasado ? ' atrasado' : ''}">${aviso.atrasado ? '⚠ atrasado: ' : '⏰ '}${escapeHtml(aviso.texto)}</span>` : ''}
+        </div>
+        <button type="button" class="cal-btn cal-btn-icon cal-postagem-tirar" aria-label="${escapeHtml(tr('pl_cron_remover_ideia_calendario_aria'))}" title="${escapeHtml(tr('pl_cron_remover_ideia_calendario_aria'))}">×</button>
+      `;
+      linha.querySelector('.cal-postagem-tirar').addEventListener('click', (e) => {
+        e.stopPropagation();
+        desagendarIdeia(item.id);
+      });
+      linha.addEventListener('click', () => {
+        fecharModalDia();
+        abrirConteudoNoCalendario(item);
+      });
+      return linha;
     }
 
     // Cria o elemento de uma tarefa. mostrarData controla se aparece a data
@@ -29384,6 +29445,7 @@ window.PAINEL = { nome: CRIADORA.nomeCompleto, instagram: CRIADORA.instagram, si
     // célula).
     function abrirModalDia(dia) {
       calDiaSelecionado = dia;
+      calFecharPostagem();
       document.getElementById('cal-form-tarefa').hidden = true;
       tarefaEditando = null;
       renderizarTarefasDoDia();
@@ -29424,15 +29486,24 @@ window.PAINEL = { nome: CRIADORA.nomeCompleto, instagram: CRIADORA.instagram, si
       const cont = document.getElementById('cal-categoria-picker');
       cont.innerHTML = categoriasCache.map((cat) => `
         <button type="button" class="cal-categoria-pill${cat.id === categoriaFormSelecionadaId ? ' ativo' : ''}" data-id="${cat.id}" style="background:${cat.cor}">${escapeHtml(cat.nome)}</button>
-      `).join('') + `<button type="button" class="cal-categoria-pill cal-categoria-pill-nova" id="cal-categoria-pill-nova">${escapeHtml(tr('cal_categoria_nova'))}</button>`;
+      `).join('') + `<button type="button" class="cal-categoria-pill cal-categoria-pill-nova" id="cal-categoria-pill-nova">${escapeHtml(tr('cal_categoria_nova'))}</button>`
+        + (tarefaEditando ? '' : `<button type="button" class="cal-categoria-pill cal-categoria-pill-postagem${calPostagemAberta ? ' ativo' : ''}" id="cal-pill-postagem" aria-expanded="${calPostagemAberta}">${escapeHtml(tr('cal_postagem_btn'))} <span aria-hidden="true">${calPostagemAberta ? '▴' : '▾'}</span></button>`);
+      const postagem = document.getElementById('cal-pill-postagem');
+      if (postagem) postagem.addEventListener('click', () => {
+        if (!calPostagemAberta) return calAbrirPostagem();
+        calFecharPostagem();
+        renderizarCategoriaPicker();
+      });
 
       cont.querySelectorAll('.cal-categoria-pill[data-id]').forEach((pill) => {
         pill.addEventListener('click', () => {
           categoriaFormSelecionadaId = pill.dataset.id;
+          calFecharPostagem();
           renderizarCategoriaPicker();
         });
       });
       document.getElementById('cal-categoria-pill-nova').addEventListener('click', () => {
+        if (calPostagemAberta) { calFecharPostagem(); renderizarCategoriaPicker(); }
         document.getElementById('cal-categoria-novo-form').hidden = false;
         document.getElementById('cal-categoria-novo-nome').focus();
       });
@@ -29555,6 +29626,7 @@ window.PAINEL = { nome: CRIADORA.nomeCompleto, instagram: CRIADORA.instagram, si
         : null;
       document.getElementById('cal-categoria-novo-form').hidden = true;
       document.getElementById('cal-categoria-novo-nome').value = '';
+      calFecharPostagem();
       renderizarCategoriaPicker();
 
       diasSemanaFormSelecionados = (tarefa && tarefa.dias_semana) ? [...tarefa.dias_semana] : [];
@@ -29576,6 +29648,7 @@ window.PAINEL = { nome: CRIADORA.nomeCompleto, instagram: CRIADORA.instagram, si
       const form = document.getElementById('cal-form-tarefa');
       form.reset();
       form.hidden = true;
+      calFecharPostagem();
       tarefaEditando = null;
       calFormChecklist = [];
       renderizarChecklistForm();
@@ -29637,6 +29710,7 @@ window.PAINEL = { nome: CRIADORA.nomeCompleto, instagram: CRIADORA.instagram, si
 
     async function salvarTarefa(e) {
       e.preventDefault();
+      if (calPostagemAberta) return;
 
       const categoriaEscolhida = categoriasCache.find((c) => c.id === categoriaFormSelecionadaId);
       const linha = {
@@ -29944,7 +30018,7 @@ window.PAINEL = { nome: CRIADORA.nomeCompleto, instagram: CRIADORA.instagram, si
         renderizarBancoIdeias();
         renderizarAchados();
         atualizarContadorVisaoGeral();
-        renderizarCronogramaCalendario();
+        renderizarCalendario();
       } catch (err) {
         console.error('Erro ao carregar planejador:', err);
         const alvoErro = document.getElementById('pl-colunas-banco');
@@ -31962,9 +32036,7 @@ window.PAINEL = { nome: CRIADORA.nomeCompleto, instagram: CRIADORA.instagram, si
       pqRenderizar();
       prRenderizarNumeros();
       atualizarContadorVisaoGeral();
-      renderizarCronogramaCalendario();
-      // Os conteúdos do Banco de ideias também aparecem (camada "Meus
-      // conteúdos") no Calendário principal, não só aqui dentro.
+      // os conteúdos agendados aparecem no Calendário e na Minha semana
       renderizarCalendario();
     }
 
@@ -31984,7 +32056,7 @@ window.PAINEL = { nome: CRIADORA.nomeCompleto, instagram: CRIADORA.instagram, si
 
     async function btAgendar(id, dia) {
       if (await btAtualizarDataAgendada(id, dia, tr('pl_erro_agendar'))) {
-        fecharModalAgendar();
+        calPostagemFeita(dia);
         btRenderizar();
       }
     }
@@ -33529,47 +33601,6 @@ Antes de desistir de [resultado], vê isso.`;
       renderizarPipelineVisaoGeral();
     }
 
-    // Cronograma: visão semanal (padrão) ou mensal.
-    function cronInicioDaSemana(data) {
-      const inicio = new Date(data.getFullYear(), data.getMonth(), data.getDate());
-      inicio.setDate(inicio.getDate() - ((inicio.getDay() + 6) % 7)); // semana começa na segunda
-      return inicio;
-    }
-
-    function cronRotuloSemana(inicio) {
-      const fim = new Date(inicio.getFullYear(), inicio.getMonth(), inicio.getDate() + 6);
-      const loc = localeAtual();
-      const ligacao = ` ${tr('pl_cron_a')} `;
-      if (inicio.getMonth() === fim.getMonth()) {
-        return `${inicio.getDate()}${ligacao}${fim.toLocaleDateString(loc, { day: 'numeric', month: 'long', year: 'numeric' })}`;
-      }
-      return `${inicio.toLocaleDateString(loc, { day: 'numeric', month: 'short' })}${ligacao}${fim.toLocaleDateString(loc, { day: 'numeric', month: 'short', year: 'numeric' })}`;
-    }
-
-    function mudarPeriodoCronograma(delta) {
-      if (cronModo === 'semana') {
-        cronSemanaAtual = new Date(cronSemanaAtual.getFullYear(), cronSemanaAtual.getMonth(), cronSemanaAtual.getDate() + 7 * delta);
-        cronMesAtual = new Date(cronSemanaAtual.getFullYear(), cronSemanaAtual.getMonth(), 1);
-        renderizarCronogramaCalendario();
-      } else {
-        mudarMesCronograma(delta);
-      }
-    }
-
-    function trocarVisaoCronograma(modo) {
-      if (modo === cronModo) return;
-      if (modo === 'mes') {
-        cronMesAtual = new Date(cronSemanaAtual.getFullYear(), cronSemanaAtual.getMonth(), 1);
-      } else {
-        const hoje = new Date();
-        const mesmoMes = hoje.getFullYear() === cronMesAtual.getFullYear() && hoje.getMonth() === cronMesAtual.getMonth();
-        cronSemanaAtual = mesmoMes ? hoje : new Date(cronMesAtual.getFullYear(), cronMesAtual.getMonth(), 1);
-      }
-      cronModo = modo;
-      document.querySelectorAll('.pl-cron-visao').forEach((b) => b.classList.toggle('ativo', b.dataset.visao === modo));
-      renderizarCronogramaCalendario();
-    }
-
     // Quantos dias antes da data de postagem o aviso de atraso começa a aparecer
     // (depois da data, se ainda não foi postado, o aviso continua e vira "atrasado").
     const PL_CRON_DIAS_AVISO_ANTES = 2;
@@ -33596,115 +33627,51 @@ Antes de desistir de [resultado], vê isso.`;
       return { texto, atrasado: dataParaISO(hoje) > dataAgendadaISO };
     }
 
-    function renderizarCronogramaCalendario() {
-      const emSemana = cronModo === 'semana';
-      const grade = document.getElementById('pl-cron-grade');
-      grade.innerHTML = '';
-      grade.classList.toggle('pl-cron-grade-semana', emSemana);
-
-      let inicioGrade;
-      if (emSemana) {
-        inicioGrade = cronInicioDaSemana(cronSemanaAtual);
-        document.getElementById('pl-cron-mes-label').textContent = cronRotuloSemana(inicioGrade);
-      } else {
-        document.getElementById('pl-cron-mes-label').textContent =
-          cronMesAtual.toLocaleDateString(localeAtual(), { month: 'long', year: 'numeric' });
-        const primeiroDiaMes = new Date(cronMesAtual.getFullYear(), cronMesAtual.getMonth(), 1);
-        // getDay(): 0=domingo...6=sábado. Semana começa na segunda, então ajusta o offset.
-        const offset = (primeiroDiaMes.getDay() + 6) % 7;
-        inicioGrade = new Date(primeiroDiaMes);
-        inicioGrade.setDate(inicioGrade.getDate() - offset);
-      }
-
-      const hoje = new Date();
-
-      for (let i = 0; i < (emSemana ? 7 : 42); i++) {
-        const dia = new Date(inicioGrade);
-        dia.setDate(dia.getDate() + i);
-        const diaISO = dataParaISO(dia);
-
-        const jaImportadas = btIdsAntigosMigrados();
-        const ideiasDoDia = ideiasCache.filter((idea) => idea.data_agendada === diaISO && !jaImportadas.has(idea.id)).concat(btItensDoDia(diaISO));
-
-        const celula = document.createElement('div');
-        celula.className = 'pl-cron-dia';
-        if (!emSemana && dia.getMonth() !== cronMesAtual.getMonth()) celula.classList.add('pl-cron-dia-fora');
-        if (mesmoDia(dia, hoje)) celula.classList.add('pl-cron-dia-hoje');
-        // dia que já passou fica apagadinho (hoje e os próximos continuam normais)
-        if (diaISO < dataParaISO(hoje)) celula.classList.add('pl-cron-dia-passado');
-
-        celula.innerHTML = `
-          <div class="pl-cron-dia-topo">
-            <span class="pl-cron-dia-numero">${dia.getDate()}</span>
-            <button type="button" class="pl-cron-dia-add" aria-label="${escapeHtml(tr('pl_cron_agendar_ideia_aria'))}">+</button>
-          </div>
-          ${ideiasDoDia.map((idea) => {
-            // Itens do sistema antigo não têm statusCru: sem chip de função, sem status e sem aviso, como hoje.
-            const aviso = idea.statusCru ? btAvisoAtraso(idea.statusCru, idea.dataAgendada) : null;
-            return `
-            <div class="pl-cron-dia-ideia ${PL_CRON_ETAPA_CLASSE[idea.etapa || plEstagio(idea)] || ''}${aviso && aviso.atrasado ? ' pl-cron-dia-ideia-atrasada' : ''}" data-id="${escapeHtml(idea.id)}"${idea.dica ? ` title="${escapeHtml(idea.dica)}"` : ''}>
-              <div class="pl-cron-dia-ideia-topo">
-                <span class="pl-cron-dia-ideia-titulo">${escapeHtml(idea.titulo)}</span>
-                <button type="button" class="pl-cron-dia-ideia-remover" data-id="${escapeHtml(idea.id)}" aria-label="${escapeHtml(tr('pl_cron_remover_ideia_calendario_aria'))}">×</button>
-              </div>
-              ${idea.funcao ? `<span class="pl-cron-dia-ideia-funcao">${escapeHtml(idea.funcao)}</span>` : ''}
-              ${idea.statusCru ? `<span class="pl-cron-dia-ideia-status">${escapeHtml(traduzirStatusIdeia(idea.etapa))}</span>` : ''}
-              ${aviso ? `<span class="pl-cron-dia-ideia-aviso${aviso.atrasado ? ' pl-cron-dia-ideia-aviso-atrasado' : ''}">${aviso.atrasado ? '⚠ atrasado: ' : '⏰ '}${escapeHtml(aviso.texto)}</span>` : ''}
-            </div>`;
-          }).join('')}
-        `;
-
-        celula.querySelector('.pl-cron-dia-add').addEventListener('click', () => abrirModalAgendar(diaISO));
-        celula.querySelectorAll('.pl-cron-dia-ideia-remover').forEach((btn) => {
-          btn.addEventListener('click', (e) => {
-            e.stopPropagation();
-            desagendarIdeia(btn.dataset.id);
-          });
-        });
-        celula.querySelectorAll('.pl-cron-dia-ideia').forEach((tag) => {
-          tag.addEventListener('click', () => {
-            if (tag.dataset.id.startsWith('bt:')) {
-              const c = btConteudos.find((x) => x.id === tag.dataset.id.slice(3));
-              if (c) btAbrirConteudo(c);
-              return;
-            }
-            const idea = ideiasCache.find((i) => i.id === tag.dataset.id);
-            if (idea) abrirModalIdeia(idea);
-          });
-        });
-
-        grade.appendChild(celula);
-      }
-    }
-
-    // "+" de um dia do cronograma: escolhe a etapa em que o conteúdo está (Não iniciado, Em construção, Roteiro pronto,
+    // "Agendar postagem": escolhe a etapa em que o conteúdo está (Não iniciado, Em construção, Roteiro pronto,
     // Editando, Editado, Pronto para postar, Publicado) e depois um dos conteúdos daquela etapa que ainda não têm data.
     const AGENDAR_ETAPAS = ['Não iniciado', 'Roteiro em construção', 'Roteiro pronto', 'Editando', 'Editado', 'Pronto para postar', 'Publicado'];
     let agendarEtapa = null;
     let agendarBusca = '';
     let agendarSelecionadoId = null;
+    let calPostagemAberta = false; // "Agendar postagem" aberto no formulário do dia
 
     // Todos os conteúdos do Banco de ideias & Roteiros que ainda não estão em nenhum dia do cronograma.
     function agendarDisponiveis() {
       return btAgendaOk ? btConteudos.filter((c) => !c.data_agendada) : [];
     }
 
-    async function abrirModalAgendar(diaISO) {
-      dataAgendarAtual = diaISO;
+    async function calAbrirPostagem() {
+      calPostagemAberta = true;
       agendarSelecionadoId = null;
       agendarBusca = '';
       document.getElementById('pl-agendar-busca').value = '';
-      document.getElementById('pl-modal-agendar-data').textContent =
-        new Date(diaISO + 'T00:00:00').toLocaleDateString(localeAtual(), { day: '2-digit', month: 'long' });
+      document.getElementById('cal-categoria-novo-form').hidden = true;
+      document.getElementById('cal-form-tarefa').classList.add('cal-form-postagem');
+      document.getElementById('cal-postagem').hidden = false;
+      renderizarCategoriaPicker();
+      agendarMostrarLivre(false);
 
       if (!btCarregado) await btCarregar();
+      if (!calPostagemAberta) return;
       // começa em "Roteiro pronto" (o que ela mais agenda); se estiver vazio, na primeira etapa que tiver conteúdo
       const disponiveis = agendarDisponiveis();
       const temItens = (etapa) => disponiveis.some((c) => plEstagio(c) === etapa);
       agendarEtapa = temItens('Roteiro pronto') ? 'Roteiro pronto' : AGENDAR_ETAPAS.find(temItens) || null;
-      agendarMostrarLivre(false);
       agendarRenderizar();
-      document.getElementById('pl-modal-agendar-overlay').hidden = false;
+      document.getElementById('cal-pill-postagem').scrollIntoView({ block: 'start', behavior: 'smooth' });
+    }
+
+    function calFecharPostagem() {
+      calPostagemAberta = false;
+      document.getElementById('cal-form-tarefa').classList.remove('cal-form-postagem');
+      document.getElementById('cal-postagem').hidden = true;
+    }
+
+    // depois de agendar: volta para a lista do dia, já com a postagem nela
+    function calPostagemFeita(dia) {
+      calDiaSelecionado = new Date(dia + 'T00:00:00');
+      fecharFormularioTarefa();
+      renderizarCalendario();
     }
 
     function agendarRenderizar() {
@@ -33805,7 +33772,8 @@ Antes de desistir de [resultado], vê isso.`;
         alert(tr('pl_livre_sem_pasta'));
         return;
       }
-      if (!btAgendaOk || !dataAgendarAtual) {
+      const dia = document.getElementById('cal-data').value;
+      if (!btAgendaOk || !dia) {
         alert(tr('pl_erro_agendar'));
         return;
       }
@@ -33819,12 +33787,12 @@ Antes de desistir de [resultado], vê isso.`;
         const proxima = btConteudosDaPasta(pastaId).reduce((max, c) => Math.max(max, c.ordem || 0), -1) + 1;
         const { data, error } = await Auth.sb
           .from('ideias_conteudos')
-          .insert({ pasta_id: pastaId, titulo: ideia, ordem: proxima, roteiro_breve: breve, roteiro_completo: completo, data_agendada: dataAgendarAtual })
+          .insert({ pasta_id: pastaId, titulo: ideia, ordem: proxima, roteiro_breve: breve, roteiro_completo: completo, data_agendada: dia })
           .select();
         if (error) throw error;
         btConteudos.push(data[0]);
         agendarLivrePastaUltima = pastaId;
-        fecharModalAgendar();
+        calPostagemFeita(dia);
         btRenderizar();
         btAtualizarCronograma();
       } catch (err) {
@@ -33835,14 +33803,13 @@ Antes de desistir de [resultado], vê isso.`;
       }
     }
 
-    function fecharModalAgendar() {
-      dataAgendarAtual = null;
-      document.getElementById('pl-modal-agendar-overlay').hidden = true;
-    }
-
     async function confirmarAgendamento() {
-      if (!agendarSelecionadoId || !dataAgendarAtual) return;
-      await btAgendar(agendarSelecionadoId, dataAgendarAtual);
+      const dia = document.getElementById('cal-data').value;
+      if (!agendarSelecionadoId || !dia) return;
+      const botao = document.getElementById('pl-modal-agendar-confirmar');
+      botao.disabled = true;
+      await btAgendar(agendarSelecionadoId, dia);
+      botao.disabled = !agendarSelecionadoId;
     }
 
     async function desagendarIdeia(ideiaId) {
