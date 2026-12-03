@@ -322,8 +322,14 @@ input:focus,textarea:focus,select:focus{box-shadow:0 0 0 3px rgba(var(--tinta),.
   <div class="veu" id="veu"></div>
   <nav class="side" aria-label="Menu">
     <div class="brand"><span class="marca"><b>Painel Creator</b><em>Rayra Abreu</em></span><button class="menu-btn" id="menuFechar" type="button" aria-label="Fechar menu" title="Fechar menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button></div>
+    <button class="nv" data-aba="overview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg>Dashboard</button>
     <button class="nv on" id="nvNum"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Portfólio</button>
     <button class="nv" id="nvUgc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10v4a1 1 0 001 1h2l9 4.5V4.5L6 9H4a1 1 0 00-1 1z"/><path d="M18.5 9a4 4 0 010 6"/></svg>UGC/Publicidade</button>
+    <button class="nv" data-aba="planejador"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h14v16H5zM9 9h6M9 13h6M9 17h3"/></svg>Meus conteúdos</button>
+    <button class="nv" data-aba="calendario"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/></svg>Calendário</button>
+    <button class="nv" data-aba="calculadora-trabalhos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18H6zM9 8h6M9 12h.01M12 12h.01M15 12h.01M9 16h.01M12 16h.01M15 16h.01"/></svg>Precificação</button>
+    <button class="nv" data-aba="metas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><path d="M12 12h.01"/></svg>Metas</button>
+    <button class="nv" data-aba="financeiro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18v12H3zM3 10h18M7 15h4"/></svg>Financeiro</button>
     <span class="gap"></span>
     <div class="foot"><button class="nv" id="sair"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"/></svg>Sair</button><button class="gear" id="trocarSenha" type="button" aria-label="Trocar senha" title="Trocar senha"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg></button></div>
   </nav>
@@ -446,19 +452,41 @@ $('#goEdit').onclick=function(){ $('#vMetricas').hidden=true; $('#vEdicao').hidd
 $('#goMetricas').onclick=function(){ $('#vEdicao').hidden=true; $('#vMetricas').hidden=false; carregarMetricas(); };
 function abaPortfolio(){
   $('#vUgc').hidden=true; $('#nvUgc').classList.remove('on'); $('#nvNum').classList.add('on');
-  $('#tituloTopo').textContent='Portfólio'; $('#subTopo').textContent='Os números da sua vitrine'; $('#periodo').hidden=false;
+  $$('.side .nv[data-aba]').forEach(function(b){ b.classList.remove('on'); }); $('#tituloTopo').textContent='Portfólio'; $('#subTopo').textContent='Os números da sua vitrine'; $('#periodo').hidden=false;
 }
 $('#nvNum').onclick=function(){
   if(!$('#vUgc').hidden){ abaPortfolio(); $('#vEdicao').hidden=true; $('#vMetricas').hidden=false; carregarMetricas(); return; }
   if(!$('#vEdicao').hidden) $('#goMetricas').click(); else window.scrollTo({top:0,behavior:'smooth'});
 };
-$('#nvUgc').onclick=function(){
-  $('#vMetricas').hidden=true; $('#vEdicao').hidden=true; $('#vUgc').hidden=false;
-  $('#nvNum').classList.remove('on'); $('#nvUgc').classList.add('on');
-  $('#tituloTopo').textContent='UGC/Publicidade'; $('#subTopo').textContent='Campanhas, roteiros e conversas com marcas'; $('#periodo').hidden=true;
-  if(!$('#ugcFrame').getAttribute('src')) $('#ugcFrame').src='ugc/';
+/* ===== Abas do Painel Creator (dentro do quadro) ===== */
+var TITULOS={overview:['Dashboard','Seu dia como creator'],ugc:['UGC/Publicidade','Campanhas, roteiros e conversas com marcas'],
+  planejador:['Meus conteúdos','Ideias e produção'],calendario:['Calendário','Seu mês em um só lugar'],
+  'calculadora-trabalhos':['Precificação','Quanto cobrar por cada trabalho'],metas:['Metas','Metas e hábitos'],financeiro:['Financeiro','O que entra e o que sai']};
+var abaPedida='ugc';
+function botaoDaAba(aba){ return aba==='ugc'?$('#nvUgc'):$('.side .nv[data-aba="'+aba+'"]'); }
+function painelMarcar(aba){
+  if(!TITULOS[aba]) return;
+  $$('.side .nv').forEach(function(b){ b.classList.remove('on'); });
+  if(botaoDaAba(aba)) botaoDaAba(aba).classList.add('on');
+  $('#tituloTopo').textContent=TITULOS[aba][0]; $('#subTopo').textContent=TITULOS[aba][1];
+}
+function painelAbrirPortfolio(){ abaPortfolio(); $('#vEdicao').hidden=true; $('#vMetricas').hidden=false; carregarMetricas(); }
+function abrirAba(aba){
+  abaPedida=aba;
+  $('#vMetricas').hidden=true; $('#vEdicao').hidden=true; $('#vUgc').hidden=false; $('#periodo').hidden=true;
+  painelMarcar(aba);
+  var quadro=$('#ugcFrame');
+  if(!quadro.getAttribute('src')) quadro.src='ugc/';
+  (function tentar(){
+    if(abaPedida!==aba) return;
+    var w=quadro.contentWindow;
+    if(w && w.trocarAba && w.document.body && w.document.body.style.visibility==='visible' && w.PAINEL) w.trocarAba(aba);
+    else setTimeout(tentar,150);
+  })();
   window.scrollTo({top:0});
-};
+}
+$('#nvUgc').onclick=function(){ abrirAba('ugc'); };
+$$('.side .nv[data-aba]').forEach(function(b){ b.onclick=function(){ abrirAba(b.dataset.aba); }; });
 $('#menuFechar').onclick=function(){ $('#app').classList.add('menu-fechado'); };
 $('#menuAbrir').onclick=function(){ $('#app').classList.remove('menu-fechado'); };
 /* menu lateral no celular: abre pelo botão do topo e fecha ao escolher */
