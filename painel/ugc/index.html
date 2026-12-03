@@ -18448,6 +18448,10 @@ html.embutido .pg-capa-linha,html.embutido .pc-argolas{display:none!important}
   .gan-valor-topo{display:none}
 }
 #btn-nota-capa,#btn-nota-abrir,#nota-rapida{display:none!important}.painel-body{--gan-pub:var(--butter)}
+/* tira todas as portas de entrada da Transcrição e dos Ganchos */
+#pl-pagina-ganchos,#pl-pagina-roteiros,#ugc-pagina-ganchos,#pib-apoio-ganchos,#ach-btn-ganchos,
+[data-ugc-pagina="ganchos"],[data-pl-sub="ganchos"],[data-pl-sub="roteiros"],
+[data-a="ver-transc"],[data-a="transcrever"]{display:none!important}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
@@ -22626,7 +22630,7 @@ window.PAINEL = { nome: CRIADORA.nomeCompleto, instagram: CRIADORA.instagram, si
         titulo_planejador: 'Meus conteúdos',
         titulo_radar: 'Radar de Notícias',
         'sub_ugc': 'Campanhas, roteiros e conversas com marcas',
-        'sub_planejador': 'Ideias, achados, ganchos, transcrições e todo o seu pipeline criativo.',
+        'sub_planejador': 'Ideias, referências e todo o seu pipeline criativo.',
         'sub_clientes': 'Seus produtos, clientes e links',
         'sub_estudos': 'Seu caderno de aprendizado',
         'sub_desafios': 'Participantes, pontos e premiações',
@@ -44265,6 +44269,8 @@ document.querySelectorAll('[data-site]').forEach((a) => (a.href = window.PAINEL.
 document.querySelectorAll('[data-nome]').forEach((e) => (e.textContent = window.PAINEL.nome));
 document.getElementById('topbar-avatar-inicial').textContent = window.PAINEL.nome.charAt(0).toUpperCase();
 </script>
+</body>
+</html>
 <script>
 /* Gestão: Minha semana ligada ao Calendário, Financeiro só com ganhos e
    Precificação com duas calculadoras. Roda depois do script do painel. */
@@ -44610,7 +44616,11 @@ document.getElementById('topbar-avatar-inicial').textContent = window.PAINEL.nom
   };
 })();
 </script>
-<script>
+<script>/* Transcrição de Vídeos e Banco de ganchos não fazem parte do Painel Creator vendido. */
+(function () {
+  PL_AREAS.ideias = PL_AREAS.ideias.filter((p) => p[0] !== 'ganchos' && p[0] !== 'roteiros');
+})();
+</script><script>
 // conversa com o menu do painel de fora
 (function () {
   const original = window.trocarAba;
@@ -44622,5 +44632,3 @@ document.getElementById('topbar-avatar-inicial').textContent = window.PAINEL.nom
   };
 })();
 </script>
-</body>
-</html>
