@@ -22419,6 +22419,8 @@ window.PAINEL = { nome: CRIADORA.nomeCompleto, instagram: CRIADORA.instagram, si
     let buscaCampanhas = '';
     let ordenacaoCampanhas = { coluna: 'prazo', direcao: 'asc' };
     const UGC_STATUS_EM_PRODUCAO = ['Roteiro', 'Aprovação Roteiro', 'Gravação', 'Edição', 'Aprovado'];
+    // Aprovado já é conteúdo entregue: não conta prazo nem atraso.
+    const ugcEntregaFeita = (t) => ['Aprovado', 'Entregue', 'Cancelado'].includes(t.status) || !!t.conteudo_entregue;
     const UGC_STATUS_TRABALHO = ['Briefing', 'Roteiro', 'Aprovação Roteiro', 'Gravação', 'Edição', 'Aprovado', 'Entregue', 'Cancelado'];
     // Valor gravado em trabalho.status continua em português (é o "código");
     // só o rótulo exibido muda com o idioma.
@@ -29229,10 +29231,8 @@ window.PAINEL = { nome: CRIADORA.nomeCompleto, instagram: CRIADORA.instagram, si
     // eagerly no boot, ver IIFE perto de carregarDados()) por data_entrega,
     // escondendo trabalhos já finalizados (mesmo critério de "some quando
     // termina" que uma tarefa marcada como feita já tem).
-    const UGC_STATUS_FINALIZADOS_CALENDARIO = ['Entregue', 'Cancelado'];
-
     function entregasUgcPendentesDoDia(isoData) {
-      return ugcTrabalhosCache.filter((t) => t.data_entrega === isoData && !UGC_STATUS_FINALIZADOS_CALENDARIO.includes(t.status));
+      return ugcTrabalhosCache.filter((t) => t.data_entrega === isoData && !ugcEntregaFeita(t));
     }
 
     function criarItemEntregaUgc(trabalho) {
@@ -34028,7 +34028,7 @@ Antes de desistir de [resultado], vê isso.`;
     // do bloco "Precisa da sua atenção" do Dashboard.
     function obterEntregasPendentes() {
       return ugcTrabalhosCache
-        .filter((t) => t.data_entrega && !['Entregue', 'Cancelado'].includes(t.status))
+        .filter((t) => t.data_entrega && !ugcEntregaFeita(t))
         .sort((a, b) => a.data_entrega.localeCompare(b.data_entrega));
     }
 
@@ -34036,7 +34036,7 @@ Antes de desistir de [resultado], vê isso.`;
     // total "a receber" da Visão Geral (que soma qualquer trabalho ativo),
     // porque aqui o ponto é sinalizar só o que já pode ser cobrado.
     function obterPagamentosPendentes() {
-      return ugcTrabalhosCache.filter((t) => t.status_pagamento === 'Pendente' && t.status === 'Entregue');
+      return ugcTrabalhosCache.filter((t) => t.status_pagamento === 'Pendente' && t.status !== 'Cancelado' && ugcEntregaFeita(t));
     }
 
     // Financeiro — mesma fonte/regras que o Dashboard já teve, só que "Recebido este
@@ -34839,10 +34839,10 @@ Antes de desistir de [resultado], vê isso.`;
     }
 
     // Etiqueta de prazo: vermelha se já passou, amarela se vence em até 3
-    // dias. Uma campanha já entregue ou cancelada nunca recebe aviso — não
+    // dias. Uma campanha aprovada, entregue ou cancelada nunca recebe aviso — não
     // faz sentido cobrar prazo de algo que já terminou.
     function tagPrazoCampanha(trabalho) {
-      if (!trabalho.data_entrega || trabalho.status === 'Entregue' || trabalho.status === 'Cancelado') return '';
+      if (!trabalho.data_entrega || ugcEntregaFeita(trabalho)) return '';
       const hoje = new Date(dataParaISO(new Date()) + 'T00:00:00');
       const prazo = new Date(trabalho.data_entrega + 'T00:00:00');
       const dias = Math.round((prazo - hoje) / 86400000);
