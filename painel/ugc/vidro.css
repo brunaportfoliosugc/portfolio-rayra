@@ -1,0 +1,271 @@
+/* ==========================================================================
+   Visual "vidro" (estilo Mac) nas cores dela: #4b3935, #f5e1b4 e branco.
+   Vidro simples: branco transparente, borda clara e sombra suave.
+   ========================================================================== */
+.painel-body {
+  --vidro: rgba(255, 255, 255, 0.56);
+  --vidro-forte: rgba(255, 255, 255, 0.82);
+  --vidro-borda: rgba(255, 255, 255, 0.9);
+  --vidro-sombra: 0 10px 30px rgba(75, 57, 53, 0.13);
+  --azul: #f5e1b4;
+  --azul-escuro: #4b3935;
+  --sombra: var(--vidro-sombra);
+  --borda: rgba(75, 57, 53, 0.18);
+  --pc-destaque: #4b3935;
+  background: #f4efe6;
+}
+
+.painel-body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(60% 55% at 10% 15%, rgba(245, 225, 180, 0.95), transparent 70%),
+    radial-gradient(45% 50% at 82% 8%, rgba(255, 255, 255, 0.95), transparent 70%),
+    radial-gradient(55% 60% at 85% 88%, rgba(245, 225, 180, 0.8), transparent 70%),
+    radial-gradient(50% 55% at 18% 95%, rgba(75, 57, 53, 0.17), transparent 70%),
+    radial-gradient(35% 40% at 55% 50%, rgba(245, 225, 180, 0.45), transparent 70%),
+    #f1f1f1;
+}
+
+/* ---------- a janela ---------- */
+.painel-body .app {
+  min-height: calc(100vh - 28px);
+  margin: 14px;
+  border: 1px solid var(--vidro-borda);
+  border-radius: 30px;
+  background: rgba(255, 255, 255, 0.28);
+  box-shadow: 0 24px 60px rgba(75, 57, 53, 0.2);
+}
+
+.painel-body .main { background: transparent; }
+.painel-body .pc-argolas { display: none; }
+.painel-body .topbar { background: transparent; border: 0; padding: 18px 30px 0; }
+.painel-body .conteudo { padding: 10px 30px 48px; gap: 20px; }
+
+/* ---------- menu lateral ---------- */
+.painel-body .sidebar {
+  top: 14px;
+  height: calc(100vh - 28px);
+  padding: 20px 14px 16px;
+  background: rgba(255, 255, 255, 0.34);
+  border: 0;
+  border-right: 1px solid var(--vidro-borda);
+  border-radius: 29px 0 0 29px;
+}
+
+/* os três pontinhos do Mac, nas cores dela */
+.painel-body .sidebar-logo { border: 0; margin: 0 0 6px; padding: 0 0 8px 6px; }
+.painel-body .sidebar-logo::before {
+  content: "";
+  display: block;
+  width: 11px;
+  height: 11px;
+  margin-bottom: 18px;
+  border-radius: 50%;
+  background: #4b3935;
+  box-shadow: 18px 0 0 #f5e1b4, 36px 0 0 #f5e1b4;
+}
+
+.painel-body .pc-nome { background: none; padding: 0; color: var(--azul-escuro); }
+.painel-body .pc-marca .logo-dot { color: var(--azul-escuro); }
+.painel-body .btn-colapsar-sidebar { top: 18px; background: var(--vidro-forte); border: 1px solid var(--vidro-borda); box-shadow: none; }
+.painel-body .nav-divisor { background: rgba(75, 57, 53, 0.14); }
+
+.painel-body .nav-item {
+  border: 1px solid transparent;
+  border-radius: 14px;
+  padding: 10px 13px;
+  font-size: 14px;
+  color: var(--grafite);
+}
+
+.painel-body .nav-item .nav-icon { color: var(--azul-escuro); }
+.painel-body .nav-item:hover { background: rgba(255, 255, 255, 0.55); }
+
+.painel-body .nav-item.active {
+  background: var(--vidro-forte);
+  border-color: var(--vidro-borda);
+  box-shadow: 0 6px 18px rgba(75, 57, 53, 0.18);
+  font-weight: 700;
+}
+
+/* ---------- título e menu de cada página (controle segmentado, como no Mac) ---------- */
+.painel-body .pg-capa-titulo { font-size: 28px; padding: 0; background: none; }
+.painel-body .pc-sub { margin: 0; }
+.painel-body .dash-duplo > .card::before { content: none; }
+
+.painel-body .pg-capa-nav :is(.ugc-subnav, .instagram-subnav, .financeiro-subnav, .metas-subnav, .clientes-subnav, .dg-subnav, .redes-subnav, .gan-abas, #pl-hub, .ferr-modos .cal-filtro-grupo),
+.painel-body #panel-estudos .est-vistas {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px;
+  width: auto;
+  max-width: 100%;
+  margin: 0;
+  padding: 4px;
+  overflow: visible;
+  border: 1px solid var(--vidro-borda);
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.45);
+  box-shadow: none;
+}
+
+.painel-body .pg-capa-nav :is(.ugc-subnav-btn, .instagram-subnav-btn, .financeiro-subnav-btn, .metas-subnav-btn, .clientes-subnav-btn, .dg-subnav-btn, .redes-subnav-btn, .gan-aba, .pl-hub-card, .cal-filtro-btn),
+.painel-body #panel-estudos .est-vistas .rt-chip {
+  border: 0;
+  border-radius: 999px;
+  padding: 8px 17px;
+  background: transparent;
+  box-shadow: none;
+  color: var(--texto-suave);
+}
+
+.painel-body .pg-capa-nav :is(.ugc-subnav-btn, .instagram-subnav-btn, .financeiro-subnav-btn, .metas-subnav-btn, .clientes-subnav-btn, .dg-subnav-btn, .redes-subnav-btn, .gan-aba, .pl-hub-card, .cal-filtro-btn).ativo,
+.painel-body #panel-estudos .est-vistas .rt-chip.ativo {
+  padding-top: 8px;
+  background: #ffffff;
+  color: var(--grafite);
+  box-shadow: 0 3px 10px rgba(75, 57, 53, 0.2);
+}
+
+.painel-body .pg-capa-nav .ugc-olho { margin-right: 4px; background: #ffffff; }
+
+/* ---------- sem folha em volta: cartões de vidro direto na janela ---------- */
+.painel-body :is(#panel-ugc .ugc-pagina, #panel-planejador, #panel-clientes, #panel-desafios, #panel-financeiro, #panel-ferramentas, #panel-instagram, #panel-metas, #panel-estudos .pc-folha):not([hidden]) {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  box-shadow: none;
+}
+
+.painel-body .card,
+.painel-body .card-numero,
+.painel-body :is(#panel-ugc .ugc-pagina, #panel-planejador, #panel-clientes, #panel-desafios, #panel-financeiro, #panel-ferramentas, #panel-instagram, #panel-metas) :is(.card, .card-numero) {
+  background: var(--vidro);
+  border: 1px solid var(--vidro-borda);
+  border-radius: 24px;
+  box-shadow: var(--vidro-sombra);
+}
+
+.painel-body #redes-troca .pq-rede.ativo { border: 2px solid var(--azul); background: var(--vidro-forte); }
+
+/* ---------- botões, campos e filtros ---------- */
+.painel-body .cal-btn { border-radius: 999px; }
+.painel-body .cal-btn:not(.cal-btn-primario):not(.pl-btn-excluir) { background: var(--vidro-forte); border: 1px solid var(--vidro-borda); box-shadow: 0 2px 8px rgba(75, 57, 53, 0.12); }
+.painel-body .cal-btn-primario { background: var(--azul-escuro); border-color: var(--azul-escuro); color: #ffffff; }
+.painel-body .cal-filtro-grupo { background: rgba(255, 255, 255, 0.45); border: 1px solid var(--vidro-borda); border-radius: 999px; }
+.painel-body .cal-filtro-btn { border-radius: 999px; }
+.painel-body .rt-chip { background: rgba(255, 255, 255, 0.55); border-color: var(--vidro-borda); }
+.painel-body .rt-chip.ativo,
+.painel-body .cal-filtro-grupo .cal-filtro-btn.ativo { background: var(--azul-escuro); border-color: var(--azul-escuro); color: #ffffff; }
+
+.painel-body :is(input[type="text"], input[type="search"], input[type="email"], input[type="number"], input[type="date"], input[type="time"], input[type="url"], textarea, select) {
+  border-radius: 14px;
+  background-color: rgba(255, 255, 255, 0.72);
+}
+
+/* ---------- listas: cada linha é um cartão de vidro ---------- */
+.painel-body .tab-panel .cal-todas-tabela { display: flex; flex-direction: column; gap: 8px; padding: 0; background: transparent; border: 0; border-radius: 0; box-shadow: none; }
+.painel-body .tab-panel .cal-todas-tabela :is(.cal-todas-linhas, [id$="-lista"]) { display: flex; flex-direction: column; gap: 8px; background: transparent; border: 0; box-shadow: none; overflow: visible; }
+.painel-body .tab-panel .cal-todas-cabecalho { background: none; border: 0; }
+.painel-body .tab-panel .cal-todas-tabela :is(.cal-todas-linhas, [id$="-lista"]) > :not(.texto-vazio),
+.painel-body .tab-panel .cal-todas-tabela > :not(.cal-todas-cabecalho):not(.texto-vazio):not(.cal-todas-linhas):not([id$="-lista"]) {
+  flex-shrink: 0;
+  min-height: 58px;
+  background: var(--vidro);
+  border: 1px solid var(--vidro-borda);
+  border-radius: 18px;
+  box-shadow: 0 4px 14px rgba(75, 57, 53, 0.1);
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+.painel-body .tab-panel .cal-todas-tabela :is(.cal-todas-linhas, [id$="-lista"]) > :not(.texto-vazio):hover { background: rgba(245, 225, 180, 0.55); transform: scale(1.006); }
+
+/* ---------- janelas e menus soltos ---------- */
+.painel-body .pl-modal-overlay { background: rgba(75, 57, 53, 0.22); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.painel-body .pl-modal { background: rgba(255, 255, 255, 0.95); border: 1px solid var(--vidro-borda); border-radius: 28px; box-shadow: 0 30px 70px rgba(75, 57, 53, 0.22); }
+.painel-body .notif-dropdown { border: 1px solid var(--vidro-borda); border-radius: 18px; background: rgba(255, 255, 255, 0.95); }
+.painel-body .notif-sino { background: var(--vidro-forte); border-color: var(--vidro-borda); border-radius: 50%; }
+
+/* ---------- celular: a janela ocupa a tela toda ---------- */
+@media (max-width: 768px) {
+  .painel-body .app { min-height: 100vh; margin: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; }
+  .painel-body .sidebar { top: 0; height: 100dvh; border-radius: 0; background: rgba(255, 255, 255, 0.9); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); }
+  .painel-body .mobile-topbar { background: rgba(255, 255, 255, 0.7); border-color: var(--vidro-borda); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
+  .painel-body .topbar { padding: 0 14px; }
+  .painel-body .topbar:has(#filtros-periodo:not([hidden])) { padding: 10px 14px; }
+  .painel-body .conteudo { padding: 14px 14px 48px; }
+  .painel-body .pg-capa-titulo { font-size: 23px; }
+  .painel-body .pg-capa-nav :is(.ugc-subnav, .instagram-subnav, .financeiro-subnav, .metas-subnav, .clientes-subnav, .dg-subnav, .redes-subnav, .gan-abas, #pl-hub, .ferr-modos .cal-filtro-grupo),
+  .painel-body #panel-estudos .est-vistas { display: grid; width: 100%; gap: 4px; border-radius: 18px; }
+}
+
+
+/* submenu em botões de Meus conteúdos no mesmo vidro */
+.painel-body .pq-chip { background: rgba(255, 255, 255, 0.55); border: 1px solid var(--vidro-borda); color: var(--texto-suave); }
+.painel-body .pq-chip.ativo { background: var(--azul-escuro); border-color: var(--azul-escuro); color: #ffffff; }
+
+/* ---------- janela fixa: os cantos não quebram mais, a página rola por dentro ---------- */
+@media (min-width: 769px) {
+  body.painel-body { height: 100vh; margin: 0; padding: 12px; overflow: hidden; box-sizing: border-box; }
+  .painel-body .app { height: 100%; min-height: 0; margin: 0; overflow: hidden; }
+  .painel-body .sidebar { position: relative; top: 0; height: 100%; border-radius: 0; }
+  .painel-body .main { height: 100%; min-height: 0; overflow-x: hidden; overflow-y: auto; scrollbar-width: thin; scrollbar-color: rgba(75, 57, 53, 0.3) transparent; }
+}
+
+
+/* sem contorno preto ao clicar; no teclado aparece um contorno azul */
+.painel-body .nav-item:focus,
+.painel-body button.nav-group-label:focus,
+.painel-body .pg-capa-nav button:focus { outline: none; }
+.painel-body .nav-item:focus-visible,
+.painel-body button.nav-group-label:focus-visible,
+.painel-body .pg-capa-nav button:focus-visible { outline: 2px solid rgba(75, 57, 53, 0.45); outline-offset: -2px; }
+
+/* ---------- menu lateral: tamanho confortável; se não couber, a lista rola por dentro ---------- */
+@media (min-width: 769px) {
+  .painel-body .sidebar { width: 248px; padding: 18px 12px 10px; }
+  .painel-body .sidebar.colapsada { width: 76px; }
+  .painel-body .sidebar-logo { flex-shrink: 0; }
+  .painel-body .sidebar-logo::before { margin-bottom: 12px; }
+  /* sem a margem negativa de antes, que jogava o item marcado pra fora do menu */
+  .painel-body .sidebar-nav { gap: 2px; margin: 0 -6px; padding: 2px 6px 12px; overflow-x: hidden; scrollbar-width: thin; scrollbar-color: rgba(75, 57, 53, 0.28) transparent; }
+  .painel-body .nav-item { flex-shrink: 0; padding: 10px 13px; font-size: 14.5px; border-radius: 14px; }
+  .painel-body .nav-item .nav-icon,
+  .painel-body .nav-item .nav-icon svg { width: 18px; height: 18px; }
+  .painel-body .nav-group-label { padding: 12px 14px 5px; font-size: 11.5px; }
+  .painel-body .nav-item.active { box-shadow: 0 3px 10px rgba(75, 57, 53, 0.18); }
+}
+
+/* campos das janelas: mesmo contorno claro em todos os tipos */
+.painel-body .pl-modal :is(input[type="text"], input[type="number"], input[type="date"], input[type="time"], input[type="email"], input[type="url"], input[type="tel"], textarea, select):not(.pl-modal-titulo-input) {
+  border: 1px solid rgba(75, 57, 53, 0.22);
+}
+.painel-body .pl-modal :is(input, textarea, select):focus { outline: 2px solid rgba(75, 57, 53, 0.4); outline-offset: 0; }
+
+/* ---------- Precificação: os três botões no mesmo estilo dos outros menus ---------- */
+.painel-body .gan-abas { display: inline-flex; flex-wrap: wrap; align-self: flex-start; gap: 2px; padding: 4px; border: 1px solid var(--vidro-borda); border-radius: 24px; background: rgba(255, 255, 255, 0.45); }
+.painel-body .gan-aba { background: transparent; box-shadow: none; color: var(--texto-suave); }
+.painel-body .gan-aba.ativa { background: #ffffff; color: #4b3935; box-shadow: 0 3px 10px rgba(75, 57, 53, 0.18); }
+
+/* ---------- dentro do painel: quem faz a janela e o fundo é o painel de fora ---------- */
+html.embutido body.painel-body { height: auto; margin: 0; padding: 0; overflow: visible; background: transparent; }
+html.embutido .painel-body::before { display: none; }
+html.embutido .painel-body .app { height: auto; min-height: 0; margin: 0; overflow: visible; border: 0; border-radius: 0; background: transparent; box-shadow: none; }
+html.embutido .painel-body .main { height: auto; overflow: visible; }
+html.embutido .painel-body .conteudo { padding: 2px 16px 34px; }
+@media (max-width: 768px) {
+  html.embutido .painel-body .conteudo { padding: 2px 10px 32px; }
+}
+
+/* campos com o mesmo contorno claro em todas as abas */
+.painel-body .tab-panel :is(input[type="text"], input[type="number"], input[type="date"], input[type="email"], input[type="url"], textarea, select) { border-color: rgba(75, 57, 53, 0.18); }
+
+/* dentro do quadro a janela escurece só a área das abas: cantos redondos e tom mais leve */
+html.embutido .painel-body .pl-modal-overlay { background: rgba(75, 57, 53, 0.12); border-radius: 26px; }
+
+/* a aba marcada sem o contorno escuro no celular */
+.painel-body .pg-capa-nav .ugc-subnav-btn.ativo { border-color: transparent; }
